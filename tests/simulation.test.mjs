@@ -10,8 +10,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = path => readFile(resolve(root, path), 'utf8').then(JSON.parse);
 const manifest = await readJson('web/simulation/manifest.json');
 const corpus = await readJson('data/simulation.json');
-const evidence = await readJson('reports/simulation-predictions.json');
-const parity = await readJson('reports/simulation-parity.json');
+const evidence = await readJson('data/reference/simulation-predictions.json');
+const parity = await readJson('data/reference/simulation-parity.json');
 const canonicalText = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
 function parseCsv(text) {

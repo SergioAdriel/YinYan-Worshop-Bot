@@ -32,10 +32,10 @@ def write_status():
         ('Normalización, limpieza y caracteres especiales', checked['pln'], 'src/preprocessing.py; web/ml.js; pruebas de paridad.'),
         ('Tokenización y lematización ligera', checked['pln'], 'Diccionario explícito, negación conservada y mismo proceso en entrenamiento e inferencia.'),
         ('TF-IDF ajustado dentro de cada partición', checked['pln'], 'Pipeline unigramas/bigramas, frecuencia sublineal y normalización L2.'),
-        ('Dos clasificadores supervisados propios', checked['models'], 'Naive Bayes y regresión logística por jornada; pipelines guardados con joblib.'),
-        ('Validación comparable y selección justificada', checked['models'], 'Cinco pliegues estratificados, semilla 42 y máximo F1 macro; benchmark y prueba final no eligen el modelo.'),
-        ('Vectorizador y clasificador almacenados', functionality, 'data/training/runs/<UUID>/: ambos pipelines y exportaciones JSON verificadas.'),
-        ('Accuracy, precision, recall y F1 macro', checked['models'], 'run.json y las dos tablas de modelos de cada jornada.'),
+        ('Dos clasificadores supervisados propios', checked['models'], 'Naive Bayes, regresión logística y Random Forest por jornada; pipelines guardados con joblib.'),
+        ('Validación comparable y selección justificada', checked['models'], 'Cinco pliegues estratificados, semilla 42; ganador por F1 macro informado por separado del Random Forest elegido; benchmark y prueba final no eligen el modelo.'),
+        ('Vectorizador y clasificador almacenados', functionality, 'data/training/runs/<UUID>/: los pipelines y exportaciones JSON verificadas.'),
+        ('Accuracy, precision, recall y F1 macro', checked['models'], 'run.json y las tres tablas de modelos de cada jornada.'),
         ('Dos matrices de confusión', checked['models'], 'JSON y figuras confusion-*.png dentro de cada jornada.'),
         ('Tres errores reales interpretados, cuando existen', checked['models'], 'Errores observados en run.json, notebook y PDF; no se fabrican si hay menos.'),
         ('Clasificación automática y respuestas coherentes', functionality, 'web/ml.js; web/dialogue.js; comprobación funcional de la versión aprobada.'),
@@ -55,11 +55,10 @@ def write_status():
         ('Repositorio compartible con instalación Windows', functionality, 'README, .cmd, requirements-lock.txt y ayudantes Git probados con dos clones temporales.'),
         ('Notebook ejecutable de la versión elegida', checked['documents'], 'notebooks/experimentacion.ipynb; --version; CV y métricas reproducidas con su instantánea.'),
         ('PDF de máximo ocho cuartillas principales', checked['documents'], f"docs/reporte-tecnico.pdf: {delivery.get('main_content_pages', 'por verificar')} páginas principales; hashes en docs/pdf-verification.json."),
-        ('Referencia anterior conservada', 'Cumplido' if delivery.get('reference_files_intact') else 'Pendiente de verificación', 'references/captura/BACKUP.json y copia recuperable de 152 archivos.'),
-        ('URL del repositorio GitHub entregada al profesor', 'Pendiente de verificación', 'Configuración preparada; no se proporcionó una URL de repositorio para verificar publicación o entrega.'),
+        ('URL del repositorio GitHub entregada al profesor', 'Pendiente de verificación', 'Repositorio configurado en GitHub; falta confirmar la entrega de su URL al docente.'),
         ('Defensa y comprensión de todos los integrantes', 'Pendiente de verificación', 'Guía de demostración disponible; la presentación en vivo corresponde al equipo.'),
     ]
-    title = '# Prototipo funcional — Avance al 18 de noviembre de 2026'
+    title = '# Prototipo funcional — Estado al 1 de diciembre de 2026'
     lines = [title, '', 'Entrega final prevista: **4 de diciembre de 2026**. Esta matriz distingue infraestructura comprobada, datos pendientes y verificaciones de entrega; no declara terminado el proyecto.', '',
              'Estados: **Cumplido**, **Pendiente de datos**, **Pendiente de verificación**, **No cumplido**.', '',
              '| Requisito | Estado | Evidencia |', '| --- | --- | --- |']
@@ -73,49 +72,9 @@ def write_status():
         values = active['models'][active['selected_model']]
         lines += ['', f"Modelo activo: **{active['selected_model']}**, jornada **{active['journey']}**, UUID `{active['id']}`.",
                   f"Ejecución real: `{active['created_at']}` a `{active['finished_at']}`; responsable `{active['author']}`.",
-                  f"Benchmark conocido: {values['correct']}/{values['total']} aciertos ({100*values['accuracy']:.2f} %), F1 macro {100*values['f1_macro']:.2f} %. Se seleccionó por validación cruzada, no por estas cifras."]
+                  f"Benchmark conocido: {values['correct']}/{values['total']} aciertos ({100*values['accuracy']:.2f} %), F1 macro {100*values['f1_macro']:.2f} %. Random Forest se conserva para inspeccionar árboles; el ganador de validación se informa por separado."]
     lines += ['', 'Las pruebas del sistema verifican componentes y flujos; no sustituyen la revisión lingüística, la nueva prueba reservada ni la demostración con preguntas del docente.', '']
     (ROOT / 'ESTADO-RUBRICA.md').write_text('\n'.join(lines), encoding='utf-8')
-    (ROOT / 'docs/trazabilidad.md').write_text('# Trazabilidad del avance\n\nLa matriz vigente se genera a partir de las jornadas y la evidencia comprobada:\n\n[Estado completo de la rúbrica](../ESTADO-RUBRICA.md).\n\n[Flujo de incorporación, aprobación y entrenamiento](FLUJO-DE-TRABAJO.md).\n\nLos documentos históricos están conservados en references/captura/.\n', encoding='utf-8')
-    summary = f'''YINYAN WORKSHOP - PROTOTIPO FUNCIONAL
-AVANCE AL 18 DE NOVIEMBRE DE 2026. ENTREGA FINAL: 4 DE DICIEMBRE.
-
-ANTES: chatbot local con base de 240 ejemplos, reentrenamiento de un algoritmo,
-bitacora y una curva de referencia. El modelo personalizado se sobrescribia.
-
-AHORA: cuatro responsables con los nombres indicados por el equipo; ejemplos
-pendientes, aprobados y rechazados; edicion, reapertura y duplicados controlados.
-Cada entrenamiento compara Naive Bayes, regresion logistica y Random Forest con validacion
-comparable, guarda una jornada provisional y conserva las anteriores.
-
-PARA TRABAJAR:
-1. Recibir aportes desde Git y abrir iniciar.cmd.
-2. Elegir responsable. Guardar ejemplos en Ejemplos y entrenar.
-3. Revisar texto, categoria y diversidad; aprobar los preparados.
-4. Pulsar Entrenar modelo. Solo se incorporan los aprobados.
-5. Revisar resultados en Jornadas y activar explicitamente cuando corresponda.
-6. Usar subir-aportes.cmd para compartir registros e historial.
-
-JORNADAS: cada ejecucion recibe UUID, numero y hora reales; varias en un dia
-son diferentes. Los fallos se conservan como fallos. Una version nueva no
-sustituye automaticamente el modelo activo. Se puede recuperar una anterior.
-
-GUARDADO: data/team/ contiene consultas, ejemplos y revisiones. data/training/
-conserva jornadas, modelos, vectorizadores, configuracion, matrices y active.json.
-data/local/ guarda caches; references/captura/ conserva el estado previo.
-
-DOCUMENTACION: reproducir-notebook.cmd y generar-reporte.cmd admiten --version
-UUID. El PDF comprueba el notebook y los artefactos al regenerarse. README y
-docs/FLUJO-DE-TRABAJO.md explican el proceso y ESTADO-RUBRICA.md los requisitos.
-
-PENDIENTE: incorporar {state['missing_examples_total']} ejemplos de entrenamiento aprobados, con al menos
-20 por intencion; aportar {max(0,50-state['final_test_size'])} consultas adicionales al conjunto final reservado
-data/final-test.csv, completar su revision y ejecutar la evaluacion final.
-El benchmark de 80 consultas es de desarrollo y no elige el clasificador.
-Verificar la URL de GitHub y practicar la defensa de todos los integrantes.
-No hacen falta nuevos componentes basicos para continuar ese flujo.
-'''
-    (ROOT / 'RESUMEN-CAMBIOS.txt').write_text(summary, encoding='utf-8')
     atomic_json(ROOT / 'reports/project-status.json', {'generated_at': datetime.now(timezone.utc).isoformat(),
         'active_id': registry.active_id(), 'requirements': [{'requirement': name, 'status': status, 'evidence': description} for name, status, description in rows],
         'progress': state})

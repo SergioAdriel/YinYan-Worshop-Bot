@@ -190,7 +190,7 @@ def _evaluate_live_baseline(write_outputs=True):
         observed = evaluate(pipeline, evaluation)
         curve.append({"day": stage["day"], "total_examples": count,
                       **{key: observed[key] for key in ("accuracy", "precision_macro", "correct", "total", "accepted")}})
-    prior = json.loads((ROOT / "reports/simulation-metrics.json").read_text(encoding="utf-8"))
+    prior = json.loads((ROOT / "data/reference/simulation-metrics.json").read_text(encoding="utf-8"))
     if curve != prior["curve"]:
         raise ValueError("La curva recalculada difiere de los resultados de la base inicial. Revisa el cambio antes de publicar documentos.")
     if not additional and models[ACTIVE_MODEL]["correct"] != curve[-1]["correct"]:

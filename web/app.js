@@ -1,3 +1,5 @@
+import {pendingQueryStorage} from './pending-queries.js';
+import {renderDecisionMap} from './decision-map.js';
 ﻿import {loadClassifier} from './ml.js';
 import {createConversation} from './dialogue.js';
 
@@ -90,42 +92,6 @@ function refreshControls() {
 }
 // El mapa se abre bajo demanda y muestra solo el último turno de la sesión.
 let latestDecision = null;
-function renderDecisionMap(response, prediction, thresholds, previousStage, contextual) {
-  const map = node('div', 'decision-map');
-  const percent = value => `${(100 * value).toFixed(2)} %`;
-  if (prediction) {
-    map.append(node('p', '', contextual ? 'Entrada: mensajes del caso en curso' : 'Entrada: mensaje actual'));
-    map.append(node('p', '', `${modelName(prediction.model)} · ${prediction.tokens.join(' · ') || 'Sin términos'}`));
-    map.append(node('p', '', prediction.alternatives.map(item => `${label(item.intent)} ${percent(item.confidence)}`).join(' · ')));
-    map.append(node('p', '', `${prediction.accepted ? 'Predicción aceptada' : 'Predicción rechazada'} · Confianza ${percent(prediction.confidence)} (mín. ${percent(thresholds.confidence)}) · Margen ${percent(prediction.margin)} (mín. ${percent(thresholds.margin)}) · Vocabulario ${percent(prediction.knownRatio)} (mín. ${percent(thresholds.knownRatio)})`));
-    if (prediction.treePaths.length) {
-      const forest = node('details', '');
-      forest.append(node('summary', '', `Rutas de los ${prediction.treePaths.length} árboles · promedio de probabilidades`));
-      prediction.treePaths.forEach(({steps, probabilities}, index) => {
-        const tree = node('details', '');
-        const leaf = probabilities.map((value, i) => ({value, intent: prediction.classes[i]}))
-          .filter(item => item.value > 0).sort((a, b) => b.value - a.value);
-        tree.append(node('summary', '', `Árbol ${index + 1} · ${label(leaf[0].intent)} ${percent(leaf[0].value)}`));
-        tree.addEventListener('toggle', () => {
-          if (!tree.open || tree.querySelector('ol')) return;
-          const path = node('ol', '');
-          for (const step of steps) {
-            path.append(node('li', '', `“${step.term}” · ${step.value} ${step.goesLeft ? '≤' : '>'} ${step.threshold} → ${step.goesLeft ? 'izquierda' : 'derecha'}`));
-          }
-          path.append(node('li', '', `Hoja · ${leaf.map(item => `${label(item.intent)} ${percent(item.value)}`).join(' · ')}`));
-          tree.append(path);
-        });
-        forest.append(tree);
-      });
-      map.append(forest);
-    }
-  } else {
-    map.append(node('p', '', response.safety ? 'Una regla de seguridad respondió antes de clasificar.' : 'Este turno terminó sin una predicción.'));
-  }
-  const stage = response.context?.stage;
-  map.append(node('p', '', `Diálogo → ${label(response.intent)}${stage ? ` · ${previousStage} → ${stage}` : ''}`));
-  return map;
-}
 function appendMessage(text, role = 'assistant', response = {}) {
   const row = node('div', `message ${role}${response.safety ? ' safety' : ''}`);
   row.append(node('div', 'sender', role === 'user' ? 'Tú' : 'Bot YinYan'), node('div', 'bubble', text));
@@ -424,10 +390,11 @@ async function api(path, method = 'GET', body) {
   } finally { clearTimeout(timeout); }
 }
 // La cola del navegador conserva consultas cuyo envío al servidor quedó pendiente.
+let durablePending;
+function pendingStore() { return durablePending ||= pendingQueryStorage(localStorage); }
 function persistPendingQueries() {
   try {
-    if (state.pendingQueries.length) localStorage.setItem(PENDING_KEY, JSON.stringify(state.pendingQueries));
-    else localStorage.removeItem(PENDING_KEY);
+    pendingStore().write(state.pendingQueries);
     state.pendingDurable = true;
   } catch { state.pendingDurable = false; }
 }
@@ -558,7 +525,7 @@ function restoreBrowserState() {
   try {
     const author = localStorage.getItem(AUTHOR_KEY);
     if (Object.hasOwn(PEOPLE, author) && author !== 'system') state.author = author;
-    const saved = JSON.parse(localStorage.getItem(PENDING_KEY) || '[]');
+    const saved = pendingStore().read();
     if (Array.isArray(saved)) state.pendingQueries = saved.filter(query => query && typeof query.id === 'string' && typeof query.text === 'string' && typeof query.response === 'string');
     state.pendingDurable = true;
   } catch {state.pendingDurable = false;}

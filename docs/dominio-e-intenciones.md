@@ -1,5 +1,7 @@
 # Dominio y diseño conversacional
 
+Revisión: 1 de diciembre de 2026.
+
 ## Objetivo y límites
 
 Orientar al cliente de YinYan Workshop mediante un diagnóstico inicial conversacional de fallas informáticas frecuentes en computadoras, celulares y consolas. El resultado es una comprobación básica o una derivación al taller con un resumen del problema, no un diagnóstico definitivo.

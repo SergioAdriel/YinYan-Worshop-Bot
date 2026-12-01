@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.student_api import StudentApi
 STUDENT_API = StudentApi(ROOT)
 ALIASES = {
-    '/metrics.json': ROOT / 'reports/metrics.json',
+    '/metrics.json': ROOT / 'data/reference/metrics.json',
     '/downloads/reporte-tecnico.pdf': ROOT / 'docs/reporte-tecnico.pdf',
     '/downloads/experimentacion.ipynb': ROOT / 'notebooks/experimentacion.ipynb',
 }

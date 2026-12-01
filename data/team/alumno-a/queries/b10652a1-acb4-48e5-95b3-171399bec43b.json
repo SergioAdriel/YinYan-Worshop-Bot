@@ -1,0 +1,17 @@
+{
+  "id": "b10652a1-acb4-48e5-95b3-171399bec43b",
+  "session_id": "f493132b-eb29-465b-be8a-2c3f5c69c53b",
+  "author": "alumno-a",
+  "text": "No",
+  "response": "Anota si falla todo el equipo o un solo programa. Guarda el trabajo y prueba un reinicio normal; si persiste, pide una revisión.",
+  "intent": "rendimiento",
+  "accepted": false,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-01T22:17:40.456Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

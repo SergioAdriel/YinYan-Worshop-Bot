@@ -188,7 +188,7 @@ def run():
         "provenance": source['provenance'],
         "calendar": source['calendar'],
     }
-    write_json(ROOT / "reports/simulation-protocol.json", protocol)
+    write_json(ROOT / "data/reference/simulation-protocol.json", protocol)
     pipelines, cumulative = [], []
     # Entrenar toda la secuencia ANTES de leer frases y etiquetas de prueba.
     for day in source["days"]:
@@ -232,10 +232,10 @@ def run():
             result = predict(pipeline, text)
             parity.append({"day": day["day"], "text": text, **result})
     write_json(EXPORT / "manifest.json", manifest)
-    write_json(ROOT / "reports/simulation-predictions.json", {"simulated": True, "days": all_predictions})
-    write_json(ROOT / "reports/simulation-parity.json", parity)
+    write_json(ROOT / "data/reference/simulation-predictions.json", {"simulated": True, "days": all_predictions})
+    write_json(ROOT / "data/reference/simulation-parity.json", parity)
     curve = [{key: day[key] for key in ("day", "total_examples", "accuracy", "precision_macro", "correct", "total", "accepted")} for day in manifest["days"]]
-    write_json(ROOT / "reports/simulation-metrics.json", {
+    write_json(ROOT / "data/reference/simulation-metrics.json", {
         "simulated": True, "target_accuracy": 0.85, "curve": curve,
         "parameters": PARAMETERS, "source_sha256": protocol["source_sha256"],
         "evaluation_sha256": protocol["evaluation_sha256"],
@@ -301,7 +301,7 @@ def run_custom(examples_file: Path, output_dir: Path):
 def check():
     source = read_source()
     manifest = json.loads((EXPORT / "manifest.json").read_text(encoding="utf-8"))
-    protocol = json.loads((ROOT / "reports/simulation-protocol.json").read_text(encoding="utf-8"))
+    protocol = json.loads((ROOT / "data/reference/simulation-protocol.json").read_text(encoding="utf-8"))
     if protocol["source_sha256"] != file_hash(SOURCE) or protocol["evaluation_sha256"] != file_hash(EVALUATION):
         raise ValueError("Los datos cambiaron desde el entrenamiento. Regenera la simulación.")
     if [day["day"] for day in manifest["days"]] != list(range(1, 16)):

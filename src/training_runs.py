@@ -400,7 +400,7 @@ class Registry:
                    artifact_hashes={name: digest(folder / name) for name in artifact_names},
                    hashes={'base_file_sha256': digest(ROOT / 'data/simulation.json'), 'evaluation_file_sha256': digest(ROOT / 'data/test.csv'),
                            'training_snapshot_sha256': digest(folder / 'snapshot.json'), 'preprocessing_sha256': digest(ROOT / 'src/preprocessing.py')},
-                   curve=read_json(ROOT / 'reports/simulation-metrics.json')['curve'], curve_verified=True)
+                   curve=read_json(ROOT / 'data/reference/simulation-metrics.json')['curve'], curve_verified=True)
         atomic_json(folder / 'run.json', run)
         return self.version(run['id'])
 

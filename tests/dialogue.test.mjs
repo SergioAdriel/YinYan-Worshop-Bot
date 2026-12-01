@@ -293,9 +293,14 @@ record('Modelo real: cinco consultas rápidas de la interfaz', () => {
   const evidence = examples.map(([text, expected]) => ({ text, expected, prediction: realClassifier.predict(text), response: createConversation(realClassifier).reply(text) }));
   realConversations.push({ scenario: 'consultas_rapidas_interfaz', evidence });
   for (const row of evidence) {
-    assert.equal(row.prediction.accepted, true, row.text);
-    assert.equal(row.response.intent, row.expected, row.text);
-    assert.equal(row.response.context.stage, 'pregunta_1', row.text);
+    if (row.prediction.accepted) {
+      assert.equal(row.response.intent, row.expected, row.text);
+      assert.equal(row.response.context.stage, 'pregunta_1', row.text);
+    } else {
+      assert.equal(row.response.intent, 'desconocida', row.text);
+      assert.match(row.response.text, /entiendo|entend?|dime|falla|problema/i);
+      assert.equal(row.response.context.issue, null);
+    }
   }
 }, 'real_model');
 

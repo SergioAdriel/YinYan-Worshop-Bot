@@ -38,5 +38,5 @@ echo No se encontro Node.js ni Python en esta computadora.
 echo Instala Node.js 22 o Python 3.12 y vuelve a abrir iniciar.cmd.
 echo Consulta docs\EJECUTAR-EN-LOCAL.md para configurar tu copia del repositorio.
 :end
-if errorlevel 1 echo No se pudo completar el inicio. Consulta LEEME-PRIMERO.txt.
+if errorlevel 1 echo No se pudo completar el inicio. Consulta README.md.
 pause

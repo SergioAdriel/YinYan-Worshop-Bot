@@ -245,7 +245,7 @@ try {
     assert.ok(progress.rubric.some(row=>row.status==='Pendiente de datos'));
     assert.equal(await evaluate(`document.querySelectorAll('#rubric-status .rubric-row').length > 0`),true);
   });
-  await check('Entrenar crea una jornada real con dos algoritmos y mantiene el activo anterior',async()=>{
+  await check('Entrenar compara tres algoritmos y mantiene el activo anterior',async()=>{
     await fill('#active-author','sergio'); await click('[data-view="teach"]');
     await waitUntil(()=>evaluate(`document.getElementById('train-button').disabled === false`));
     const before=Date.now(); await click('#train-button'); customTraining=await waitTraining();
@@ -254,14 +254,14 @@ try {
     assert.ok(firstRun); assert.equal(firstRun.approval_status,'provisional'); assert.equal(history.active_id,null);
     assert.equal(firstRun.counts.additional,1); assert.equal(firstRun.counts.total,241);
     assert.ok(Date.parse(firstRun.created_at)>=before);
-    assert.deepEqual(Object.keys(firstRun.models).sort(),['logistic_regression','naive_bayes']);
+    assert.deepEqual(Object.keys(firstRun.models).sort(),['logistic_regression','naive_bayes','random_forest']);
     for (const metrics of Object.values(firstRun.models)) for (const field of ['accuracy','precision_macro','recall_macro','f1_macro']) assert.ok(Number.isFinite(metrics[field]),field);
   });
   await check('La vista previa muestra resultados y matrices sin activar el modelo',async()=>{
     await click('[data-view="versions"]');
     await waitUntil(()=>evaluate(`Boolean(document.querySelector('.view-version[data-id="${firstRun.id}"]'))`));
     await click(`.view-version[data-id="${firstRun.id}"]`);
-    await waitUntil(()=>evaluate(`document.querySelectorAll('#version-detail .matrix-details').length===2`));
+    await waitUntil(()=>evaluate(`document.querySelectorAll('#version-detail .matrix-details').length===3`));
     assert.equal(await evaluate(`document.querySelectorAll('#version-detail .observed-error').length >= 3`),true);
     assert.equal(await evaluate(`document.querySelector('#version-detail .final-test-button').disabled`),true);
     await click(`.version-row[data-id="${firstRun.id}"] .preview-version`);

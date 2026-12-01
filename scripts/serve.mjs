@@ -14,7 +14,7 @@ const origin=`http://127.0.0.1:${port}`;
 const studentApi=createStudentApi({project,origin});
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.pdf':'application/pdf','.ipynb':'application/x-ipynb+json'};
 const aliases=new Map([
-  ['/metrics.json',resolve(project,'reports/metrics.json')],
+  ['/metrics.json',resolve(project,'data/reference/metrics.json')],
   ['/downloads/reporte-tecnico.pdf',resolve(project,'docs/reporte-tecnico.pdf')],
   ['/downloads/experimentacion.ipynb',resolve(project,'notebooks/experimentacion.ipynb')],
 ]);

@@ -29,7 +29,7 @@ echo Instala Git para Windows y configura el repositorio del equipo.
 goto end
 :missingrepo
 echo Esta carpeta todavia no es una copia Git del proyecto.
-echo Sigue docs\publicar-en-github.md antes de usar este boton.
+echo Sigue docs\FLUJO-DE-TRABAJO.md antes de usar este boton.
 goto end
 :failed
 echo No se pudieron subir los aportes. Revisa el mensaje de Git.

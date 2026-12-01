@@ -457,6 +457,13 @@ export function createConversation(classifier, config = {}) {
     try { prediction = classifier.predict(modelInput, Boolean(inspectPrediction)) || {}; }
     catch { return result('No pude clasificar el mensaje. Intenta describir el síntoma y el tipo de equipo de nuevo.', 'desconocida', { accepted: false }); }
     inspectPrediction?.(prediction, classifier.thresholds, contextual);
+    if (/\b(receta|pastel|hornear|horoscopo|futbol|poema)\b/.test(text) && !technicalDescription(text)) {
+      return result('Solo puedo orientar sobre fallas de computadoras, celulares y consolas. ¿Qué problema presenta tu equipo?', 'desconocida', {...prediction, accepted: false});
+    }
+    if (/\b(donde estan|ubicados|ubicacion|direccion|horario)\b/.test(text)) {
+      return result('Contacta a @yinyan_workshop en Instagram para confirmar ubicación y horario. No tengo esos datos verificados.', 'contacto', prediction, {actions:contact()});
+    }
+
     const intent = prediction.intent;
     if (device && (prediction.accepted || isDeviceOnly(text) || (!state.issue && technicalDescription(text)))) state.device = device;
 

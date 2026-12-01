@@ -1,0 +1,17 @@
+{
+  "id": "e2e54593-f382-4135-8ed5-bddc048c4e95",
+  "session_id": "f493132b-eb29-465b-be8a-2c3f5c69c53b",
+  "author": "alumno-a",
+  "text": "No",
+  "response": "¿Comenzó después de instalar o actualizar algo, o al quedarse sin espacio?",
+  "intent": "rendimiento",
+  "accepted": false,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-01T22:17:37.672Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

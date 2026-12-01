@@ -7,7 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = fs.readFileSync(path.join(root, 'web/ml.js'), 'utf8');
 const {createClassifier} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 const classifier = createClassifier(JSON.parse(fs.readFileSync(path.join(root, 'web/model.json'), 'utf8')));
-const reference = JSON.parse(fs.readFileSync(path.join(root, 'reports/parity_reference.json'), 'utf8'));
+const reference = JSON.parse(fs.readFileSync(path.join(root, 'data/reference/parity_reference.json'), 'utf8'));
 let maxError = 0;
 for (const sample of reference) {
   const actual = classifier.predict(sample.text);

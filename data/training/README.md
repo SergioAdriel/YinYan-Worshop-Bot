@@ -1,5 +1,7 @@
 # Jornadas y modelos del equipo
 
+Revisión: 1 de diciembre de 2026.
+
 Esta carpeta conserva el historial nuevo del prototipo y se comparte por Git.
 Una jornada se crea únicamente al ejecutar realmente un entrenamiento. Sus
 identificadores y fechas no se reconstruyen a partir de la curva de referencia.
@@ -33,7 +35,7 @@ de un artefacto que ya tiene un hash registrado.
 
 - `runs/<UUID>/run.json`: número, responsable, estado, datos, configuración y resultados.
 - `runs/<UUID>/snapshot.json`: ejemplos congelados de esa jornada.
-- `runs/<UUID>/*.joblib`: los dos pipelines y sus vectorizadores.
+- `runs/<UUID>/*.joblib`: los pipelines de los clasificadores y sus vectorizadores.
 - `runs/<UUID>/*.json`: exportaciones al navegador, benchmark y artefactos verificables.
 - `runs/<UUID>/*.png`: matrices de confusión.
 - `runs/<UUID>/approvals/`: eventos de aprobación y activación.

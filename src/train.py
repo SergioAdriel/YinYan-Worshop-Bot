@@ -127,7 +127,7 @@ def run():
                 "selection": "maximum mean development cross-validation macro F1; tie -> logistic_regression",
                 "thresholds_fixed_before_test": THRESHOLDS, "data_hashes": hashes,
                 "models": {"logistic_regression": {"C": 8.0, "max_iter": 2000}, "naive_bayes": {"alpha": 0.25}}}
-    write_json(ROOT / "reports/protocol.json", protocol)
+    write_json(ROOT / "data/reference/protocol.json", protocol)
     pipelines = {
         "logistic_regression": make_pipeline(LogisticRegression(C=8.0, max_iter=2000, random_state=SEED)),
         "naive_bayes": make_pipeline(MultinomialNB(alpha=0.25))
@@ -185,7 +185,7 @@ def run():
         "versions": {"python": platform.python_version(), "scikit-learn": sklearn.__version__, "numpy": np.__version__, "pandas": pd.__version__, "matplotlib": matplotlib.__version__, "joblib": joblib.__version__},
         "seed": SEED, "limitations": ["Corpus sintético pequeño y no validado con clientes reales.", "Reto deliberadamente ambiguo: su etiqueta refleja una convención de intención dominante.", "Probabilidades sin calibración externa; rechazo heurístico con umbrales fijados antes de prueba.", "Lematización ligera por diccionario: no es un analizador morfológico completo.", "El modelo clasifica solicitudes; no identifica componentes dañados ni garantiza una reparación."]
     }
-    write_json(ROOT / "reports/metrics.json", metrics)
+    write_json(ROOT / "data/reference/metrics.json", metrics)
     table = pd.DataFrame({name: {k: result[k] for k in ("accuracy", "precision_macro", "recall_macro", "f1_macro")} for name, result in models.items()}).T
     fig, ax = plt.subplots(figsize=(8.8, 4.5))
     table.plot.bar(ax=ax, ylim=(0, 1.05), color=["#8265ed", "#47bdb0", "#f0b960", "#5b85c9"], rot=0)
@@ -194,7 +194,7 @@ def run():
     # Referencia de paridad para JS: inferencia completa y características.
     parity_texts = list(test.text) + ["¡MI TELÉFONO NO CARGA!", "hola", "xylophone nebula", "", "¿Y sus PANTALLAS?", "El teléfono se está calentando"]
     selected_pipeline = pipelines[selected]
-    write_json(ROOT / "reports/parity_reference.json", [{"text": t, "tokens": tokenize(t), "intent": str(selected_pipeline.predict([t])[0]), "probabilities": selected_pipeline.predict_proba([t])[0].tolist()} for t in parity_texts])
+    write_json(ROOT / "data/reference/parity_reference.json", [{"text": t, "tokens": tokenize(t), "intent": str(selected_pipeline.predict([t])[0]), "probabilities": selected_pipeline.predict_proba([t])[0].tolist()} for t in parity_texts])
     print(table.round(4).to_string())
     print(f"Seleccionado por CV: {selected}. Casos erróneos registrados: {len(errors)}.")
     return metrics

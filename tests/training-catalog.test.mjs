@@ -98,10 +98,10 @@ test('Los clones con autocrlf activado y desactivado conservan hashes y permiten
       await git(repository, '-c', 'core.autocrlf=true', 'add', 'data', 'web');
       await cp(resolve(root, '.gitattributes'), resolve(repository, '.gitattributes'));
       await cp(resolve(root, 'data/training'), resolve(repository, 'data/training'), {recursive: true});
-      await Promise.all(['docs', 'reports', 'notebooks', 'references'].map(name =>
+      await Promise.all(['docs', 'reports', 'notebooks'].map(name =>
         cp(resolve(root, name), resolve(repository, name), {recursive: true})));
       await git(repository, '-c', 'core.autocrlf=true', 'add', '.gitattributes', 'data/training',
-        'docs', 'reports', 'notebooks', 'references');
+        'docs', 'reports', 'notebooks');
       await git(repository, '-c', 'user.name=Prueba local', '-c', 'user.email=prueba@example.invalid',
         '-c', 'commit.gpgsign=false', 'commit', '-m', 'Fixture de catálogo y política de bytes');
       for (const autocrlf of ['true', 'false']) {
@@ -119,7 +119,7 @@ test('Los clones con autocrlf activado y desactivado conservan hashes y permiten
         await unlink(resolve(project, 'data/training/training_history.json'));
         assert.equal((await restoreTrainingCatalog(project)).created_files, 1);
         assert.deepEqual(await readFile(resolve(project, 'data/training/training_history.json')), expectedCatalog);
-        for (const relative of ['', 'references/captura']) {
+        for (const relative of ['']) {
           const documents = resolve(project, relative);
           const verification = await readJson(resolve(documents, 'docs/pdf-verification.json'));
           assert.equal(digest(await readFile(resolve(documents, 'notebooks/experimentacion.ipynb'))), verification.notebook.sha256);

@@ -1,7 +1,7 @@
 {
   "browser": "Chrome headless/CDP",
   "origin": "http://127.0.0.1:4191",
-  "generated_at": "2026-11-18T21:22:37.106Z",
+  "generated_at": "2026-12-01T22:20:37.662Z",
   "trainRequested": true,
   "isolatedData": true,
   "modelDays": 15,
@@ -33,7 +33,7 @@
       "passed": true
     },
     {
-      "name": "Entrenar crea una jornada real con dos algoritmos y mantiene el activo anterior",
+      "name": "Entrenar compara tres algoritmos y mantiene el activo anterior",
       "passed": true
     },
     {
@@ -60,29 +60,29 @@
   "errors": [],
   "consoleErrors": [],
   "externalRequests": [],
-  "requestCount": 125,
+  "requestCount": 141,
   "customTraining": {
     "status": "succeeded",
-    "message": "Dos clasificadores evaluados. Versión provisional lista para revisar y activar.",
-    "revision": "37e359f337a49fce51807a89fe8b1daa1015f35be05f65e1d9a0279f82128db8",
+    "message": "Tres clasificadores evaluados. Random Forest listo para revisar y activar.",
+    "revision": "c5e8759c4fe60353cc139ad3d600668541cb911364d9f93763009152a01ed531",
     "active_id": null,
     "runs": [
       {
         "format_version": 2,
-        "id": "7381f0d9-b590-421b-b8d1-08dd7c00bf1b",
+        "id": "418d84aa-ddef-46f3-b566-e902c43c53f1",
         "journey": 1,
-        "created_at": "2026-11-18T21:22:19.180Z",
-        "started_at": "2026-11-18T21:22:19.180Z",
-        "finished_at": "2026-11-18T21:22:25.335Z",
+        "created_at": "2026-12-01T22:20:07.478Z",
+        "started_at": "2026-12-01T22:20:07.478Z",
+        "finished_at": "2026-12-01T22:20:18.763Z",
         "author": "sergio",
         "initiated_by": "selected_responsible",
         "timezone": "America/Mexico_City",
         "timestamp_kind": "recorded",
         "status": "succeeded",
         "approval_status": "provisional",
-        "dataset_version": "5baa2c9cb2b2e4e796add16e3926ad91fdb1d028feedf117e4883aa986725192",
-        "approved_revision": "37e359f337a49fce51807a89fe8b1daa1015f35be05f65e1d9a0279f82128db8",
-        "message": "Dos clasificadores evaluados. Versión provisional lista para revisar y activar.",
+        "dataset_version": "ad84e1280ef228f164bb4fc907579e6400e36392dc997539f6056950a2249525",
+        "approved_revision": "c5e8759c4fe60353cc139ad3d600668541cb911364d9f93763009152a01ed531",
+        "message": "Tres clasificadores evaluados. Random Forest listo para revisar y activar.",
         "counts": {
           "base": 240,
           "additional": 1,
@@ -127,10 +127,10 @@
           "temperatura"
         ],
         "process_id": null,
-        "storage_path": "runs/7381f0d9-b590-421b-b8d1-08dd7c00bf1b",
-        "selected_model": "logistic_regression",
+        "storage_path": "runs/418d84aa-ddef-46f3-b566-e902c43c53f1",
+        "selected_model": "random_forest",
         "cv_winner": "logistic_regression",
-        "active_model": "logistic_regression",
+        "active_model": "random_forest",
         "cv": {
           "naive_bayes": {
             "f1_macro_mean": 0.4103757353757354,
@@ -154,6 +154,18 @@
               0.46706349206349207,
               0.46365440115440115,
               0.37529761904761905
+            ]
+          },
+          "random_forest": {
+            "f1_macro_mean": 0.3367740037740038,
+            "f1_macro_std": 0.07691816591650766,
+            "accuracy_mean": 0.3314625850340136,
+            "fold_f1_macro": [
+              0.47031926406926405,
+              0.26666666666666666,
+              0.3071969696969697,
+              0.3717307692307692,
+              0.2679563492063492
             ]
           }
         },
@@ -975,14 +987,423 @@
             },
             "correct": 70,
             "total": 80
+          },
+          "random_forest": {
+            "accuracy": 0.5375,
+            "precision_macro": 0.8129102316602317,
+            "recall_macro": 0.5375000000000001,
+            "f1_macro": 0.5787698412698412,
+            "confusion_matrix": [
+              [
+                3,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                3,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                4,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                3,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "per_class": {
+              "almacenamiento": {
+                "precision": 1,
+                "recall": 0.6,
+                "f1-score": 0.75,
+                "support": 5
+              },
+              "ayuda": {
+                "precision": 0,
+                "recall": 0,
+                "f1-score": 0,
+                "support": 5
+              },
+              "carga": {
+                "precision": 1,
+                "recall": 0.6,
+                "f1-score": 0.75,
+                "support": 5
+              },
+              "conexion": {
+                "precision": 0.8,
+                "recall": 0.8,
+                "f1-score": 0.8,
+                "support": 5
+              },
+              "contacto": {
+                "precision": 0.13513513513513514,
+                "recall": 1,
+                "f1-score": 0.23809523809523808,
+                "support": 5
+              },
+              "controles": {
+                "precision": 1,
+                "recall": 0.4,
+                "f1-score": 0.5714285714285714,
+                "support": 5
+              },
+              "despedida": {
+                "precision": 1,
+                "recall": 0.6,
+                "f1-score": 0.75,
+                "support": 5
+              },
+              "encendido": {
+                "precision": 1,
+                "recall": 0.6,
+                "f1-score": 0.75,
+                "support": 5
+              },
+              "liquidos": {
+                "precision": 1,
+                "recall": 0.4,
+                "f1-score": 0.5714285714285714,
+                "support": 5
+              },
+              "pantalla": {
+                "precision": 1,
+                "recall": 0.4,
+                "f1-score": 0.5714285714285714,
+                "support": 5
+              },
+              "presupuesto": {
+                "precision": 1,
+                "recall": 0.2,
+                "f1-score": 0.3333333333333333,
+                "support": 5
+              },
+              "rendimiento": {
+                "precision": 1,
+                "recall": 0.2,
+                "f1-score": 0.3333333333333333,
+                "support": 5
+              },
+              "saludo": {
+                "precision": 1,
+                "recall": 0.8,
+                "f1-score": 0.8888888888888888,
+                "support": 5
+              },
+              "software": {
+                "precision": 1,
+                "recall": 1,
+                "f1-score": 1,
+                "support": 5
+              },
+              "sonido": {
+                "precision": 0.5714285714285714,
+                "recall": 0.8,
+                "f1-score": 0.6666666666666666,
+                "support": 5
+              },
+              "temperatura": {
+                "precision": 0.5,
+                "recall": 0.2,
+                "f1-score": 0.2857142857142857,
+                "support": 5
+              },
+              "accuracy": 0.5375,
+              "macro avg": {
+                "precision": 0.8129102316602317,
+                "recall": 0.5375000000000001,
+                "f1-score": 0.5787698412698412,
+                "support": 80
+              },
+              "weighted avg": {
+                "precision": 0.8129102316602317,
+                "recall": 0.5375,
+                "f1-score": 0.5787698412698412,
+                "support": 80
+              }
+            },
+            "correct": 43,
+            "total": 80
           }
         },
         "acceptance": {
-          "accepted": 54,
+          "accepted": 63,
           "total": 80,
-          "correct_accepted": 51,
-          "coverage": 0.675,
-          "accuracy_among_accepted": 0.9444444444444444
+          "correct_accepted": 38,
+          "coverage": 0.7875,
+          "accuracy_among_accepted": 0.6031746031746031
         },
         "comparison": {
           "previous_id": null,
@@ -1001,7 +1422,7 @@
           "passed": true,
           "export_max_difference": 0,
           "javascript_verified": true,
-          "javascript_max_difference": 1.1102230246251565e-16,
+          "javascript_max_difference": 0,
           "texts_checked": 13
         },
         "requirements": {
@@ -1036,7 +1457,7 @@
         "protocol": {
           "seed": 42,
           "cv": "StratifiedKFold(5, shuffle=True, random_state=42)",
-          "selection": "Mayor F1 macro medio de validación cruzada; empate: regresión logística.",
+          "selection": "Random Forest seleccionado para el chat. Se informa por separado el ganador por F1 macro medio de validación cruzada.",
           "parameters": {
             "naive_bayes": {
               "alpha": 0.25
@@ -1044,6 +1465,11 @@
             "logistic_regression": {
               "C": 8,
               "max_iter": 2000
+            },
+            "random_forest": {
+              "n_estimators": 48,
+              "random_state": 42,
+              "n_jobs": 1
             }
           },
           "evaluation_policy": "80 consultas conocidas de desarrollo; el conjunto final reservado no participa en entrenamiento ni selección."
@@ -1051,8 +1477,8 @@
         "hashes": {
           "base_file_sha256": "7af90b4134f51e9fa01c144f11f981078029a177df1001493b85818404c64e08",
           "evaluation_file_sha256": "946a397dd8acc1ec3f1b8c0aeda90008567235ae41389030033ed831e0673271",
-          "training_snapshot_sha256": "2138c99209230d60f2e18f290c616334519b107678daac3b22d4487409ff1aba",
-          "preprocessing_sha256": "44957ef65209bbc557d9d8b706c85cad797ec41fab1dd7e37f1048cb05df11f6"
+          "training_snapshot_sha256": "67f88edb963686f1efe4617965fe469775b64130aea22b719168ad48fcc8f4e5",
+          "preprocessing_sha256": "630ff5a8afca484d7eb5566740f94c3bbca8c0cd6883ac494d47313ce931cf6a"
         },
         "curve": [
           {
@@ -1193,90 +1619,36 @@
         ],
         "curve_verified": true,
         "kind": "provisional",
-        "model_url": "./api/versions/7381f0d9-b590-421b-b8d1-08dd7c00bf1b/model.json"
+        "model_url": "./api/versions/418d84aa-ddef-46f3-b566-e902c43c53f1/model.json"
       }
     ],
-    "run_id": "7381f0d9-b590-421b-b8d1-08dd7c00bf1b",
-    "trained_revision": "37e359f337a49fce51807a89fe8b1daa1015f35be05f65e1d9a0279f82128db8",
-    "trained_at": "2026-11-18T21:22:25.335Z",
+    "run_id": "418d84aa-ddef-46f3-b566-e902c43c53f1",
+    "trained_revision": "c5e8759c4fe60353cc139ad3d600668541cb911364d9f93763009152a01ed531",
+    "trained_at": "2026-12-01T22:20:18.763Z",
     "journey": 1,
     "stale": false,
     "result": {
-      "accuracy": 0.875,
-      "precision_macro": 0.8953125000000001,
-      "recall_macro": 0.875,
-      "f1_macro": 0.8733925796425797,
+      "accuracy": 0.5375,
+      "precision_macro": 0.8129102316602317,
+      "recall_macro": 0.5375000000000001,
+      "f1_macro": 0.5787698412698412,
       "confusion_matrix": [
         [
-          5,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
           3,
           0,
           0,
           1,
           0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          4,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          5,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           0
         ],
         [
@@ -1300,6 +1672,41 @@
         [
           0,
           0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
           0,
           0,
           0,
@@ -1313,54 +1720,19 @@
           0,
           0,
           0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          4,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          4,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           0,
           0
         ],
         [
           0,
           0,
-          1,
+          0,
+          0,
+          3,
+          2,
           0,
           0,
           0,
-          0,
-          0,
-          4,
           0,
           0,
           0,
@@ -1374,35 +1746,17 @@
           0,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          5,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          1,
+          2,
           0,
           3,
           0,
           0,
           0,
           0,
+          0,
+          0,
+          0,
+          0,
           0
         ],
         [
@@ -1410,14 +1764,86 @@
           0,
           0,
           0,
+          1,
+          0,
+          0,
+          3,
           0,
           0,
           0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
           0,
           0,
           0,
           0,
           4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
           0,
           0,
           0,
@@ -1428,6 +1854,7 @@
           0,
           0,
           0,
+          1,
           0,
           0,
           0,
@@ -1435,8 +1862,7 @@
           0,
           0,
           0,
-          0,
-          5,
+          4,
           0,
           0,
           0
@@ -1460,119 +1886,119 @@
           0
         ],
         [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          5,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           0,
           0,
           0,
           0,
           1,
-          4
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
         ]
       ],
       "per_class": {
         "almacenamiento": {
-          "precision": 0.8333333333333334,
-          "recall": 1,
-          "f1-score": 0.9090909090909091,
-          "support": 5
-        },
-        "ayuda": {
           "precision": 1,
           "recall": 0.6,
           "f1-score": 0.75,
           "support": 5
         },
+        "ayuda": {
+          "precision": 0,
+          "recall": 0,
+          "f1-score": 0,
+          "support": 5
+        },
         "carga": {
+          "precision": 1,
+          "recall": 0.6,
+          "f1-score": 0.75,
+          "support": 5
+        },
+        "conexion": {
           "precision": 0.8,
           "recall": 0.8,
           "f1-score": 0.8,
           "support": 5
         },
-        "conexion": {
-          "precision": 0.8333333333333334,
-          "recall": 1,
-          "f1-score": 0.9090909090909091,
-          "support": 5
-        },
         "contacto": {
-          "precision": 0.625,
+          "precision": 0.13513513513513514,
           "recall": 1,
-          "f1-score": 0.7692307692307693,
+          "f1-score": 0.23809523809523808,
           "support": 5
         },
         "controles": {
           "precision": 1,
-          "recall": 1,
-          "f1-score": 1,
+          "recall": 0.4,
+          "f1-score": 0.5714285714285714,
           "support": 5
         },
         "despedida": {
-          "precision": 0.8,
-          "recall": 0.8,
-          "f1-score": 0.8,
-          "support": 5
-        },
-        "encendido": {
-          "precision": 1,
-          "recall": 0.8,
-          "f1-score": 0.8888888888888888,
-          "support": 5
-        },
-        "liquidos": {
-          "precision": 0.8,
-          "recall": 0.8,
-          "f1-score": 0.8,
-          "support": 5
-        },
-        "pantalla": {
-          "precision": 1,
-          "recall": 1,
-          "f1-score": 1,
-          "support": 5
-        },
-        "presupuesto": {
           "precision": 1,
           "recall": 0.6,
           "f1-score": 0.75,
           "support": 5
         },
+        "encendido": {
+          "precision": 1,
+          "recall": 0.6,
+          "f1-score": 0.75,
+          "support": 5
+        },
+        "liquidos": {
+          "precision": 1,
+          "recall": 0.4,
+          "f1-score": 0.5714285714285714,
+          "support": 5
+        },
+        "pantalla": {
+          "precision": 1,
+          "recall": 0.4,
+          "f1-score": 0.5714285714285714,
+          "support": 5
+        },
+        "presupuesto": {
+          "precision": 1,
+          "recall": 0.2,
+          "f1-score": 0.3333333333333333,
+          "support": 5
+        },
         "rendimiento": {
           "precision": 1,
-          "recall": 0.8,
-          "f1-score": 0.8888888888888888,
+          "recall": 0.2,
+          "f1-score": 0.3333333333333333,
           "support": 5
         },
         "saludo": {
           "precision": 1,
-          "recall": 1,
-          "f1-score": 1,
+          "recall": 0.8,
+          "f1-score": 0.8888888888888888,
           "support": 5
         },
         "software": {
@@ -1582,41 +2008,41 @@
           "support": 5
         },
         "sonido": {
-          "precision": 0.8333333333333334,
-          "recall": 1,
-          "f1-score": 0.9090909090909091,
+          "precision": 0.5714285714285714,
+          "recall": 0.8,
+          "f1-score": 0.6666666666666666,
           "support": 5
         },
         "temperatura": {
-          "precision": 0.8,
-          "recall": 0.8,
-          "f1-score": 0.8,
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1-score": 0.2857142857142857,
           "support": 5
         },
-        "accuracy": 0.875,
+        "accuracy": 0.5375,
         "macro avg": {
-          "precision": 0.8953125000000001,
-          "recall": 0.875,
-          "f1-score": 0.8733925796425797,
+          "precision": 0.8129102316602317,
+          "recall": 0.5375000000000001,
+          "f1-score": 0.5787698412698412,
           "support": 80
         },
         "weighted avg": {
-          "precision": 0.8953125,
-          "recall": 0.875,
-          "f1-score": 0.8733925796425798,
+          "precision": 0.8129102316602317,
+          "recall": 0.5375,
+          "f1-score": 0.5787698412698412,
           "support": 80
         }
       },
-      "correct": 70,
+      "correct": 43,
       "total": 80,
-      "trained_at": "2026-11-18T21:22:25.335Z",
+      "trained_at": "2026-12-01T22:20:18.763Z",
       "total_examples": 241,
       "additional_examples": 1,
-      "selected_model": "logistic_regression",
-      "model_url": "./api/versions/7381f0d9-b590-421b-b8d1-08dd7c00bf1b/model.json",
-      "run_id": "7381f0d9-b590-421b-b8d1-08dd7c00bf1b",
+      "selected_model": "random_forest",
+      "model_url": "./api/versions/418d84aa-ddef-46f3-b566-e902c43c53f1/model.json",
+      "run_id": "418d84aa-ddef-46f3-b566-e902c43c53f1",
       "journey": 1,
-      "dataset_version": "5baa2c9cb2b2e4e796add16e3926ad91fdb1d028feedf117e4883aa986725192",
+      "dataset_version": "ad84e1280ef228f164bb4fc907579e6400e36392dc997539f6056950a2249525",
       "approval_status": "provisional"
     }
   },

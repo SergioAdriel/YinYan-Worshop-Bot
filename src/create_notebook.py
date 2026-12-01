@@ -17,12 +17,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def build(version_id=None):
     notebook = new_notebook(cells=[
-        md("""# Prototipo funcional — Avance al 18 de noviembre de 2026
+        md("""# Prototipo funcional — Revisión al 1 de diciembre de 2026
 
 **Proyecto Final I — Chatbot Inteligente mediante Aprendizaje Automático.**
 Opción B: soporte técnico informático limitado a computadoras, celulares y
 consolas. **Desarrollador principal: Sergio Adriel Muñoz Camarena.**
-Corte de documentación: **18 de noviembre de 2026**; cada ejecución imprime su
+Corte de documentación: **1 de diciembre de 2026**; cada ejecución imprime su
 propia fecha y la instantánea de datos utilizada.
 
 **Entrega final prevista: 4 de diciembre de 2026.** Este documento presenta un
@@ -84,7 +84,7 @@ from src.current_experiment import build_current_experiment
 get_ipython().run_line_magic('matplotlib', 'inline')
 DOCUMENT_VERSION = None
 protected = ['data/simulation.json', 'data/test.csv', 'data/train.csv', 'web/model.json',
-             'web/simulation/day-15.json', 'reports/metrics.json']
+             'web/simulation/day-15.json', 'data/reference/metrics.json']
 before_hashes = {name: sha256((ROOT/name).read_bytes()).hexdigest() for name in protected}
 team = json.loads((ROOT/'docs/equipo.json').read_text(encoding='utf-8-sig'))
 print('Python', platform.python_version(), '| scikit-learn', sklearn.__version__)
@@ -180,11 +180,16 @@ print('Primeros términos:', exploratory.get_feature_names_out()[:25])
 
 Naive Bayes multinomial (`alpha=0.25`) y regresión logística (`C=8`,
 `max_iter=2000`) usan cinco pliegues estratificados, semilla 42 y la misma
-representación. No se realizó una búsqueda exhaustiva de parámetros.
+representación. Random Forest se compara con el mismo protocolo y los parámetros
+congelados en la jornada; la versión activa contiene 48 árboles. No se realizó
+una búsqueda exhaustiva de parámetros.
 La celda vuelve a ejecutar CV explícitamente y verifica el resultado.
 
 El mayor F1 macro medio identifica al ganador. Las jornadas con Random Forest
-lo seleccionan para el chat y muestran por separado el resultado de validación.
+lo conservan para inspeccionar rutas, condiciones TF-IDF y probabilidades de
+hojas. Esta decisión educativa se distingue del rendimiento: en la jornada
+activa la regresión logística obtiene mejor F1. El bosque no se presenta como
+el ganador de validación.
 """),
         code("""pipelines = {
     'naive_bayes': make_pipeline(MultinomialNB(alpha=0.25)),
@@ -302,11 +307,16 @@ alertas; el clasificador determina las intenciones ordinarias.
 Antes del turno se usa `recibir-aportes.cmd`; luego `iniciar.cmd`, responsable,
 consultas y revisión de categorías. Los ejemplos empiezan pendientes; solo los
 aprobados entran en la siguiente jornada. `subir-aportes.cmd` confirma y envía
-`data/team/`. Se conserva la hora de cada consulta. Los modelos personalizados
-siguen locales y se reentrenan después de recibir ejemplos. Las predicciones
+`data/team/` y `data/training/`. Se conservan consultas, ejemplos, modelos e
+instantáneas con sus responsables y fechas. Las predicciones
 del propio bot no se incorporan automáticamente como etiquetas correctas.
 
-La evidencia siguiente corresponde al modelo base con la misma configuración
+La exportación pública se prepara con `node scripts/build.mjs` en `dist/`.
+Carga el Random Forest activo y mantiene contexto e inspección de árboles
+sin publicar consultas ni ofrecer entrenamiento. Los mensajes públicos
+permanecen en memoria hasta reiniciar o recargar.
+
+La evidencia siguiente corresponde a la versión documentada con la misma configuración
 de la página; no representa sesiones de alumnos. Se regenera con
 `node scripts/check-current-dialogue.mjs`. La suite general usa
 `node --test tests/*.test.mjs`. La ausencia de evidencia se informa sin inventarla.

@@ -86,7 +86,7 @@ async function exercise(name, command, arguments_) {
 
   async function load(seed = []) {
     const injection = await cdp('Page.addScriptToEvaluateOnNewDocument', {source:
-      `if(location.origin===${JSON.stringify(origin)}){localStorage.setItem('yinyan-active-author','sergio');localStorage.setItem(${JSON.stringify(pendingKey)},${JSON.stringify(JSON.stringify(seed))});}`});
+      `if(location.origin===${JSON.stringify(origin)}){for(const key of Object.keys(localStorage)){if(key.startsWith(${JSON.stringify(pendingKey + ':record:')}))localStorage.removeItem(key);}localStorage.setItem('yinyan-active-author','sergio');localStorage.setItem(${JSON.stringify(pendingKey)},${JSON.stringify(JSON.stringify(seed))});}`});
     try {
       await cdp('Page.navigate', {url: origin});
       await waitUntil(() => evaluate(`document.getElementById('model-status')?.classList.contains('ready') && !document.getElementById('message-input').disabled`), `${name}: no se pudo cargar el chat`);

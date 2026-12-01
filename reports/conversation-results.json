@@ -159,7 +159,7 @@
           "response": {
             "text": "Vamos a revisar las señales de encendido. Al intentar encenderlo, ¿hay alguna luz, vibración o sonido?",
             "intent": "encendido",
-            "confidence": 0.792719510908801,
+            "confidence": 0.6875,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -180,7 +180,7 @@
           "response": {
             "text": "Gracias. Seguimos con tu computadora: ¿Ya probaste otro enchufe y un cargador compatible en buen estado?",
             "intent": "encendido",
-            "confidence": 0.4792562399683219,
+            "confidence": 0.6875,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -201,8 +201,8 @@
           "response": {
             "text": "Para tu computadora, con el problema de no enciende: Una falla de encendido puede venir del cargador, batería o circuitos internos. Limita las pruebas a conexiones externas compatibles; si no cambia, hace falta diagnóstico en taller antes de reemplazar piezas.\n\nEsto es orientación inicial, no un diagnóstico confirmado. Puedes copiar el resumen de esta conversación y compartirlo con el taller por Instagram.",
             "intent": "encendido",
-            "confidence": 0.2365971183877635,
-            "accepted": false,
+            "confidence": 0.6458333333333334,
+            "accepted": true,
             "actions": [
               {
                 "label": "Contactar por Instagram",
@@ -226,8 +226,8 @@
           "response": {
             "text": "Si tu computadora sigue con el problema de no enciende después de las comprobaciones, solicita revisión física. Si no hay ninguna señal, revisa solo el enchufe y un cable o cargador compatible en buen estado. Si hay luz o sonido pero no imagen, la revisión debe concentrarse en la pantalla o salida de video. No abras la fuente ni hagas puentes eléctricos.",
             "intent": "encendido",
-            "confidence": 0.2100495636623625,
-            "accepted": false,
+            "confidence": 0.6041666666666666,
+            "accepted": true,
             "actions": [
               {
                 "label": "Contactar por Instagram",
@@ -253,41 +253,41 @@
           "expected": "rendimiento",
           "prediction": {
             "intent": "rendimiento",
-            "confidence": 0.3544672221263244,
-            "margin": 0.1139760970053331,
-            "knownRatio": 0.75,
+            "confidence": 0.3958333333333333,
+            "margin": 0.24999999999999997,
+            "knownRatio": 1,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "rendimiento",
-                "confidence": 0.3544672221263244
+                "confidence": 0.3958333333333333
               },
               {
                 "intent": "software",
-                "confidence": 0.24049112512099133
+                "confidence": 0.14583333333333334
               },
               {
                 "intent": "temperatura",
-                "confidence": 0.04735218283517798
+                "confidence": 0.125
               }
             ],
             "probabilities": [
-              0.024192487125618736,
-              0.024415285277460883,
-              0.029352983634159172,
-              0.028835068290227403,
-              0.024047837292203302,
-              0.029340544298625794,
-              0.022573589885931736,
-              0.025868279724704055,
-              0.04162595000877713,
-              0.029414132838426556,
-              0.028193239805849483,
-              0.3544672221263244,
-              0.021327859363727577,
-              0.24049112512099133,
-              0.028502212371794334,
-              0.04735218283517798
+              0.041666666666666664,
+              0.020833333333333332,
+              0.0625,
+              0,
+              0.10416666666666667,
+              0.041666666666666664,
+              0,
+              0,
+              0.020833333333333332,
+              0.020833333333333332,
+              0,
+              0.3958333333333333,
+              0.020833333333333332,
+              0.14583333333333334,
+              0,
+              0.125
             ],
             "tokens": [
               "laptop",
@@ -295,12 +295,12 @@
               "abrir",
               "programa"
             ],
-            "model": "logistic_regression"
+            "model": "random_forest"
           },
           "response": {
             "text": "Vamos a ubicar cuándo se vuelve lento. ¿La lentitud afecta a todo el equipo o solo a un programa, juego o página?",
             "intent": "rendimiento",
-            "confidence": 0.3544672221263244,
+            "confidence": 0.3958333333333333,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -321,41 +321,41 @@
           "expected": "carga",
           "prediction": {
             "intent": "carga",
-            "confidence": 0.3608375700054277,
-            "margin": 0.2631820943071049,
+            "confidence": 0.5208333333333334,
+            "margin": 0.4166666666666667,
             "knownRatio": 0.75,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "carga",
-                "confidence": 0.3608375700054277
+                "confidence": 0.5208333333333334
               },
               {
-                "intent": "encendido",
-                "confidence": 0.09765547569832285
+                "intent": "contacto",
+                "confidence": 0.10416666666666667
               },
               {
-                "intent": "sonido",
-                "confidence": 0.051972908368832206
+                "intent": "pantalla",
+                "confidence": 0.10416666666666667
               }
             ],
             "probabilities": [
-              0.03433554716628113,
-              0.032231189118750364,
-              0.3608375700054277,
-              0.03168490058014602,
-              0.04157506055782517,
-              0.049450349900007295,
-              0.028725322395844122,
-              0.09765547569832285,
-              0.039825520458092,
-              0.03656560404841008,
-              0.03327403426300667,
-              0.04233261387060171,
-              0.027029688305044063,
-              0.050541356968864914,
-              0.051972908368832206,
-              0.041962858294543944
+              0.020833333333333332,
+              0.041666666666666664,
+              0.5208333333333334,
+              0,
+              0.10416666666666667,
+              0,
+              0.041666666666666664,
+              0,
+              0.08333333333333333,
+              0.10416666666666667,
+              0,
+              0.041666666666666664,
+              0.020833333333333332,
+              0,
+              0,
+              0.020833333333333332
             ],
             "tokens": [
               "telefono",
@@ -363,12 +363,12 @@
               "reconocer",
               "cargador"
             ],
-            "model": "logistic_regression"
+            "model": "random_forest"
           },
           "response": {
             "text": "Revisemos la carga sin abrir el equipo. ¿Aparece el indicador de carga al conectar un cable y cargador compatibles?",
             "intent": "carga",
-            "confidence": 0.3608375700054277,
+            "confidence": 0.5208333333333334,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -389,41 +389,41 @@
           "expected": "conexion",
           "prediction": {
             "intent": "conexion",
-            "confidence": 0.8293686659438021,
-            "margin": 0.809315019519421,
+            "confidence": 0.5,
+            "margin": 0.3958333333333333,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "conexion",
-                "confidence": 0.8293686659438021
-              },
-              {
-                "intent": "contacto",
-                "confidence": 0.020053646424381125
+                "confidence": 0.5
               },
               {
                 "intent": "encendido",
-                "confidence": 0.018927061161874224
+                "confidence": 0.10416666666666667
+              },
+              {
+                "intent": "rendimiento",
+                "confidence": 0.08333333333333333
               }
             ],
             "probabilities": [
-              0.011651804959800914,
-              0.01067835585637937,
-              0.013705442215068987,
-              0.8293686659438021,
-              0.020053646424381125,
-              0.007682161346856236,
-              0.007092286605293964,
-              0.018927061161874224,
-              0.006610778302497522,
-              0.0113054448777225,
-              0.007171269494989639,
-              0.009347317266602994,
-              0.005970762330729683,
-              0.014691289141690824,
-              0.017770456016286885,
-              0.00797325805602298
+              0.020833333333333332,
+              0,
+              0.0625,
+              0.5,
+              0.0625,
+              0,
+              0,
+              0.10416666666666667,
+              0,
+              0.020833333333333332,
+              0,
+              0.08333333333333333,
+              0,
+              0.020833333333333332,
+              0.041666666666666664,
+              0.08333333333333333
             ],
             "tokens": [
               "no",
@@ -433,12 +433,12 @@
               "red",
               "inalambrica"
             ],
-            "model": "logistic_regression"
+            "model": "random_forest"
           },
           "response": {
             "text": "Vamos a separar una falla de la red de una falla del equipo. ¿Otros dispositivos pueden navegar usando la misma red?",
             "intent": "conexion",
-            "confidence": 0.8293686659438021,
+            "confidence": 0.5,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -459,53 +459,53 @@
           "expected": "pantalla",
           "prediction": {
             "intent": "pantalla",
-            "confidence": 0.68957453656904,
-            "margin": 0.6495389275844947,
+            "confidence": 0.5,
+            "margin": 0.375,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "pantalla",
-                "confidence": 0.68957453656904
+                "confidence": 0.5
               },
               {
                 "intent": "liquidos",
-                "confidence": 0.04003560898454527
+                "confidence": 0.125
               },
               {
-                "intent": "software",
-                "confidence": 0.028865075821567335
+                "intent": "conexion",
+                "confidence": 0.10416666666666667
               }
             ],
             "probabilities": [
-              0.016740574688623257,
-              0.021500129892792316,
-              0.021476580204129514,
-              0.014812577672804163,
-              0.01724361775461132,
-              0.017134594063723727,
-              0.01541044223037478,
-              0.019819577242841495,
-              0.04003560898454527,
-              0.68957453656904,
-              0.02559588270441365,
-              0.018910058769072736,
-              0.014302069886089178,
-              0.028865075821567335,
-              0.019960462517457388,
-              0.01861821099791373
+              0,
+              0,
+              0.020833333333333332,
+              0.10416666666666667,
+              0.020833333333333332,
+              0,
+              0.020833333333333332,
+              0,
+              0.125,
+              0.5,
+              0.10416666666666667,
+              0.020833333333333332,
+              0.020833333333333332,
+              0.0625,
+              0,
+              0
             ],
             "tokens": [
               "pantalla",
               "celular",
               "rayas"
             ],
-            "model": "logistic_regression"
+            "model": "random_forest"
           },
           "response": {
             "text": "Vamos a revisar las señales de imagen sin desmontar nada. ¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?",
             "intent": "pantalla",
-            "confidence": 0.68957453656904,
+            "confidence": 0.5,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -531,7 +531,7 @@
           "response": {
             "text": "Dime qué equipo tienes y qué ocurre exactamente: por ejemplo, si no enciende, no carga o falla la pantalla.",
             "intent": "aclaracion",
-            "confidence": 0.2377666393581851,
+            "confidence": 0.2708333333333333,
             "accepted": false,
             "actions": [],
             "suggestions": [
@@ -551,17 +551,12 @@
         {
           "user": "¿Quién ganó el partido de fútbol?",
           "response": {
-            "text": "No entendí bien esa consulta. Dime qué le pasa a tu computadora, celular o consola, o elige una de las opciones.",
+            "text": "Solo puedo orientar sobre fallas de computadoras, celulares y consolas. ¿Qué problema presenta tu equipo?",
             "intent": "desconocida",
-            "confidence": 0.08031608043920331,
+            "confidence": 0.3958333333333333,
             "accepted": false,
             "actions": [],
-            "suggestions": [
-              "No enciende",
-              "No carga",
-              "Falla la pantalla",
-              "Se reinicia y sale el logo"
-            ],
+            "suggestions": [],
             "context": {
               "device": null,
               "issue": null,
@@ -580,7 +575,7 @@
           "response": {
             "text": "El costo depende del equipo, el diagnóstico y las piezas necesarias. No tengo una tarifa confirmada ni puedo emitir una cotización. Contacta a YinYan Workshop por Instagram y comparte el modelo y el resumen de la falla.",
             "intent": "presupuesto",
-            "confidence": 0.8484332034285553,
+            "confidence": 0.8125,
             "accepted": true,
             "actions": [
               {
@@ -603,10 +598,10 @@
         {
           "user": "¿Dónde están ubicados?",
           "response": {
-            "text": "El canal de contacto disponible es @yinyan_workshop en Instagram. Pregunta directamente por el horario, dirección y cómo llevar tu equipo. Esta conversación no crea una cita ni una orden de servicio.",
+            "text": "Contacta a @yinyan_workshop en Instagram para confirmar ubicación y horario. No tengo esos datos verificados.",
             "intent": "contacto",
-            "confidence": 0.6322455920917075,
-            "accepted": true,
+            "confidence": 0.3541666666666667,
+            "accepted": false,
             "actions": [
               {
                 "label": "Contactar por Instagram",
@@ -653,7 +648,7 @@
           "response": {
             "text": "Necesito una consulta completa para interpretar esa respuesta. Dime qué equipo tienes y qué falla presenta.",
             "intent": "aclaracion",
-            "confidence": 0.4792562399683219,
+            "confidence": 0.3125,
             "accepted": false,
             "actions": [],
             "suggestions": [
@@ -678,52 +673,52 @@
           "expected": "rendimiento",
           "prediction": {
             "intent": "rendimiento",
-            "confidence": 0.7460969296686918,
-            "margin": 0.7189491416995888,
+            "confidence": 0.5416666666666666,
+            "margin": 0.41666666666666663,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "rendimiento",
-                "confidence": 0.7460969296686918
+                "confidence": 0.5416666666666666
               },
               {
-                "intent": "software",
-                "confidence": 0.02714778796910301
+                "intent": "contacto",
+                "confidence": 0.125
               },
               {
-                "intent": "liquidos",
-                "confidence": 0.026538656207136788
+                "intent": "ayuda",
+                "confidence": 0.08333333333333333
               }
             ],
             "probabilities": [
-              0.014505836663696155,
-              0.01408366831542731,
-              0.018740733547850226,
-              0.014178662448824719,
-              0.017628787345483274,
-              0.013704600268283374,
-              0.01274757859020137,
-              0.016763340174771588,
-              0.026538656207136788,
-              0.018030711110654664,
-              0.014090597809452092,
-              0.7460969296686918,
-              0.011796513485102699,
-              0.02714778796910301,
-              0.01485421488933788,
-              0.019091381505983055
+              0.020833333333333332,
+              0.08333333333333333,
+              0.020833333333333332,
+              0,
+              0.125,
+              0,
+              0,
+              0.020833333333333332,
+              0.020833333333333332,
+              0.020833333333333332,
+              0.041666666666666664,
+              0.5416666666666666,
+              0,
+              0,
+              0.041666666666666664,
+              0.0625
             ],
             "tokens": [
               "computadora",
               "lento"
             ],
-            "model": "logistic_regression"
+            "model": "random_forest"
           },
           "response": {
             "text": "Vamos a ubicar cuándo se vuelve lento. ¿La lentitud afecta a todo el equipo o solo a un programa, juego o página?",
             "intent": "rendimiento",
-            "confidence": 0.7460969296686918,
+            "confidence": 0.5416666666666666,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -744,53 +739,53 @@
           "expected": "carga",
           "prediction": {
             "intent": "carga",
-            "confidence": 0.8016329766868403,
-            "margin": 0.768646804272444,
+            "confidence": 0.7708333333333334,
+            "margin": 0.6666666666666667,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "carga",
-                "confidence": 0.8016329766868403
+                "confidence": 0.7708333333333334
               },
               {
-                "intent": "encendido",
-                "confidence": 0.03298617241439629
+                "intent": "almacenamiento",
+                "confidence": 0.10416666666666667
               },
               {
                 "intent": "conexion",
-                "confidence": 0.019367597620716933
+                "confidence": 0.08333333333333333
               }
             ],
             "probabilities": [
-              0.01877636482547024,
-              0.009034139735040697,
-              0.8016329766868403,
-              0.019367597620716933,
-              0.0062836929494106885,
-              0.012325705227327198,
-              0.007514840897380492,
-              0.03298617241439629,
-              0.012782821180254623,
-              0.01347102449039899,
-              0.009572217841199594,
-              0.007495266412546655,
-              0.005891619095645038,
-              0.01936373554076688,
-              0.015722883733966873,
-              0.007778941348638248
+              0.10416666666666667,
+              0,
+              0.7708333333333334,
+              0.08333333333333333,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.020833333333333332,
+              0,
+              0.020833333333333332,
+              0,
+              0,
+              0,
+              0
             ],
             "tokens": [
               "celular",
               "no",
               "cargar"
             ],
-            "model": "logistic_regression"
+            "model": "random_forest"
           },
           "response": {
             "text": "Revisemos la carga sin abrir el equipo. ¿Aparece el indicador de carga al conectar un cable y cargador compatibles?",
             "intent": "carga",
-            "confidence": 0.8016329766868403,
+            "confidence": 0.7708333333333334,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -811,53 +806,53 @@
           "expected": "temperatura",
           "prediction": {
             "intent": "temperatura",
-            "confidence": 0.7590749384679473,
-            "margin": 0.6984862138389799,
+            "confidence": 0.9375,
+            "margin": 0.9166666666666666,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "temperatura",
-                "confidence": 0.7590749384679473
+                "confidence": 0.9375
               },
               {
-                "intent": "rendimiento",
-                "confidence": 0.06058872462896735
+                "intent": "ayuda",
+                "confidence": 0.020833333333333332
               },
               {
-                "intent": "liquidos",
-                "confidence": 0.014911895356438037
+                "intent": "carga",
+                "confidence": 0.020833333333333332
               }
             ],
             "probabilities": [
-              0.012581123905978295,
-              0.014175731926115737,
-              0.00920507917027028,
-              0.011743355633657306,
-              0.013698547544112101,
-              0.013535487436758333,
-              0.010077940703144144,
-              0.013022100279519467,
-              0.014911895356438037,
-              0.014696961127441475,
-              0.014672826296863282,
-              0.06058872462896735,
-              0.01273419118683855,
-              0.013226617375098046,
-              0.012054478960850329,
-              0.7590749384679473
+              0,
+              0.020833333333333332,
+              0.020833333333333332,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.020833333333333332,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.9375
             ],
             "tokens": [
               "consola",
               "calentar",
               "mucho"
             ],
-            "model": "logistic_regression"
+            "model": "random_forest"
           },
           "response": {
             "text": "Vamos a revisar cuándo aparece el calentamiento. ¿Se calienta incluso en reposo o principalmente al jugar o usar aplicaciones exigentes?",
             "intent": "temperatura",
-            "confidence": 0.7590749384679473,
+            "confidence": 0.9375,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -878,53 +873,53 @@
           "expected": "encendido",
           "prediction": {
             "intent": "encendido",
-            "confidence": 0.792719510908801,
-            "margin": 0.7697114869190754,
+            "confidence": 0.6875,
+            "margin": 0.5833333333333334,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "encendido",
-                "confidence": 0.792719510908801
-              },
-              {
-                "intent": "conexion",
-                "confidence": 0.02300802398972558
+                "confidence": 0.6875
               },
               {
                 "intent": "sonido",
-                "confidence": 0.022760638839175375
+                "confidence": 0.10416666666666667
+              },
+              {
+                "intent": "almacenamiento",
+                "confidence": 0.0625
               }
             ],
             "probabilities": [
-              0.01909793442524905,
-              0.007811051328367191,
-              0.011791049292971771,
-              0.02300802398972558,
-              0.008498256899165495,
-              0.01807747088992967,
-              0.007921461007276528,
-              0.792719510908801,
-              0.016188737063892004,
-              0.02056104854154565,
-              0.007254286807450969,
-              0.012357637058979869,
-              0.006361382380040705,
-              0.015744796799122003,
-              0.022760638839175375,
-              0.009846713768306974
+              0.0625,
+              0,
+              0.020833333333333332,
+              0.041666666666666664,
+              0,
+              0,
+              0,
+              0.6875,
+              0,
+              0.0625,
+              0,
+              0.020833333333333332,
+              0,
+              0,
+              0.10416666666666667,
+              0
             ],
             "tokens": [
               "computadora",
               "no",
               "encender"
             ],
-            "model": "logistic_regression"
+            "model": "random_forest"
           },
           "response": {
             "text": "Vamos a revisar las señales de encendido. Al intentar encenderlo, ¿hay alguna luz, vibración o sonido?",
             "intent": "encendido",
-            "confidence": 0.792719510908801,
+            "confidence": 0.6875,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -944,42 +939,42 @@
           "text": "El control de mi consola no responde",
           "expected": "controles",
           "prediction": {
-            "intent": "controles",
-            "confidence": 0.5631404436799488,
-            "margin": 0.4732972255205183,
+            "intent": "encendido",
+            "confidence": 0.2708333333333333,
+            "margin": 0.020833333333333315,
             "knownRatio": 1,
-            "accepted": true,
+            "accepted": false,
             "alternatives": [
               {
-                "intent": "controles",
-                "confidence": 0.5631404436799488
-              },
-              {
                 "intent": "encendido",
-                "confidence": 0.08984321815943047
+                "confidence": 0.2708333333333333
               },
               {
-                "intent": "pantalla",
-                "confidence": 0.0761754337898587
+                "intent": "controles",
+                "confidence": 0.25
+              },
+              {
+                "intent": "sonido",
+                "confidence": 0.16666666666666666
               }
             ],
             "probabilities": [
-              0.027045712816901702,
-              0.014884514981657946,
-              0.0166226268177247,
-              0.04413726265265697,
-              0.013023174207468256,
-              0.5631404436799488,
-              0.012543616538279907,
-              0.08984321815943047,
-              0.024152754641524693,
-              0.0761754337898587,
-              0.019287635710040524,
-              0.026178418658508104,
-              0.010124612722293395,
-              0.024080285742942503,
-              0.021699141635503467,
-              0.017061147245259867
+              0.10416666666666667,
+              0.020833333333333332,
+              0,
+              0.10416666666666667,
+              0,
+              0.25,
+              0,
+              0.2708333333333333,
+              0.020833333333333332,
+              0.0625,
+              0,
+              0,
+              0,
+              0,
+              0.16666666666666666,
+              0
             ],
             "tokens": [
               "control",
@@ -987,23 +982,24 @@
               "no",
               "responde"
             ],
-            "model": "logistic_regression"
+            "model": "random_forest"
           },
           "response": {
-            "text": "Vamos a revisar la conexión y respuesta del control. ¿El control no se conecta o se conecta y fallan botones o palancas?",
-            "intent": "controles",
-            "confidence": 0.5631404436799488,
-            "accepted": true,
+            "text": "No entendí bien esa consulta. Dime qué le pasa a tu computadora, celular o consola, o elige una de las opciones.",
+            "intent": "desconocida",
+            "confidence": 0.2708333333333333,
+            "accepted": false,
             "actions": [],
             "suggestions": [
-              "Sí",
-              "No",
-              "No estoy seguro"
+              "No enciende",
+              "No carga",
+              "Falla la pantalla",
+              "Se reinicia y sale el logo"
             ],
             "context": {
-              "device": "consola",
-              "issue": "controles",
-              "stage": "pregunta_1"
+              "device": null,
+              "issue": null,
+              "stage": "inicio"
             },
             "safety": false
           }
@@ -1018,7 +1014,7 @@
           "response": {
             "text": "Revisemos la carga sin abrir el equipo. ¿Aparece el indicador de carga al conectar un cable y cargador compatibles?",
             "intent": "carga",
-            "confidence": 0.8016329766868403,
+            "confidence": 0.7708333333333334,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -1039,7 +1035,7 @@
           "response": {
             "text": "Gracias. Seguimos con tu celular: ¿El cable o el conector tienen daño visible, suciedad o se desconectan al moverlos?",
             "intent": "carga",
-            "confidence": 0.5485478751981884,
+            "confidence": 0.7291666666666666,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -1060,8 +1056,8 @@
           "response": {
             "text": "Para tu celular, con el problema de carga o batería: Comprueba únicamente conexiones externas y accesorios compatibles. Si el porcentaje no sube, se apaga al desconectarlo o el puerto está flojo, requiere revisión física; no se puede determinar la pieza solo por chat.\n\nEsto es orientación inicial, no un diagnóstico confirmado. Puedes copiar el resumen de esta conversación y compartirlo con el taller por Instagram.",
             "intent": "carga",
-            "confidence": 0.13443708970836998,
-            "accepted": false,
+            "confidence": 0.7291666666666666,
+            "accepted": true,
             "actions": [
               {
                 "label": "Contactar por Instagram",
@@ -1088,16 +1084,12 @@
         {
           "user": "Dame una receta de pastel",
           "response": {
-            "text": "Empecemos con una falla a la vez. Por ejemplo: «mi celular no carga» o «mi computadora está lenta». Haré preguntas de seguimiento y te daré comprobaciones básicas sin desmontar el equipo.",
-            "intent": "ayuda",
-            "confidence": 0.24250522831668717,
-            "accepted": true,
+            "text": "Solo puedo orientar sobre fallas de computadoras, celulares y consolas. ¿Qué problema presenta tu equipo?",
+            "intent": "desconocida",
+            "confidence": 0.3125,
+            "accepted": false,
             "actions": [],
-            "suggestions": [
-              "Mi laptop no enciende",
-              "No tengo internet",
-              "Quiero contactar al taller"
-            ],
+            "suggestions": [],
             "context": {
               "device": "celular",
               "issue": "carga",
@@ -1117,7 +1109,7 @@
           "response": {
             "text": "Si cayó líquido, deja de usarlo, apágalo si es posible sin riesgo y desconecta la alimentación externa. No lo cargues, no uses secadora y no lo metas en arroz. No intentes encenderlo para comprobar si funciona. Necesita revisión física cuanto antes.",
             "intent": "liquidos",
-            "confidence": 0.8402170177000419,
+            "confidence": 0.875,
             "accepted": true,
             "actions": [
               {
@@ -1139,8 +1131,8 @@
           "response": {
             "text": "Un equipo mojado no debe volver a encenderse ni cargarse para probarlo. Desconecta solo lo que puedas hacer con seguridad, evita calor y arroz, y solicita revisión. No puedo evaluar corrosión o daño interno desde el chat.",
             "intent": "liquidos",
-            "confidence": 0.18203359559564045,
-            "accepted": false,
+            "confidence": 0.375,
+            "accepted": true,
             "actions": [
               {
                 "label": "Contactar por Instagram",
@@ -1161,7 +1153,7 @@
           "response": {
             "text": "Abre el perfil de Instagram de YinYan Workshop para coordinar la revisión. Comparte el tipo de equipo, modelo y resumen del síntoma; el taller confirmará los siguientes pasos.",
             "intent": "contacto",
-            "confidence": 0.7015491856131315,
+            "confidence": 0.75,
             "accepted": true,
             "actions": [
               {

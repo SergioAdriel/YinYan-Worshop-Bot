@@ -1,37 +1,31 @@
 {
   "pdf": "docs/reporte-tecnico.pdf",
-  "cutoff_date": "2026-11-18",
+  "cutoff_date": "2026-12-01",
   "pages": 9,
   "main_content_pages": 7,
   "cover_pages": 1,
   "reference_pages": 1,
   "metrics_path": "reports/current-experiment.json",
-  "metrics_sha256": "82656aff1bd666feee1e392d50d48b48c3cddff3afebf5d7d5821eec0199576d",
-  "active_model": "logistic_regression",
+  "metrics_sha256": "bd58d03e2e46713357af6d61d26112a3623fa5ceb73788f57300486231391d1d",
+  "active_model": "random_forest",
   "cv_winner": "logistic_regression",
-  "selected_model": "logistic_regression",
-  "actual_errors_available": 10,
+  "selected_model": "random_forest",
+  "actual_errors_available": 29,
   "reported_error_texts": [
-    "Hasta otra ocasión, taller",
-    "¿Qué consultas de soporte admites?",
-    "Al presionar power mi portátil sigue completamente apagada"
+    "Buenísima tarde, gente del taller",
+    "Se resolvió mi duda, te agradezco",
+    "Antes de comenzar, dime para qué sirves"
   ],
   "notebook": {
     "code_cells": 12,
     "executed_cells": 12,
     "error_outputs": 0,
     "png_outputs": 4,
-    "sha256": "fa1300ae8668ded4f61ad761e5aef47ee3d59e4e5b25676e787057a0b7b49385"
+    "sha256": "05afe87d912ec39406860a53363ffb40e0c921af5773be814e2236d7ffba276f"
   },
   "team_information_pending": true,
-  "version_id": "861484ac-3558-43d4-a997-959aeec83d47",
-  "dataset_version": "fe8a9f036c9034573f51a2848d51b7adeb8a8d636a23c49f2842c1033b8a4105",
+  "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57",
+  "dataset_version": "2d0e246885a4b9d30988ad556735fe3ad6d6b40c818e3f8be99b9603f2fcf986",
   "provenance_note": "Base sintética identificada; jornadas posteriores con hora real y versiones conservadas.",
-  "test_is_development_evaluation": true,
-  "editorial_revision": {
-    "revised_at": "2026-11-22T04:36:11.855Z",
-    "original_sha256": "f64a315ac5c637cb246755f38175cdfca4c31afe32ea522feb80ddddc4fe2749",
-    "original_pdf_sha256": "d0734851e5c56dce3f8518324cf30ac68969453955434f1ccc6162e7538ab265",
-    "scope": "Actualización de prosa y presentación con las métricas existentes; no se ejecutaron celdas ni se repitió la evaluación."
-  }
+  "test_is_development_evaluation": true
 }

@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-01T22:19:34.563Z",
+  "passed": 6,
+  "failed": 0,
+  "failures": [],
+  "errors": [],
+  "requests": [
+    "/demo/",
+    "/demo/style.css",
+    "/demo/assets/logo-yinyan.jpeg",
+    "/demo/public.js",
+    "/demo/ml.js",
+    "/demo/dialogue.js",
+    "/demo/decision-map.js",
+    "/demo/model.json",
+    "/demo/favicon.svg"
+  ],
+  "subpath": "/demo/"
+}

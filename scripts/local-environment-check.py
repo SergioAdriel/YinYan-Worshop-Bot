@@ -45,7 +45,7 @@ def main():
     figure.savefig(png, format='png')
     assert png.getvalue().startswith(b'\x89PNG')
 
-    metrics = json.loads((ROOT/'reports/metrics.json').read_text(encoding='utf-8'))
+    metrics = json.loads((ROOT/'data/reference/metrics.json').read_text(encoding='utf-8'))
     for split, expected in metrics['data_hashes'].items():
         actual = sha256((ROOT/f'data/{split}.csv').read_bytes()).hexdigest()
         assert actual == expected, f'El conjunto {split} difiere de la versión evaluada.'
@@ -53,7 +53,7 @@ def main():
     assert len(training) == metrics['counts']['train']
 
     pipeline = joblib.load(ROOT/'models/selected_pipeline.joblib')
-    references = json.loads((ROOT/'reports/parity_reference.json').read_text(encoding='utf-8'))
+    references = json.loads((ROOT/'data/reference/parity_reference.json').read_text(encoding='utf-8'))
     messages = [sample['text'] for sample in references]
     actual_probabilities = pipeline.predict_proba(messages)
     expected_probabilities = np.array([sample['probabilities'] for sample in references])
