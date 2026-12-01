@@ -24,7 +24,7 @@ def write_status():
         ('Dominio único y delimitado, opción B', 'Cumplido', 'docs/dominio-e-intenciones.md: soporte de computadoras, celulares y consolas.'),
         ('Diez intenciones con significado y acciones', 'Cumplido', '16 intenciones en data/simulation.json y docs/dominio-e-intenciones.md.'),
         ('Doscientos ejemplos de entrenamiento', 'Cumplido' if state['counts']['approved'] >= 200 else 'Pendiente de datos', f"{state['counts']['approved']} muestras de base y aportaciones aprobadas."),
-        ('Veinte ejemplos por intención', checked['dataset'], f"Faltan {state['missing_examples_total']} ejemplos aprobados; tabla por intención más abajo."),
+        ('Veinte ejemplos por intención', checked['dataset'], f"Ejemplos aprobados que faltan: {state['missing_examples_total']}; tabla por intención más abajo."),
         ('Procedencia y datos estructurados', 'Cumplido', 'JSON/CSV; base sintética identificada y eventos reales nuevos en data/team/.'),
         ('Diversidad y revisión humana de los ejemplos nuevos', 'Pendiente de datos', 'Flujo de revisión implementado; completar y revisar las expresiones que faltan.'),
         ('Ausencia de duplicados y etiquetas contradictorias', functionality, 'Tokenización compartida y rechazo de coincidencias con base, benchmark y prueba final; tests/example-review.test.mjs.'),
@@ -65,7 +65,7 @@ def write_status():
     lines += [f'| {name} | {status} | {description} |' for name, status, description in rows]
     lines += ['', '## Distribución del dataset', '', '| Intención | Base | Aprobados con base | Pendientes | Rechazados | Faltan para 20 |', '| --- | ---: | ---: | ---: | ---: | ---: |']
     lines += [f"| {row['intent']} | {row['base']} | {row['approved']} | {row['pending']} | {row['rejected']} | {row['missing']} |" for row in state['per_intent']]
-    lines += ['', f"Faltan **{state['missing_examples_total']} ejemplos aprobados de entrenamiento** y **{max(0, 50-state['final_test_size'])} consultas de prueba final**. No se generaron muestras para aparentar cumplimiento.", '', '## Verificación del avance', '',
+    lines += ['', f"Ejemplos aprobados de entrenamiento que faltan: **{state['missing_examples_total']}**. Consultas de prueba final pendientes: **{max(0, 50-state['final_test_size'])}**. No se agregaron muestras para aparentar cumplimiento.", '', '## Verificación del avance', '',
               f"Suite de pruebas: {tests.get('passed', 0)}/{tests.get('tests', 0)} aprobadas, {tests.get('failed', 0)} fallidas, {tests.get('skipped', 0)} omitidas.",
               f"Navegador: {browser.get('passed', 0)} comprobaciones aprobadas y {browser.get('failed', 0)} fallidas; jornadas de QA aisladas en Temp."]
     if active:
@@ -74,6 +74,23 @@ def write_status():
                   f"Ejecución real: `{active['created_at']}` a `{active['finished_at']}`; responsable `{active['author']}`.",
                   f"Benchmark conocido: {values['correct']}/{values['total']} aciertos ({100*values['accuracy']:.2f} %), F1 macro {100*values['f1_macro']:.2f} %. Random Forest se conserva para inspeccionar árboles; el ganador de validación se informa por separado."]
     lines += ['', 'Las pruebas del sistema verifican componentes y flujos; no sustituyen la revisión lingüística, la nueva prueba reservada ni la demostración con preguntas del docente.', '']
+    lines += ['## Estado de las cinco áreas evaluadas', '',
+              '| Área | Estado actual | Pendiente o limitación |',
+              '| --- | --- | --- |',
+              f"| Dataset y PLN | {state['counts']['approved']} ejemplos; {len(state['per_intent'])} intenciones; PLN implementado | Faltan {state['missing_examples_total']} ejemplos aprobados para completar veinte por intención y cerrar la revisión de diversidad. |",
+              '| Entrenamiento y comparación | Tres clasificadores y cinco pliegues comparables | Random Forest se conserva para inspeccionar árboles; la regresión logística tiene mejor F1 en la jornada activa. |',
+              f"| Diseño conversacional | {checked['context']} | Mantener las comprobaciones de tres turnos, ambigüedad, temas ajenos y reinicio. |",
+              f"| Evaluación experimental | Métricas y matrices de desarrollo disponibles | Prueba final independiente: {state['final_test_size']}/50 consultas. No está completada. |",
+              f"| Integración y documentación | Documentos: {checked['documents']} | Completar institución y grupo; presentar la demostración y defensa del equipo. |", '',
+              'Esta revisión describe evidencias y pendientes; no asigna una calificación oficial.', '']
+    forest = read_json(ROOT / 'reports/forest-validation.json', {})
+    if forest.get('version_id') == registry.active_id() and forest.get('configurations'):
+        baseline = forest['configurations'][0]
+        selected = next(row for row in forest['configurations'] if row['configuration'] == forest['selected_configuration'])
+        lines += ['## Comparación adicional de Random Forest', '',
+                  f"Se compararon {len(forest['configurations'])} configuraciones con cinco pliegues del entrenamiento, semilla 42 y {forest['training_count']} ejemplos. F1 macro medio de la configuración original: {baseline['f1_macro_mean']:.4f}; mejor resultado de la búsqueda: {selected['f1_macro_mean']:.4f}.", '',
+                  'Se conserva el modelo activo. La búsqueda no utiliza la prueba final ni el benchmark para elegir parámetros. Repetir un entrenamiento idéntico no aporta datos nuevos ni garantiza mejoras.', '',
+                  'Resultados y parámetros: [forest-validation.json](reports/forest-validation.json).', '']
     (ROOT / 'ESTADO-RUBRICA.md').write_text('\n'.join(lines), encoding='utf-8')
     atomic_json(ROOT / 'reports/project-status.json', {'generated_at': datetime.now(timezone.utc).isoformat(),
         'active_id': registry.active_id(), 'requirements': [{'requirement': name, 'status': status, 'evidence': description} for name, status, description in rows],

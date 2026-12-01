@@ -9,7 +9,7 @@ Estados: **Cumplido**, **Pendiente de datos**, **Pendiente de verificación**, *
 | Dominio único y delimitado, opción B | Cumplido | docs/dominio-e-intenciones.md: soporte de computadoras, celulares y consolas. |
 | Diez intenciones con significado y acciones | Cumplido | 16 intenciones en data/simulation.json y docs/dominio-e-intenciones.md. |
 | Doscientos ejemplos de entrenamiento | Cumplido | 448 muestras de base y aportaciones aprobadas. |
-| Veinte ejemplos por intención | Pendiente de datos | Faltan 1 ejemplos aprobados; tabla por intención más abajo. |
+| Veinte ejemplos por intención | Pendiente de datos | Ejemplos aprobados que faltan: 1; tabla por intención más abajo. |
 | Procedencia y datos estructurados | Cumplido | JSON/CSV; base sintética identificada y eventos reales nuevos en data/team/. |
 | Diversidad y revisión humana de los ejemplos nuevos | Pendiente de datos | Flujo de revisión implementado; completar y revisar las expresiones que faltan. |
 | Ausencia de duplicados y etiquetas contradictorias | Cumplido | Tokenización compartida y rechazo de coincidencias con base, benchmark y prueba final; tests/example-review.test.mjs. |
@@ -64,11 +64,11 @@ Estados: **Cumplido**, **Pendiente de datos**, **Pendiente de verificación**, *
 | presupuesto | 15 | 22 | 0 | 0 | 0 |
 | contacto | 15 | 19 | 0 | 0 | 1 |
 
-Faltan **1 ejemplos aprobados de entrenamiento** y **50 consultas de prueba final**. No se generaron muestras para aparentar cumplimiento.
+Ejemplos aprobados de entrenamiento que faltan: **1**. Consultas de prueba final pendientes: **50**. No se agregaron muestras para aparentar cumplimiento.
 
 ## Verificación del avance
 
-Suite de pruebas: 117/117 aprobadas, 0 fallidas, 0 omitidas.
+Suite de pruebas: 118/118 aprobadas, 0 fallidas, 0 omitidas.
 Navegador: 12 comprobaciones aprobadas y 0 fallidas; jornadas de QA aisladas en Temp.
 
 Modelo activo: **random_forest**, jornada **11**, UUID `894e714b-0d55-40cc-bf00-60efdd08bf57`.
@@ -76,3 +76,23 @@ Ejecución real: `2026-11-25T20:38:46.469Z` a `2026-11-25T20:39:36.318Z`; respon
 Benchmark conocido: 51/80 aciertos (63.75 %), F1 macro 67.56 %. Random Forest se conserva para inspeccionar árboles; el ganador de validación se informa por separado.
 
 Las pruebas del sistema verifican componentes y flujos; no sustituyen la revisión lingüística, la nueva prueba reservada ni la demostración con preguntas del docente.
+
+## Estado de las cinco áreas evaluadas
+
+| Área | Estado actual | Pendiente o limitación |
+| --- | --- | --- |
+| Dataset y PLN | 448 ejemplos; 16 intenciones; PLN implementado | Faltan 1 ejemplos aprobados para completar veinte por intención y cerrar la revisión de diversidad. |
+| Entrenamiento y comparación | Tres clasificadores y cinco pliegues comparables | Random Forest se conserva para inspeccionar árboles; la regresión logística tiene mejor F1 en la jornada activa. |
+| Diseño conversacional | Cumplido | Mantener las comprobaciones de tres turnos, ambigüedad, temas ajenos y reinicio. |
+| Evaluación experimental | Métricas y matrices de desarrollo disponibles | Prueba final independiente: 0/50 consultas. No está completada. |
+| Integración y documentación | Documentos: Cumplido | Completar institución y grupo; presentar la demostración y defensa del equipo. |
+
+Esta revisión describe evidencias y pendientes; no asigna una calificación oficial.
+
+## Comparación adicional de Random Forest
+
+Se compararon 6 configuraciones con cinco pliegues del entrenamiento, semilla 42 y 448 ejemplos. F1 macro medio de la configuración original: 0.5915; mejor resultado de la búsqueda: 0.5915.
+
+Se conserva el modelo activo. La búsqueda no utiliza la prueba final ni el benchmark para elegir parámetros. Repetir un entrenamiento idéntico no aporta datos nuevos ni garantiza mejoras.
+
+Resultados y parámetros: [forest-validation.json](reports/forest-validation.json).

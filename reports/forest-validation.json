@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-12-01T22:24:43.900498+00:00",
+  "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57",
+  "approved_revision": "446c1681e4de1facf789128e3c073a908d4fb1fcc78714c9c46785935a1bd2c4",
+  "training_count": 448,
+  "sklearn_version": "1.7.2",
+  "selection": "Mayor F1 macro medio en cinco pliegues estratificados del entrenamiento; semilla 42.",
+  "final_holdout_used": false,
+  "benchmark_used_for_selection": false,
+  "configurations": [
+    {
+      "configuration": 1,
+      "parameters": {
+        "n_estimators": 48,
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "f1_macro_mean": 0.5915210738774644,
+      "f1_macro_std": 0.023031770812400144,
+      "accuracy_mean": 0.5848689138576779,
+      "fold_f1_macro": [
+        0.5584930742631982,
+        0.6267018760225282,
+        0.5911134004884004,
+        0.577958241377359,
+        0.6033387772358361
+      ]
+    },
+    {
+      "configuration": 2,
+      "parameters": {
+        "n_estimators": 48,
+        "random_state": 42,
+        "n_jobs": 1,
+        "max_features": 0.25
+      },
+      "f1_macro_mean": 0.5375767038244165,
+      "f1_macro_std": 0.026346436107933895,
+      "accuracy_mean": 0.5356304619225968,
+      "fold_f1_macro": [
+        0.5360031335175197,
+        0.5517715979672502,
+        0.5795964160219992,
+        0.5082282913165266,
+        0.5122840802987862
+      ]
+    },
+    {
+      "configuration": 3,
+      "parameters": {
+        "n_estimators": 48,
+        "random_state": 42,
+        "n_jobs": 1,
+        "max_features": 0.5
+      },
+      "f1_macro_mean": 0.5108987447946005,
+      "f1_macro_std": 0.024383294528005438,
+      "accuracy_mean": 0.5155805243445692,
+      "fold_f1_macro": [
+        0.5204263663967611,
+        0.5032261141636142,
+        0.5534514316093264,
+        0.49232315256384773,
+        0.48506665923945336
+      ]
+    },
+    {
+      "configuration": 4,
+      "parameters": {
+        "n_estimators": 48,
+        "random_state": 42,
+        "n_jobs": 1,
+        "max_features": 1.0
+      },
+      "f1_macro_mean": 0.5063645483343626,
+      "f1_macro_std": 0.03578956142026246,
+      "accuracy_mean": 0.5066666666666666,
+      "fold_f1_macro": [
+        0.5384310950487421,
+        0.470677790346908,
+        0.5589276220855168,
+        0.49032154528478056,
+        0.47346468890586535
+      ]
+    },
+    {
+      "configuration": 5,
+      "parameters": {
+        "n_estimators": 48,
+        "random_state": 42,
+        "n_jobs": 1,
+        "max_features": 0.5,
+        "class_weight": "balanced"
+      },
+      "f1_macro_mean": 0.5359337565664545,
+      "f1_macro_std": 0.04069231515870407,
+      "accuracy_mean": 0.5312109862671661,
+      "fold_f1_macro": [
+        0.5120477561654032,
+        0.5643235236985237,
+        0.5869860220189167,
+        0.5452585200746966,
+        0.471052960874732
+      ]
+    },
+    {
+      "configuration": 6,
+      "parameters": {
+        "n_estimators": 48,
+        "random_state": 42,
+        "n_jobs": 1,
+        "max_features": 0.5,
+        "min_samples_leaf": 2
+      },
+      "f1_macro_mean": 0.5140371799533531,
+      "f1_macro_std": 0.02476634638026447,
+      "accuracy_mean": 0.5179275905118602,
+      "fold_f1_macro": [
+        0.49493111055611055,
+        0.4873017607392608,
+        0.5520512930052404,
+        0.5339403696261114,
+        0.5019613658400424
+      ]
+    }
+  ],
+  "selected_configuration": 1,
+  "candidate_id": null,
+  "limitations": "La búsqueda utiliza los mismos datos de desarrollo; su mejor CV no estima por sí sola la generalización. Hace falta la prueba final reservada."
+}

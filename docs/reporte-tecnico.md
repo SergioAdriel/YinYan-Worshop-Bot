@@ -106,7 +106,7 @@ Al iniciar un turno, recibir-aportes.cmd ejecuta pull. Al terminar, subir-aporte
 
 ## 6. Pruebas funcionales y errores observados
 
-Las pruebas de tests/ comprueban contexto, reinicio, aclaraciones, paridad, persistencia y servidores. El registro reports/current-dialogue-results.json contiene 7/7 casos funcionales aprobados con el modelo actual, transcripciones de varios turnos y seis consultas de sondeo nuevas respecto al entrenamiento. Este archivo se distingue de la evidencia del experimento anterior. La suite registró 117/117 pruebas aprobadas, 0 fallidas y 0 omitidas, con ejecución terminada el 2026-12-01T22:13:37.377Z. El flujo de navegador registra 12 comprobaciones aprobadas y 0 fallidas; su alcance y fecha están en reports/workflow-browser-results.json.
+Las pruebas de tests/ comprueban contexto, reinicio, aclaraciones, paridad, persistencia y servidores. El registro reports/current-dialogue-results.json contiene 7/7 casos funcionales aprobados con el modelo actual, transcripciones de varios turnos y seis consultas de sondeo nuevas respecto al entrenamiento. Este archivo se distingue de la evidencia del experimento anterior. La suite registró 118/118 pruebas aprobadas, 0 fallidas y 0 omitidas, con ejecución terminada el 2026-12-01T22:27:41.574Z. El flujo de navegador registra 12 comprobaciones aprobadas y 0 fallidas; su alcance y fecha están en reports/workflow-browser-results.json.
 
 Las comprobaciones distinguen pruebas aisladas del gestor con clasificación inyectada de pruebas con un modelo real. Se cubren paráfrasis, mensajes nuevos, tres turnos, ambigüedad, consultas fuera del dominio, recuperación de consultas y reinicio del contexto.
 

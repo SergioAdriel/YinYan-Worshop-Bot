@@ -28,6 +28,8 @@ Ejecuta `node scripts/build.mjs` o `.\runtime\node.exe scripts/build.mjs`. `dist
 
 ## Entregables
 
+Para comparar seis configuraciones de Random Forest con los ejemplos aprobados de la versión activa, ejecuta `python scripts/compare-forest.py`. La selección utiliza solo validación cruzada del entrenamiento. Guarda sus resultados en `reports/forest-validation.json`; una mejora puede generar una candidata provisional, con parámetros congelados y sin sustituir automáticamente el modelo activo. La prueba final reservada no participa en esta selección.
+
 La documentación describe la jornada activa 11 y su exportación pública: 448 ejemplos, 16 intenciones y tres clasificadores comparados. El notebook y el PDF conservan el mismo UUID y sus comprobantes de integridad.
 
 - [Dominio e intenciones](docs/dominio-e-intenciones.md).

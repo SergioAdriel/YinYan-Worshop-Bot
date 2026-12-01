@@ -237,7 +237,7 @@ class Registry:
                 'baseline': {'model': 'naive_bayes', 'examples': 240, 'note': 'Modelo base conservado hasta aprobar una jornada.'}}
 
     # Congela el conjunto antes de ajustar el modelo para poder reproducir la jornada.
-    def reserve(self, snapshot, author='system'):
+    def reserve(self, snapshot, author='system', *, forest_parameters=None):
         author_value(author)
         source = read_json(ROOT / 'data/simulation.json')
         base = [row for stage in source['days'] for row in stage['examples']]
@@ -268,6 +268,7 @@ class Registry:
                    'timezone': 'America/Mexico_City', 'timestamp_kind': 'recorded',
                    'status': 'running', 'approval_status': 'provisional', 'dataset_version': dataset_version,
                    'approved_revision': snapshot_content['approved_revision'], 'message': 'Jornada reservada; entrenando tres clasificadores.',
+                   'training_config': {'random_forest': dict(FOREST_PARAMS if forest_parameters is None else forest_parameters)},
                    'counts': {'base': len(base), 'additional': len(extras), 'total': len(training), 'test': 80,
                               'intents': len(labels), 'per_intent': dict(sorted(counts.items()))},
                    'labels': labels, 'process_id': None, 'storage_path': str(folder.relative_to(self.folder)).replace('\\', '/')}
@@ -326,9 +327,10 @@ class Registry:
             seen[key] = row['intent']
         if min(run['counts']['per_intent'].values()) < 5:
             raise WorkflowError('La validación de cinco pliegues necesita al menos cinco ejemplos por intención.')
+        forest_parameters = run.get('training_config', {}).get('random_forest', FOREST_PARAMS)
         pipelines = {'naive_bayes': make_pipeline(),
                      'logistic_regression': make_pipeline().set_params(classifier=LogisticRegression(C=8.0, max_iter=2000, random_state=42)),
-                     'random_forest': make_pipeline().set_params(classifier=RandomForestClassifier(**FOREST_PARAMS))}
+                     'random_forest': make_pipeline().set_params(classifier=RandomForestClassifier(**forest_parameters))}
         texts, targets = [row['text'] for row in training], [row['intent'] for row in training]
         cv, cv_errors = {}, []
         folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
@@ -395,7 +397,7 @@ class Registry:
                                  'per_intent_missing': missing, 'missing_examples_total': sum(missing.values())},
                    protocol={'seed': 42, 'cv': 'StratifiedKFold(5, shuffle=True, random_state=42)',
                              'selection': 'Random Forest seleccionado para el chat. Se informa por separado el ganador por F1 macro medio de validación cruzada.',
-                             'parameters': {'naive_bayes': {'alpha': .25}, 'logistic_regression': {'C': 8.0, 'max_iter': 2000}, 'random_forest': FOREST_PARAMS},
+                             'parameters': {'naive_bayes': {'alpha': .25}, 'logistic_regression': {'C': 8.0, 'max_iter': 2000}, 'random_forest': forest_parameters},
                              'evaluation_policy': '80 consultas conocidas de desarrollo; el conjunto final reservado no participa en entrenamiento ni selección.'},
                    artifact_hashes={name: digest(folder / name) for name in artifact_names},
                    hashes={'base_file_sha256': digest(ROOT / 'data/simulation.json'), 'evaluation_file_sha256': digest(ROOT / 'data/test.csv'),

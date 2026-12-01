@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-01T22:16:12.356Z",
+  "checked_at": "2026-12-01T22:28:00.586Z",
   "passed": true,
   "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57",
   "dataset_version": "2d0e246885a4b9d30988ad556735fe3ad6d6b40c818e3f8be99b9603f2fcf986",
@@ -13,7 +13,7 @@
   "active_artifacts_verified": true,
   "artifact_hashes": {
     "notebooks/experimentacion.ipynb": "05afe87d912ec39406860a53363ffb40e0c921af5773be814e2236d7ffba276f",
-    "docs/reporte-tecnico.pdf": "fe1923c743c769a0fd673ae25095224dcd6f64febb4405386fd22f067e67aa49",
+    "docs/reporte-tecnico.pdf": "3dc68040293a4aec27ff1200f0010502db913c3238b093582ba8af52e769aeca",
     "docs/pdf-verification.json": "80a19983a640090faa0aef43fc50b7c292d4753398b3cd25eed113bd7c75a683",
     "reports/current-experiment.json": "bd58d03e2e46713357af6d61d26112a3623fa5ceb73788f57300486231391d1d"
   }

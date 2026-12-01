@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T22:21:40.262390+00:00",
+  "generated_at": "2026-12-01T22:28:01.004112+00:00",
   "active_id": "894e714b-0d55-40cc-bf00-60efdd08bf57",
   "requirements": [
     {
@@ -20,7 +20,7 @@
     {
       "requirement": "Veinte ejemplos por intención",
       "status": "Pendiente de datos",
-      "evidence": "Faltan 1 ejemplos aprobados; tabla por intención más abajo."
+      "evidence": "Ejemplos aprobados que faltan: 1; tabla por intención más abajo."
     },
     {
       "requirement": "Procedencia y datos estructurados",

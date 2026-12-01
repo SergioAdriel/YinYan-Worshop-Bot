@@ -34,6 +34,18 @@ async function pythonProbe(directory, script) {
   return JSON.parse(stdout.trim().split('\n').at(-1));
 }
 
+test('Registro: la configuración de Random Forest queda congelada antes de entrenar', async () => isolated(async directory => {
+  const result = await pythonProbe(directory, `parameters={'n_estimators':48,'random_state':42,'n_jobs':1,'max_features':0.5}
+run=registry.reserve({'approved_examples':[],'approved_revision':'configuration-test'},'system',forest_parameters=parameters)
+parameters['max_features']=1.0
+saved=registry.raw(run['id'])
+assert saved['training_config']['random_forest']['max_features']==0.5
+assert saved['status']=='running'
+assert registry.active_id() is None
+print(json.dumps({'parameters':saved['training_config']['random_forest']}))`);
+  assert.equal(result.parameters.max_features, 0.5);
+}));
+
 test('Registro: las referencias se leen con almacenamiento aislado sin contarlas como jornadas', async () => isolated(async directory => {
   const registry = createWorkflowRegistry(root, directory);
   const config = await registry.config();
