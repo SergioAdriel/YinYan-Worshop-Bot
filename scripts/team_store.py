@@ -11,7 +11,13 @@ import re
 import unicodedata
 import uuid
 
-INTENTS = set('saludo despedida ayuda encendido carga temperatura rendimiento conexion pantalla sonido almacenamiento software controles liquidos presupuesto contacto'.split())
+INTENTS = set(
+    json.loads(
+        (Path(__file__).resolve().parents[1] / 'data' / 'intenciones.json').read_text(
+            encoding='utf-8'
+        )
+    ).keys()
+)
 AUTHORS = {'alumno-a', 'alumno-b', 'sergio', 'raynier'}
 REVIEW_STATES = ('pending', 'approved', 'rejected')
 MAX_EXAMPLES = 2000
@@ -104,7 +110,7 @@ class TeamStore:
         source = self.reference_source()
         base = {prepared(row['text']) for row in source['examples']}
         evaluation = set()
-        paths = {self.project / 'data/test.csv',
+        paths = {self.project / 'data/test.csv', self.project / 'data/test-ampliado.csv',
                  Path(os.environ.get('YINYAN_FINAL_TEST_FILE', str(self.project / 'data/final-test.csv'))).resolve()}
         for path in paths:
             if not path.is_file():

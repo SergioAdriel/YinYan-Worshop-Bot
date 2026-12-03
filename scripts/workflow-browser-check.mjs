@@ -240,7 +240,7 @@ try {
       return value.counts?.approved_additional===1 && value.counts.rejected===1 ? value : false;
     });
     await click('#refresh-progress');
-    await waitUntil(()=>evaluate(`document.querySelectorAll('#progress-intents tr').length === 16`));
+    await waitUntil(()=>evaluate(`[...document.querySelectorAll('#progress-intents tr')].some(row => row.cells[0].textContent === 'Fuera de contexto')`));
     assert.equal(progress.missing_examples_total,79); assert.equal(progress.final_test_size,0);
     assert.ok(progress.rubric.some(row=>row.status==='Pendiente de datos'));
     assert.equal(await evaluate(`document.querySelectorAll('#rubric-status .rubric-row').length > 0`),true);

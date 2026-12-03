@@ -36,7 +36,14 @@ try{
   await screenshot('public-desktop.png');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await check('Mapa y chat caben en móvil',async()=>{assert.equal(await evaluate(`document.getElementById('decision-dialog').scrollWidth<=document.getElementById('decision-dialog').clientWidth+1`),true);await screenshot('public-mobile.png');await evaluate(`document.getElementById('public-close').click()`);assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);});
-  await check('Reinicio y rechazo de petición fuera del dominio',async()=>{await evaluate(`document.getElementById('public-reset').click()`);assert.equal(await evaluate(`document.querySelectorAll('.message.user').length`),0);await send('Dame una receta de pastel');assert.match(await evaluate(`document.querySelector('.message:last-child').textContent`),/soporte|computadora|equipo/);});
+  await check('El mapa muestra Fuera de contexto cuando la consulta es ajena al taller',async()=>{
+    await evaluate(`document.getElementById('public-reset').click()`);
+    assert.equal(await evaluate(`document.querySelectorAll('.message.user').length`),0);
+    await send('Dame una receta de pastel');
+    assert.match(await evaluate(`document.querySelector('.message:last-child').textContent`),/soporte|computadora|equipo/);
+    await evaluate(`document.getElementById('public-map').click()`);
+    assert.equal(await evaluate(`document.querySelector('.forest-outcome h4').textContent`),'Fuera de contexto');
+  });
   await check('Sin API, consultas históricas ni errores de JavaScript',async()=>{assert.equal(requests.some(path=>/api\/|data\/|training|team/.test(path)),false);assert.deepEqual(errors,[]);});
 }catch(error){console.error(error);process.exitCode=1;}finally{
   await mkdir(resolve(root,'reports'),{recursive:true});await writeFile(resolve(root,'reports/public-browser-results.json'),JSON.stringify({generated_at:new Date().toISOString(),passed,failed:failures.length,failures,errors,requests,subpath:'/demo/'},null,2)+'\n');

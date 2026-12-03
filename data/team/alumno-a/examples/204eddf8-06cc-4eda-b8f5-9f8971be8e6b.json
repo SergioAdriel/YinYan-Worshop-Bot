@@ -1,0 +1,12 @@
+{
+  "id": "204eddf8-06cc-4eda-b8f5-9f8971be8e6b",
+  "text": "¿Cuáles son los principales océanos del planeta?",
+  "intent": "fuera_contexto",
+  "author": "alumno-a",
+  "created_at": "2026-12-03T05:28:36.772Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "source": "manual",
+  "review_status": "pending",
+  "dataset_version": "aff8ef915d0bc2c086dded2aa80d910bdd5ff2ca45797546da50414786103227"
+}

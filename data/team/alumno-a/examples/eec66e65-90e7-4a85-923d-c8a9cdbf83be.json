@@ -1,0 +1,12 @@
+{
+  "id": "eec66e65-90e7-4a85-923d-c8a9cdbf83be",
+  "text": "¿Qué lugares turísticos recomiendas visitar en Japón?",
+  "intent": "fuera_contexto",
+  "author": "alumno-a",
+  "created_at": "2026-12-03T05:25:08.144Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "source": "manual",
+  "review_status": "pending",
+  "dataset_version": "e97a7dddfcdc2263eb68336669864834f9991d75ad3074070f0478280a47fad6"
+}

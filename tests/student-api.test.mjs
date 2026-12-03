@@ -190,6 +190,29 @@ async function exercise(command, args) {
     assert.equal(restoredFailure.value.message, failed.message);
     assert.equal((await state()).examples.length, 1);
     assert.equal((await state()).examples[0].review_status, 'rejected', 'El reinicio conserva la decisión de revisión.');
+
+    const catalog = await request('/api/intenciones');
+    assert.equal(catalog.response.status, 200);
+    assert.equal(catalog.value.fuera_contexto, 'Fuera de contexto');
+    const active = (await request('/api/models/active')).value;
+    const versionId = active.version?.id || (await request('/api/training/catalog')).value.references.base_id;
+    const query = {
+      id: crypto.randomUUID(), session_id: crypto.randomUUID(), author: 'alumno-a',
+      text: '¿Qué museos abren los domingos?', response: 'Puedo ayudarte con fallas de tu equipo.',
+      intent: 'fuera_contexto', accepted: true, model: {kind: 'version', version_id: versionId},
+    };
+    const logged = await request('/api/queries', 'POST', query);
+    assert.equal(logged.response.status, 201, JSON.stringify(logged.value));
+    assert.equal(logged.value.query.intent, 'fuera_contexto');
+    const reviewed = await request(`/api/queries/${query.id}/example`, 'POST', {
+      text: query.text, intent: query.intent, author: query.author,
+    });
+    assert.equal(reviewed.response.status, 201, JSON.stringify(reviewed.value));
+    assert.ok((await state()).examples.some(row => row.intent === 'fuera_contexto' && row.review_status === 'pending'));
+    const protectedExample = await request('/api/examples', 'POST', {
+      text: '¿Cuál es la capital de Argentina?', intent: 'fuera_contexto', author: query.author,
+    });
+    assert.equal(protectedExample.response.status, 409);
   } finally {
     await stop(running?.child);
     // mkdtemp siempre crea este directorio dentro de Temp; nunca apunta al corpus del proyecto.

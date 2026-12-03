@@ -1,0 +1,12 @@
+{
+  "id": "a632d45e-f7b6-447c-8993-6fd2e374f3d5",
+  "text": "¿Qué técnicas puedo utilizar para aprender a dibujar?",
+  "intent": "fuera_contexto",
+  "author": "alumno-a",
+  "created_at": "2026-12-03T05:28:29.772Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "source": "manual",
+  "review_status": "pending",
+  "dataset_version": "73f772f89f7aae91cdbe5c30ea1c4be5ef36519a1ef48ac1a87070fcfa250e47"
+}

@@ -1,5 +1,6 @@
 /** Registros inmutables por aportación para compartir el proyecto mediante Git. */
 import {readFile,writeFile,mkdir,readdir,link,unlink} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
 import {createHash,randomUUID} from 'node:crypto';
 import {resolve} from 'node:path';
 import {referenceSource,storedQueryModel} from './training-catalog.mjs';
@@ -8,7 +9,16 @@ export const TIMEZONE = 'America/Mexico_City';
 export const AUTHORS = ['alumno-a','alumno-b','sergio','raynier'];
 const REVIEW_STATES = new Set(['pending','approved','rejected']);
 const MAX_EXAMPLES = 2000;
-const INTENTS = new Set('saludo despedida ayuda encendido carga temperatura rendimiento conexion pantalla sonido almacenamiento software controles liquidos presupuesto contacto'.split(' '));
+const INTENTS = new Set(
+  Object.keys(
+    JSON.parse(
+      readFileSync(
+        new URL('../data/intenciones.json', import.meta.url),
+        'utf8'
+      )
+    )
+  )
+);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/;
 export const apiError = (message,status=400) => Object.assign(new Error(message),{status});
@@ -70,7 +80,7 @@ export function createTeamStore({project,runtime}) {
     const source=await referenceSource(project);
     const base=new Set(source.examples.map(row=>normalized(row.text)));
     const evaluation=new Set();
-    const paths=[resolve(project,'data/test.csv'),resolve(process.env.YINYAN_FINAL_TEST_FILE||resolve(project,'data/final-test.csv'))];
+    const paths=[resolve(project,'data/test.csv'),resolve(project,'data/test-ampliado.csv'),resolve(process.env.YINYAN_FINAL_TEST_FILE||resolve(project,'data/final-test.csv'))];
     for(const path of new Set(paths)) {
       let content;
       try{content=await readFile(path,'utf8');}catch(error){if(error.code==='ENOENT')continue;throw error;}

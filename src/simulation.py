@@ -7,7 +7,6 @@ un porcentaje concreto ni errores añadidos durante la inferencia.
 from __future__ import annotations
 
 import argparse
-import csv
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -21,13 +20,13 @@ from sklearn.metrics import accuracy_score, precision_score
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
 
+from src.benchmark import BASE_EVALUATION as EVALUATION, read_evaluation
 from src.preprocessing import LEMMA_MAP, STOPWORDS, tokenize
 from scripts.team_store import key as example_key
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data/simulation.json"
-EVALUATION = ROOT / "data/test.csv"
 EXPORT = ROOT / "web/simulation"
 THRESHOLDS = {"confidence": 0.24, "margin": 0.045, "knownRatio": 0.2}
 PARAMETERS = {"alpha": 0.25, "ngram_range": [1, 2], "sublinear_tf": True,
@@ -145,18 +144,6 @@ def predict(pipeline, text):
             "tokens": tokens, "probabilities": probabilities.tolist()}
 
 
-def read_evaluation(training):
-    with EVALUATION.open(encoding="utf-8", newline="") as stream:
-        evaluation = list(csv.DictReader(stream))
-    if len(evaluation) != 80 or set(row["intent"] for row in evaluation) != set(e["intent"] for e in training):
-        raise ValueError("La evaluación fija debe contener 80 consultas y las mismas categorías.")
-    keys = {" ".join(tokenize(e["text"])) for e in training}
-    for row in evaluation:
-        if " ".join(tokenize(row["text"])) in keys:
-            raise ValueError(f"La prueba independiente aparece en entrenamiento: {row['text']}")
-    return evaluation
-
-
 def evaluate(pipeline, evaluation):
     predictions = []
     for row in evaluation:
@@ -252,6 +239,7 @@ def run():
 
 def run_custom(examples_file: Path, output_dir: Path):
     source = read_source()
+    labels = json.loads((ROOT / "data/intenciones.json").read_text(encoding="utf-8"))
     base = [e for day in source["days"] for e in day["examples"]]
     payload = json.loads(examples_file.read_text(encoding="utf-8"))
     extras = payload.get("examples")
@@ -263,7 +251,7 @@ def run_custom(examples_file: Path, output_dir: Path):
             raise ValueError("Cada ejemplo debe contener texto y categoría.")
         if not 3 <= len(example["text"].strip()) <= 1200 or not tokenize(example["text"]):
             raise ValueError("Cada ejemplo requiere de 3 a 1200 caracteres y palabras útiles.")
-        if example.get("intent") not in source["labels"]:
+        if example.get("intent") not in labels:
             raise ValueError(f"Categoría desconocida: {example.get('intent')}")
         if not isinstance(example.get("author"), str) or not example["author"].strip():
             raise ValueError("Cada ejemplo debe indicar su autor.")
@@ -289,7 +277,7 @@ def run_custom(examples_file: Path, output_dir: Path):
         "total_examples": len(base) + len(extras), "additional_examples": len(extras),
         "model_url": "./simulation/custom-model.json", "simulated": False,
         "base_simulated": True,
-        "evaluation_note": "Prueba sintética fija de 80 consultas. Modelo local reentrenado con base simulada del día 15 y los ejemplos añadidos por ustedes. Este resultado de desarrollo no prueba generalización con clientes reales.",
+        "evaluation_note": f"Benchmark sintético de {len(evaluation)} consultas. Modelo local reentrenado con la base simulada del día 15 y los ejemplos añadidos. Este resultado de desarrollo no prueba generalización con clientes reales.",
     }
     write_json(output_dir / "custom-result.json", result)
     # ASCII escapado mantiene JSON válido en consolas Windows con código de

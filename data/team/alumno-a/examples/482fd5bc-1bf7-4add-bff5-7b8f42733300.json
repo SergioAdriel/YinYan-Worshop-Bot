@@ -1,0 +1,12 @@
+{
+  "id": "482fd5bc-1bf7-4add-bff5-7b8f42733300",
+  "text": "¿Qué ejercicios puedo realizar para mejorar mi condición física?",
+  "intent": "fuera_contexto",
+  "author": "alumno-a",
+  "created_at": "2026-12-03T05:27:21.232Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "source": "manual",
+  "review_status": "pending",
+  "dataset_version": "e110f7bb998db66bb45c49d7c90d93d423ba43e7f74568546f2a30fe889d9b05"
+}

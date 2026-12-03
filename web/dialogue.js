@@ -1,11 +1,19 @@
 /**
  * Gestor de diálogo de YinYan Workshop.
  * El clasificador supervisado decide las intenciones; las reglas resuelven
- * controles explícitos, entidades, respuestas a preguntas activas y seguridad.
+ * controles explícitos, entidades, respuestas a preguntas activas, alcance y seguridad.
  * Ningún dato se envía al taller desde este módulo.
  */
 
 const INSTAGRAM = 'https://www.instagram.com/yinyan_workshop/';
+export const OUTSIDE_CONTEXT = 'fuera_contexto';
+const OUTSIDE_TOPICS = [
+  /\b(receta|ingredientes|pastel|pizza|enchiladas|hornear|cena familiar|restaurantes?)\b/,
+  /\b(fotosintesis|capital de|oceanos?|sistema solar|mamiferos?|reptil(?:es)?|revolucion francesa|democracia|ecuacion)\b/,
+  /\b(futbol|mundial|poema|(?:canta|escribe|recomienda) (?:una )?cancion|letra de una cancion|historia de miedo|guitarra|ajedrez|fiesta de cumpleanos|dibujar|peliculas? de terror|chistes?)\b/,
+  /\b(horoscopo|planta de interior|condicion fisica|conversacion en ingles|lugares turisticos|pronostico del tiempo|va a llover|clima (?:hoy|manana|en))\b/,
+];
+const OUTSIDE_EQUIPMENT = /\b(televisor|television|smart tv|refrigerador|nevera|lavadora|secadora de ropa|microondas|licuadora|cafetera|electrodomesticos?)\b/;
 const FAULTS = new Set(['encendido', 'carga', 'temperatura', 'rendimiento', 'conexion', 'pantalla', 'sonido', 'almacenamiento', 'software', 'controles', 'liquidos']);
 const normalize = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿¡]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const pick = (list, turn) => list[(Math.max(turn, 1) - 1) % list.length];
@@ -284,6 +292,14 @@ export function createConversation(classifier, config = {}) {
     });
   }
 
+  function outsideResponse(prediction) {
+    state.history.at(-1).outsideContext = true;
+    return result('Puedo ayudarte con fallas de computadoras, celulares y consolas. Cuéntame qué le pasa a tu equipo.', OUTSIDE_CONTEXT, prediction, {
+      accepted: true,
+      suggestions: state.pending?.kind === 'diagnostico' ? ['Sí', 'No', 'No estoy seguro'] : [],
+    });
+  }
+
   function beginFault(intent, prediction, variant = null, description = null) {
     if (state.issue !== intent || variant !== (state.details.variant || null)) {
       if (state.issue) caseStart = state.turnCount;
@@ -423,14 +439,27 @@ export function createConversation(classifier, config = {}) {
     // Excepciones de seguridad explícitas, anteriores a la decisión estadística.
     const severe = /\b(humo|chispa|chispas|olor a quemado|huele a quemado|bateria (hinchada|inflada|abultada)|bateria se (hincho|inflo)|bateria esta (hinchada|inflada))\b/.test(text);
     const liquid = /\b(se (mojo|cayo al agua)|le (cayo|entro) (agua|liquido|cafe|refresco)|derrame|mojad[oa]|liquido dentro)\b/.test(text);
-    if (severe) {
+    const hints = competingSymptoms(text);
+    const question = state.pending?.kind === 'diagnostico' ? activeQuestions() : null;
+    const diagnosticDetail = question && /^(?:solo (?:en|cuando|al)|desde que|despues de|al |sucede |pasa )/.test(text) && !text.includes('?');
+    const workshopRequest = /\b(taller|yinyan|reparacion|reparar)\b/.test(text);
+    const softwareProblem = /\b(app|aplicacion|programa|juego)\b/.test(text)
+      && /\b(error|falla|no (?:abre|carga|funciona)|se (?:cierra|congela|traba))\b/.test(text);
+    const reportedSymptom = hints.length > 0 && /^(?:no (?:se )?(?:oye|escucha|tiene sonido|enciende|prende|arranca|carga|conecta)|pantalla (?:negra|rota|quebrada)|sin sonido)\b/.test(text);
+    const technicalRequest = reportedSymptom || softwareProblem || diagnosticDetail || Boolean(device && (
+      technicalDescription(text) || hints.length || severe || liquid || workshopRequest
+      || /\b(no (?:abre|funciona|responde)|se (?:cierra|congela|traba))\b/.test(text)
+    ));
+    const outsideEquipment = !device && !diagnosticDetail && !severe && !liquid && OUTSIDE_EQUIPMENT.test(text);
+    const outsideTopic = outsideEquipment || (!technicalRequest && OUTSIDE_TOPICS.some(pattern => pattern.test(text)));
+    if (severe && !outsideTopic) {
       state.recovery = freshRecovery();
       if (device) state.device = device;
       state.issue = 'temperatura'; state.stage = 'orientacion'; state.pending = null;
       state.details.alerta = original;
       return result('Detén el uso y no vuelvas a cargar el equipo. Si puedes hacerlo sin tocar partes calientes ni dañadas, desconecta la alimentación externa. No abras, presiones ni perfores la batería. Si hay fuego o peligro inmediato, aléjate y pide ayuda a los servicios de emergencia de tu localidad. El equipo necesita una revisión física.', 'seguridad', {}, { actions: contact(), safety: true });
     }
-    if (liquid) {
+    if (liquid && !outsideTopic) {
       state.recovery = freshRecovery();
       if (device) state.device = device;
       state.issue = 'liquidos'; state.stage = 'orientacion'; state.pending = null;
@@ -438,28 +467,27 @@ export function createConversation(classifier, config = {}) {
       return liquidResponse();
     }
 
-    const hints = competingSymptoms(text);
-    const question = state.pending?.kind === 'diagnostico' ? activeQuestions() : null;
     const serviceQuery = /\b(cuanto (?:cuesta|cobran|sale)|precio|presupuesto|cotiza\w*|contact\w*|instagram|ubicaci[oó]n|ubicados|direcci[oó]n|horario)\b/.test(text);
     const explicitChange = changedDevice || /\b(otro problema|otra falla|otra consulta|cambiando de tema)\b/.test(text);
     const powerSignal = state.issue === 'encendido' && /\b(luz|luces|led|vibra|vibracion)\b/.test(text);
     const slotDetail = question?.detail.test(text) && (!text.includes('?') || powerSignal || technicalDescription(text));
-    const related = Boolean(state.issue && !explicitChange && !serviceQuery && (
+    const related = Boolean(state.issue && !outsideTopic && !explicitChange && !serviceQuery && (
       isShortAnswer(text) || isDeviceOnly(text) || slotDetail
       || hints.includes(state.issue) || /\b(sigue igual|que hago|que sigue|no funciono|ya lo probe)\b/.test(text)
     ) && !hints.some(hint => hint !== state.issue && !question?.detail.test(text)));
     const contextual = related && state.turnCount > caseStart;
     // El vector usa mensajes del usuario. Las preguntas del bot solo guían el paso pendiente.
     const modelInput = contextual
-      ? state.history.filter(row => row.role === 'user' && row.turn >= caseStart).map(row => row.text).join('\n')
+      ? state.history.filter(row => row.role === 'user' && row.turn >= caseStart && !row.outsideContext).map(row => row.text).join('\n')
       : original;
     let prediction;
     try { prediction = classifier.predict(modelInput, Boolean(inspectPrediction)) || {}; }
-    catch { return result('No pude clasificar el mensaje. Intenta describir el síntoma y el tipo de equipo de nuevo.', 'desconocida', { accepted: false }); }
-    inspectPrediction?.(prediction, classifier.thresholds, contextual);
-    if (/\b(receta|pastel|hornear|horoscopo|futbol|poema)\b/.test(text) && !technicalDescription(text)) {
-      return result('Solo puedo orientar sobre fallas de computadoras, celulares y consolas. ¿Qué problema presenta tu equipo?', 'desconocida', {...prediction, accepted: false});
+    catch {
+      if (outsideTopic) return outsideResponse();
+      return result('No pude clasificar el mensaje. Intenta describir el síntoma y el tipo de equipo de nuevo.', 'desconocida', { accepted: false });
     }
+    inspectPrediction?.(prediction, classifier.thresholds, contextual);
+    if (outsideTopic) return outsideResponse(prediction);
     if (/\b(donde estan|ubicados|ubicacion|direccion|horario)\b/.test(text)) {
       return result('Contacta a @yinyan_workshop en Instagram para confirmar ubicación y horario. No tengo esos datos verificados.', 'contacto', prediction, {actions:contact()});
     }
@@ -489,6 +517,10 @@ export function createConversation(classifier, config = {}) {
     }
     const chosen = resolveChoice(text, prediction);
     if (chosen) return chosen;
+    if (intent === OUTSIDE_CONTEXT && prediction.accepted && !related && !technicalRequest
+      && !(serviceQuery && workshopRequest) && !isShortAnswer(text) && !isDeviceOnly(text)) {
+      return outsideResponse(prediction);
+    }
     if (state.pending?.kind === 'aclarar_sintoma') {
       // Una consulta nueva reconocida puede salir del menú. Repetir el síntoma
       // o decir «sí» no confirma ninguna de las dos opciones.

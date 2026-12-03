@@ -32,6 +32,7 @@ Las etiquetas corresponden a necesidades comunicativas diferentes. El tipo de eq
 | `liquidos` | Contacto con agua u otro líquido | Interrumpir uso y carga; derivar a revisión sin recomendar arroz o desmontaje |
 | `presupuesto` | Cotización, costo o duración de reparación | Explicar que requiere valoración y dirigir al perfil del taller |
 | `contacto` | Ubicación, horario o canal para atención humana | Abrir el perfil proporcionado; reconocer que no hay dirección/horario verificados |
+| `fuera_contexto` | Tema identificable ajeno al soporte del taller | Indicar qué consultas atiende el bot y conservar cualquier diagnóstico en curso |
 
 Se incluyen al menos tres variantes de respuesta en las intenciones donde la acción admite variación, sin cambiar el contenido técnico de la orientación.
 
@@ -46,7 +47,7 @@ El historial visible no sustituye el contexto: los datos retenidos modifican la 
 - Sin equipo o síntoma suficiente: solicitar el dato que falta.
 - Mensaje compatible con varias fallas: pedir al usuario que identifique la falla principal.
 - Vocabulario sin cobertura o clasificación de baja confianza: reconocer la limitación y proponer una reformulación.
-- Tema ajeno a reparación informática: redirigir al dominio sin inventar una respuesta.
+- Tema ajeno a reparación informática: devolver «Fuera de contexto» cuando una regla de alcance o una predicción aceptada identifica la intención. La versión activa puede usar la regla mientras no tenga ejemplos aprobados de esta clase.
 - Precio, horario o dirección no configurados: indicar que deben confirmarse directamente en Instagram.
 - Líquido, olor a quemado o batería hinchada: priorizar la interrupción del uso y la valoración profesional.
 

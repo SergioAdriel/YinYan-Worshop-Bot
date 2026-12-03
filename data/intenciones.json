@@ -1,0 +1,19 @@
+{
+  "saludo": "Saludo",
+  "despedida": "Despedida",
+  "ayuda": "Ayuda",
+  "encendido": "Encendido",
+  "carga": "Carga y batería",
+  "temperatura": "Temperatura",
+  "rendimiento": "Rendimiento",
+  "conexion": "Conexión",
+  "pantalla": "Pantalla",
+  "sonido": "Sonido",
+  "almacenamiento": "Almacenamiento",
+  "software": "Software",
+  "controles": "Controles",
+  "liquidos": "Líquidos",
+  "presupuesto": "Presupuesto",
+  "contacto": "Contacto",
+  "fuera_contexto": "Fuera de contexto"
+}

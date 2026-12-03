@@ -306,7 +306,10 @@ test('Una copia sin runtime ni cachés carga ejemplos, modelos y progreso y cons
       assert.equal(model.classes.length, 16);
       const progress = (await request('/api/progress')).value;
       assert.equal(progress.counts.base, 240);
-      assert.equal(progress.per_intent.length, 16);
+      const currentLabels = (await request('/api/intenciones')).value;
+      assert.equal(progress.per_intent.length, Object.keys(currentLabels).length);
+      assert.equal(progress.intents.fuera_contexto, 'Fuera de contexto');
+      assert.equal(progress.per_intent.find(row => row.intent === 'fuera_contexto').base, 0);
       const text = 'La laptop se queda inmovil al renderizar un plano tridimensional enorme';
       const saved = await request('/api/examples', 'POST', {text, intent: 'rendimiento', author: 'alumno-a'});
       assert.equal(saved.status, 201);

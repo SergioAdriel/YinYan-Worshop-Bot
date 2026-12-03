@@ -101,7 +101,7 @@ record('Pregunta ajena al dominio no avanza un seguimiento activo', () => {
   const c = createConversation(scripted({ 'Mi computadora está lenta': 'rendimiento' }));
   c.reply('Mi computadora está lenta');
   const r = c.reply('¿Quién ganó el juego de fútbol?');
-  assert.equal(r.intent, 'desconocida');
+  assert.equal(r.intent, 'fuera_contexto');
   assert.equal(c.state.stage, 'pregunta_1');
   assert.deepEqual(c.state.details, { descripcion: 'Mi computadora está lenta' });
 });
@@ -255,7 +255,7 @@ record('Modelo real: consulta ambigua y pregunta fuera de dominio', () => {
   const outside = c.reply('¿Quién ganó el partido de fútbol?');
   realConversations.push({ scenario: 'ambiguedad_fuera_dominio', responses: [{ user: 'No funciona', response: ambiguous }, { user: '¿Quién ganó el partido de fútbol?', response: outside }] });
   assert.equal(ambiguous.intent, 'aclaracion');
-  assert.equal(outside.intent, 'desconocida');
+  assert.equal(outside.intent, 'fuera_contexto');
   assert.equal(c.state.issue, null);
 }, 'real_model');
 
@@ -317,17 +317,37 @@ record('Modelo real: tres turnos de carga con detalles del indicador y cable', (
   assert.match(transcript[2].response.text, /compatible|revisión/);
 }, 'real_model');
 
-record('Modelo real: una receta recibe rechazo o redirección explícita al soporte', () => {
+record('Modelo real: Fuera de contexto permite retomar el diagnóstico', () => {
   const c = createConversation(realClassifier);
   c.reply('Mi celular no carga');
-  const r = c.reply('Dame una receta de pastel');
-  realConversations.push({ scenario: 'fuera_dominio_redireccion', responses: [{ user: 'Dame una receta de pastel', response: r }], note: 'El clasificador puede asignar ayuda a peticiones genéricas; el gestor redirige al soporte sin inventar una respuesta fuera del dominio.' });
-  assert.ok(['desconocida', 'ayuda'].includes(r.intent));
-  assert.match(r.text, /computadora|celular|consola|falla|equipo|soporte/);
-  assert.equal(c.state.stage, 'pregunta_1');
-  assert.equal(c.state.issue, 'carga');
-  assert.doesNotMatch(r.text, /ingredientes|hornea|harina|azúcar/);
+  const responses = [];
+  for (const user of ['Dame una receta de pastel', '¿Cuál es la capital de Argentina?', '¿Qué significa la fotosíntesis?', '¿Qué películas de terror recomiendas?', 'Mi lavadora no enciende']) {
+    const response = c.reply(user);
+    responses.push({user, response});
+    assert.equal(response.intent, 'fuera_contexto', user);
+    assert.equal(response.accepted, true, user);
+    assert.match(response.text, /computadora|celular|consola|falla|equipo|soporte/);
+    assert.deepEqual(response.context, {device: 'celular', issue: 'carga', stage: 'pregunta_1'});
+  }
+  const user = 'No aparece el indicador de carga';
+  const response = c.reply(user, (prediction, limits, contextual) => {
+    assert.equal(contextual, true);
+    assert.deepEqual(prediction.tokens, realClassifier.tokenize(`Mi celular no carga\n${user}`));
+  });
+  responses.push({user, response});
+  assert.equal(response.context.stage, 'pregunta_2');
+  realConversations.push({scenario: 'fuera_dominio_redireccion', responses});
 }, 'real_model');
+
+record('La predicción fuera de contexto respeta síntomas y respuestas breves', () => {
+  const question = '¿Cuándo florecen los cerezos?';
+  const issue = 'Mi consola se calienta en el juego de fútbol';
+  const c = createConversation(scripted({[question]: 'fuera_contexto', [issue]: 'temperatura'}));
+  assert.equal(c.reply(question).intent, 'fuera_contexto');
+  assert.equal(c.reply(issue).intent, 'temperatura');
+  assert.equal(c.reply('No').context.stage, 'pregunta_2');
+  assert.equal(createConversation(scripted()).reply(question).intent, 'desconocida');
+});
 
 record('Modelo real: contexto de líquido impide volver a conectar el equipo y permite contacto', () => {
   const c = createConversation(realClassifier);

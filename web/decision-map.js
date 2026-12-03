@@ -1,3 +1,5 @@
+import {OUTSIDE_CONTEXT} from './dialogue.js';
+
 /** Representa los valores reales de inferencia sin modificar la predicción. */
 export function renderDecisionMap(response, prediction, thresholds = {}, previousStage = 'inicio', contextual = false) {
   const el = (tag, cls, text) => {const n = document.createElement(tag); n.className = cls; if (text !== undefined) n.textContent = text; return n;};
@@ -28,7 +30,11 @@ export function renderDecisionMap(response, prediction, thresholds = {}, previou
     }
     const gates = el('section', 'forest-section'); gates.append(el('h4', '', '03 · Filtros de confianza')); const cards = el('div', 'forest-gates');
     for (const [name, value, minimum] of [['Confianza', prediction.confidence, thresholds.confidence], ['Margen entre las dos primeras', prediction.margin, thresholds.margin], ['Vocabulario reconocido', prediction.knownRatio, thresholds.knownRatio]]) {const pass = value >= minimum, card = el('div', `forest-gate ${pass ? 'pass' : 'fail'}`); card.append(el('span', '', name), el('strong', '', pct(value)), el('small', '', `${pass ? 'Cumple' : 'Pide aclaración'} · mínimo ${pct(minimum)}`)); cards.append(card);}
-    gates.append(cards, el('p', 'forest-caption', prediction.accepted ? 'La predicción supera los filtros. El gestor de diálogo decide cómo utilizarla.' : 'La predicción no supera todos los filtros: se necesita una aclaración.')); map.append(gates);
+    gates.append(cards, el('p', 'forest-caption', prediction.accepted ? 'La predicción supera los filtros. El gestor de diálogo decide cómo utilizarla.' : 'La predicción no supera todos los filtros. El gestor de diálogo decide si puede responder con el contexto o con una regla.')); map.append(gates);
   } else map.append(el('p', 'forest-section', response.safety ? 'Una regla de seguridad respondió antes de clasificar.' : 'Este turno no necesitó clasificación.'));
-  const outcome = el('section', 'forest-outcome'); outcome.append(el('span', 'forest-eyebrow', '04 · RESPUESTA CON CONTEXTO'), el('h4', '', response.intent || 'aclaración'), el('p', '', `${previousStage} → ${response.context?.stage || 'respuesta'}`), el('p', '', response.text)); map.append(outcome); return map;
+  const outside = response.intent === OUTSIDE_CONTEXT;
+  const outcome = el('section', 'forest-outcome');
+  outcome.append(el('span', 'forest-eyebrow', '04 · RESPUESTA CON CONTEXTO'), el('h4', '', outside ? 'Fuera de contexto' : response.intent || 'aclaración'), el('p', '', `${previousStage} → ${response.context?.stage || 'respuesta'}`));
+  if (outside && (!prediction?.accepted || prediction.intent !== OUTSIDE_CONTEXT)) outcome.append(el('p', '', 'El gestor de diálogo identificó un tema ajeno al soporte del taller.'));
+  outcome.append(el('p', '', response.text)); map.append(outcome); return map;
 }

@@ -1,0 +1,12 @@
+{
+  "id": "98f17629-cfb2-42ee-954a-5ef9a8f411b6",
+  "text": "¿Cuáles son las reglas básicas del fútbol?",
+  "intent": "fuera_contexto",
+  "author": "alumno-a",
+  "created_at": "2026-12-03T05:27:03.208Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "source": "manual",
+  "review_status": "pending",
+  "dataset_version": "f4c652a91c8b313aecbce4545e21cfb347dcd5bd52b862b7672323246f7c0400"
+}

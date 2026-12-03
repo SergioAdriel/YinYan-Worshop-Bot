@@ -5,7 +5,7 @@ import {createConversation} from './dialogue.js';
 
 const $ = id => document.getElementById(id);
 const state = {
-  manifest: null, catalog: null, day: 15, conversation: null, modelLoading: true, sending: false,
+  manifest: null, catalog: null, intenciones: null, day: 15, conversation: null, modelLoading: true, sending: false,
   custom: false, customResult: null, retryModel: null, examples: [], revision: '', storageReady: false,
   storageBusy: false, training: {status: 'idle'}, trainingReady: false, poll: null,
   author: 'alumno-a', sessionId: crypto.randomUUID(), queries: [], queriesBusy: false,
@@ -22,7 +22,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const dateFormatter = new Intl.DateTimeFormat('es-MX', {timeZone: TIMEZONE, dateStyle: 'medium', timeStyle: 'medium', hourCycle: 'h23'});
 const dayFormatter = new Intl.DateTimeFormat('es-MX', {timeZone: TIMEZONE, dateStyle: 'long'});
 const percentage = value => Number.isFinite(value) ? `${(value * 100).toLocaleString('es-MX', {maximumFractionDigits: 2})} %` : '—';
-const label = intent => state.manifest?.labels?.[intent] || intent || 'Sin identificar';
+const label = intent => state.intenciones?.[intent] || state.manifest?.labels?.[intent] || intent || 'Sin identificar';
 const PEOPLE = {'alumno-a': 'Erick Mendoza Mendoza', 'alumno-b': 'Daniel Gibran Luciano Tellez', sergio: 'Sergio Adriel Muñoz Camarena', raynier: 'Raynier Jetsahe Torres Flores', system: 'Verificación del sistema'};
 const person = id => PEOPLE[id] || state.manifest?.participants.find(item => item.id === id)?.name || id;
 const historicalPerson = id => state.manifest?.participants.find(item => item.id === id)?.name || id;
@@ -272,11 +272,21 @@ function renderManifest() {
     const initials = participant.name.split(' ').map(word => word[0]).slice(0, 2).join('');
     profile.append(node('span', 'participant-avatar', initials), info); $('participants').append(profile);
   }
-  $('example-intent').replaceChildren(); $('review-intent').replaceChildren();
-  const choose = node('option', '', 'Selecciona la categoría'); choose.value = ''; $('review-intent').append(choose);
-  for (const [intent, caption] of Object.entries(manifest.labels)) {
-    const option = node('option', '', caption); option.value = intent; $('example-intent').append(option);
-    const reviewOption = node('option', '', caption); reviewOption.value = intent; $('review-intent').append(reviewOption);
+  $('example-intent').replaceChildren();
+  $('review-intent').replaceChildren();
+
+  const choose = node('option', '', 'Selecciona la categoría');
+  choose.value = '';
+  $('review-intent').append(choose);
+
+  for (const [intent, caption] of Object.entries(state.intenciones || manifest.labels)) {
+    const option = node('option', '', caption);
+    option.value = intent;
+    $('example-intent').append(option);
+
+    const reviewOption = node('option', '', caption);
+    reviewOption.value = intent;
+    $('review-intent').append(reviewOption);
   }
   $('day-chart').replaceChildren(); $('all-results').replaceChildren();
   for (const day of manifest.days) {
@@ -351,14 +361,16 @@ async function changeModel(url, custom, descriptor = null) {
 async function loadManifest() {
   state.modelLoading = true; refreshControls(); $('retry-model').disabled = true;
   try {
-    const [response, catalog] = await Promise.all([
-      fetch('./simulation/manifest.json', {cache: 'no-cache'}), api('/api/training/catalog'),
+    const [response, catalog, intenciones] = await Promise.all([
+      fetch('./simulation/manifest.json', {cache: 'no-cache'}),
+      api('/api/training/catalog'),
+      api('/api/intenciones'),
     ]);
     if (!response.ok) throw new Error(`Archivo de simulación no disponible (${response.status}).`);
     const manifest = await response.json();
     if (manifest.format_version !== 1 || manifest.simulated !== true || !Array.isArray(manifest.days) || manifest.days.length !== 15 || !Array.isArray(manifest.participants) || !manifest.labels) throw new Error('El formato de la simulación no es compatible.');
     if (!catalog.references?.stages || manifest.days.some(day => !UUID.test(catalog.references.stages[String(day.day)] || ''))) throw new Error('El catálogo no identifica las versiones de las etapas de referencia.');
-    state.catalog = catalog; state.manifest = manifest; renderManifest();
+    state.catalog = catalog; state.manifest = manifest; state.intenciones = intenciones; renderManifest();
     await loadActiveModel(); refreshControls();
   } catch (error) {
     $('model-status').className = 'model-status error'; $('model-status').textContent = 'Simulación no disponible';
@@ -497,7 +509,7 @@ function openReview(query) {
   const needsContext = query.text.trim().length < 3 || contextOnly(query.text);
   $('review-text').value = needsContext ? '' : query.text;
   $('review-text').placeholder = needsContext ? `El mensaje «${query.text}» necesita contexto: escribe el equipo y su falla.` : 'Escribe una consulta completa.';
-  $('review-intent').value = state.manifest.labels[query.intent] ? query.intent : '';
+  $('review-intent').value = (state.intenciones || state.manifest.labels)[query.intent] ? query.intent : '';
   $('review-author').textContent = `Revisa y agrega: ${person(state.author)}`;
   $('review-status').textContent = needsContext ? 'Una respuesta corta no enseña por sí sola. Completa la consulta con el contexto.' : '';
   $('review-dialog').showModal();
@@ -511,7 +523,7 @@ async function saveReview(event) {
     $('review-status').textContent = 'Escribe una consulta completa con el equipo y su falla.'; return;
   }
   const intent = $('review-intent').value;
-  if (!state.manifest?.labels[intent]) { $('review-status').textContent = 'Selecciona la categoría correcta.'; return; }
+  if (!(state.intenciones || state.manifest?.labels)?.[intent]) { $('review-status').textContent = 'Selecciona la categoría correcta.'; return; }
   state.reviewBusy = true; refreshControls(); $('review-status').textContent = 'Guardando revisión…';
   try {
     await api(`/api/queries/${encodeURIComponent(state.reviewId)}/example`, 'POST', {text, intent, author: state.author});
@@ -835,7 +847,7 @@ function renderProgress() {
   const active=progress.active?.version || progress.active;
   const last=progress.last_training;
   $('progress-model').replaceChildren();
-  for (const [caption,value] of [['Intenciones disponibles',intentCount],['Versión del dataset',progress.dataset_version || '—'],['Modelo activo',active?.selected_model ? modelName(active.selected_model) : 'Naive Bayes de referencia'],['Versión activa',active?.id || state.activeVersionId || 'Base inicial'],['Último entrenamiento',last ? dateText(last.finished_at || last.created_at || last.started_at) : 'Todavía no hay jornadas nuevas'],['Benchmark de desarrollo',80],['Prueba final reservada',`${progress.final_test_size ?? 0} / mínimo 50 consultas`]]) {
+  for (const [caption,value] of [['Intenciones disponibles',intentCount],['Versión del dataset',progress.dataset_version || '—'],['Modelo activo',active?.selected_model ? modelName(active.selected_model) : 'Naive Bayes de referencia'],['Versión activa',active?.id || state.activeVersionId || 'Base inicial'],['Último entrenamiento',last ? dateText(last.finished_at || last.created_at || last.started_at) : 'Todavía no hay jornadas nuevas'],['Benchmark de desarrollo',active?.counts?.test ?? '—'],['Prueba final reservada',`${progress.final_test_size ?? 0} / mínimo 50 consultas`]]) {
     const row=node('div'); row.append(node('dt','',caption),node('dd','',String(value))); $('progress-model').append(row);
   }
   $('rubric-status').replaceChildren();

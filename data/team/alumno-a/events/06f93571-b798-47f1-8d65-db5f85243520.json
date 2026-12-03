@@ -1,0 +1,14 @@
+{
+  "id": "06f93571-b798-47f1-8d65-db5f85243520",
+  "example_id": "e5c25030-1fc6-4990-ba42-e30111ba9fc4",
+  "author": "alumno-a",
+  "action": "review",
+  "review_status": "approved",
+  "note": "",
+  "parent_version": "58196e166e486a252dee20fb3c188f16ca8eb3c71fc3c343e52a7dead2dafb7c",
+  "sequence": 1,
+  "created_at": "2026-12-03T05:25:56.327Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "dataset_version_before": "a7894503db2be49c33293b075e105c358702dea958a7677997866e958d4fab33"
+}

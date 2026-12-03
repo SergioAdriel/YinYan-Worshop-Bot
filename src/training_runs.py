@@ -22,6 +22,8 @@ import sys
 import time
 from uuid import UUID, uuid4
 
+from src.benchmark import EXPANDED_EVALUATION, evaluation_spec, read_evaluation
+
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORS = {'alumno-a', 'alumno-b', 'sergio', 'raynier', 'system'}
 MODEL_NAMES = ('naive_bayes', 'logistic_regression')
@@ -247,10 +249,12 @@ class Registry:
         if any(row.get('review_status') != 'approved' for row in extras):
             raise WorkflowError('Solo se permiten ejemplos aprobados.')
         training = base + extras
-        labels = sorted(source['labels'])
+        catalog = read_json(ROOT / 'data/intenciones.json')
         counts = Counter(row['intent'] for row in training)
-        if set(counts) != set(labels):
+        if set(counts) - catalog.keys():
             raise WorkflowError('La instantánea contiene categorías desconocidas.')
+        labels = sorted(counts)
+        _, test_size = evaluation_spec(labels)
         snapshot_content = {'base_examples': base, 'additional_examples': extras, 'training_examples': training,
                             'approved_revision': snapshot.get('approved_revision', snapshot.get('revision', ''))}
         dataset_version = sha256(canonical({'base': digest(ROOT / 'data/simulation.json'), 'approved_revision': snapshot_content['approved_revision']}).encode()).hexdigest()
@@ -269,7 +273,7 @@ class Registry:
                    'status': 'running', 'approval_status': 'provisional', 'dataset_version': dataset_version,
                    'approved_revision': snapshot_content['approved_revision'], 'message': 'Jornada reservada; entrenando tres clasificadores.',
                    'training_config': {'random_forest': dict(FOREST_PARAMS if forest_parameters is None else forest_parameters)},
-                   'counts': {'base': len(base), 'additional': len(extras), 'total': len(training), 'test': 80,
+                   'counts': {'base': len(base), 'additional': len(extras), 'total': len(training), 'test': test_size,
                               'intents': len(labels), 'per_intent': dict(sorted(counts.items()))},
                    'labels': labels, 'process_id': None, 'storage_path': str(folder.relative_to(self.folder)).replace('\\', '/')}
             atomic_json(folder / 'snapshot.json', snapshot_content)
@@ -311,7 +315,7 @@ class Registry:
         from sklearn.metrics import ConfusionMatrixDisplay
         from sklearn.model_selection import StratifiedKFold, cross_validate
         from src.preprocessing import tokenize
-        from src.simulation import make_pipeline, read_evaluation, predict
+        from src.simulation import make_pipeline, predict
         from src.train import metric_bundle, explain_error
 
         folder = self.run_folder(run['id'])
@@ -344,7 +348,11 @@ class Registry:
         selected = 'random_forest'
         # Only now open the development benchmark. The final holdout is NEVER
         # read in this method, not even for feature construction or selection.
+        evaluation_file, _ = evaluation_spec(run['labels'])
+        evaluation_hash = digest(evaluation_file)
         evaluation = read_evaluation(training)
+        if evaluation_hash != digest(evaluation_file):
+            raise WorkflowError('El benchmark cambió durante la lectura. Vuelve a iniciar el entrenamiento.')
         atomic_json(folder / 'benchmark.json', evaluation)
         expected = [row['intent'] for row in evaluation]
         models, predictions, errors, exports = {}, {}, [], {}
@@ -378,9 +386,16 @@ class Registry:
         previous = next((row for row in self.versions() if row['id'] != run['id'] and row['status'] == 'succeeded'), None)
         comparison = {'previous_id': previous['id'] if previous else None, 'accuracy_delta': None, 'f1_macro_delta': None}
         if previous:
-            prior = previous['models'][previous['selected_model']]
-            comparison.update(accuracy_delta=models[selected]['accuracy'] - prior['accuracy'], f1_macro_delta=models[selected]['f1_macro'] - prior['f1_macro'],
-                              same_dataset=run['dataset_version'] == previous['dataset_version'], note='Comparación sobre el mismo benchmark de desarrollo; cambios de datos no demuestran generalización.')
+            same_benchmark = previous.get('hashes', {}).get('evaluation_file_sha256') == evaluation_hash
+            comparison['same_benchmark'] = same_benchmark
+            comparison['same_dataset'] = run['dataset_version'] == previous['dataset_version']
+            if same_benchmark:
+                prior = previous['models'][previous['selected_model']]
+                comparison.update(accuracy_delta=models[selected]['accuracy'] - prior['accuracy'],
+                                  f1_macro_delta=models[selected]['f1_macro'] - prior['f1_macro'],
+                                  note='Comparación sobre el mismo benchmark de desarrollo. Las diferencias no demuestran generalización.')
+            else:
+                comparison['note'] = 'Las jornadas utilizaron conjuntos de evaluación distintos. No se calculan diferencias.'
         artifact_names = ['snapshot.json', 'benchmark.json', 'model.json'] + [f'{name}{suffix}' for name in pipelines for suffix in ('.json', '.joblib')] + [f'confusion-{name}.png' for name in pipelines]
         metrics_valid = all(np.isfinite(values[key]) and 0 <= values[key] <= 1 for values in models.values() for key in ('accuracy', 'precision_macro', 'recall_macro', 'f1_macro'))
         checks = {'dataset_valid': True, 'two_models': True, 'metrics_valid': metrics_valid, 'export_parity': parity['passed'],
@@ -398,9 +413,9 @@ class Registry:
                    protocol={'seed': 42, 'cv': 'StratifiedKFold(5, shuffle=True, random_state=42)',
                              'selection': 'Random Forest seleccionado para el chat. Se informa por separado el ganador por F1 macro medio de validación cruzada.',
                              'parameters': {'naive_bayes': {'alpha': .25}, 'logistic_regression': {'C': 8.0, 'max_iter': 2000}, 'random_forest': forest_parameters},
-                             'evaluation_policy': '80 consultas conocidas de desarrollo; el conjunto final reservado no participa en entrenamiento ni selección.'},
+                             'evaluation_policy': f"{run['counts']['test']} consultas conocidas de desarrollo; el conjunto final reservado no participa en entrenamiento ni selección."},
                    artifact_hashes={name: digest(folder / name) for name in artifact_names},
-                   hashes={'base_file_sha256': digest(ROOT / 'data/simulation.json'), 'evaluation_file_sha256': digest(ROOT / 'data/test.csv'),
+                   hashes={'base_file_sha256': digest(ROOT / 'data/simulation.json'), 'evaluation_file_sha256': evaluation_hash,
                            'training_snapshot_sha256': digest(folder / 'snapshot.json'), 'preprocessing_sha256': digest(ROOT / 'src/preprocessing.py')},
                    curve=read_json(ROOT / 'data/reference/simulation-metrics.json')['curve'], curve_verified=True)
         atomic_json(folder / 'run.json', run)
@@ -458,6 +473,8 @@ class Registry:
             raise WorkflowError(f'La prueba final contiene {len(rows)} consultas; se requieren al menos 50.')
         training = read_json(self.run_folder(run_id) / 'snapshot.json')['training_examples']
         exposed = read_json(self.run_folder(run_id) / 'benchmark.json')
+        with EXPANDED_EVALUATION.open(encoding='utf-8-sig', newline='') as stream:
+            exposed.extend(csv.DictReader(stream))
         known = {' '.join(tokenize(row['text'])) for row in training + exposed}
         unique = set()
         pairs = []
@@ -618,7 +635,7 @@ def progress(snapshot, runtime=None):
     registry = Registry(runtime)
     source = read_json(ROOT / 'data/simulation.json')
     base = [row for stage in source['days'] for row in stage['examples']]
-    labels = source['labels']
+    labels = read_json(ROOT / 'data/intenciones.json')
     extra = snapshot.get('examples', [])
     base_counts = Counter(row['intent'] for row in base)
     per_intent = []

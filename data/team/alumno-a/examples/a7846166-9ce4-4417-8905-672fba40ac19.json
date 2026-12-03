@@ -1,0 +1,12 @@
+{
+  "id": "a7846166-9ce4-4417-8905-672fba40ac19",
+  "text": "Necesito una receta para preparar enchiladas verdes.",
+  "intent": "fuera_contexto",
+  "author": "alumno-a",
+  "created_at": "2026-12-03T05:24:51.242Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "source": "manual",
+  "review_status": "pending",
+  "dataset_version": "2014301094a0294919607b9e8c3f17308c3a07b5e3a66d1ba2e0011bae63ba06"
+}

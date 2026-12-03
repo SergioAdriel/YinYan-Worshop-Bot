@@ -1,0 +1,12 @@
+{
+  "id": "26a8b572-096c-48e3-82d7-93f0b14c37eb",
+  "text": "¿Podrías ayudarme a escribir un poema romántico?",
+  "intent": "fuera_contexto",
+  "author": "alumno-a",
+  "created_at": "2026-12-03T05:25:21.733Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "source": "manual",
+  "review_status": "pending",
+  "dataset_version": "dbcdf00f2d39c883320c4ef5dbbe96d755e34a2578c9e094f67f9ed9d450f668"
+}

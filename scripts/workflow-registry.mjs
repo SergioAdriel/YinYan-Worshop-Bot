@@ -76,8 +76,9 @@ export function createWorkflowRegistry(project,runtime){
   function call(command,args=[]){return new Promise((done,reject)=>{const process=child(command,args);let output='',errors='';process.stdout.on('data',chunk=>{output=(output+chunk.toString('utf8')).slice(-3*1024*1024);});process.stderr.on('data',chunk=>{errors=(errors+chunk.toString('utf8')).slice(-2000);});process.once('error',error=>reject(apiError(`No se pudo abrir Python: ${error.message}`,503)));process.once('close',code=>{let value;try{value=JSON.parse(output.trim().split('\n').at(-1));}catch{reject(apiError(errors||'La operación no produjo un resultado válido.',500));return;}if(code!==0)reject(apiError(value.error||errors||'La operación falló.',value.status||500));else done(value);});});}
   async function progress(snapshot){
     const source=await referenceSource(project);const base=source.examples,rows=snapshot.examples;
+    const labels=await read(resolve(project,'data/intenciones.json'));
     const count=(intent,status)=>rows.filter(row=>(!intent||row.intent===intent)&&(row.review_status||'pending')===status).length;
-    const per_intent=Object.keys(source.labels).map(intent=>{const n=base.filter(row=>row.intent===intent).length;const approved=n+count(intent,'approved');return{intent,base:n,approved,pending:count(intent,'pending'),rejected:count(intent,'rejected'),missing:Math.max(0,20-approved)};});
+    const per_intent=Object.keys(labels).map(intent=>{const n=base.filter(row=>row.intent===intent).length;const approved=n+count(intent,'approved');return{intent,base:n,approved,pending:count(intent,'pending'),rejected:count(intent,'rejected'),missing:Math.max(0,20-approved)};});
     const missing=per_intent.reduce((n,row)=>n+row.missing,0);let final_size=0,finalVerified=false;try{
       const content=await readFile(process.env.YINYAN_FINAL_TEST_FILE||resolve(project,'data/final-test.csv'),'utf8');
       const rows=csvRows(content.replace(/^\uFEFF/,'')),header=rows.shift()||[],index=header.indexOf('text'),intentIndex=header.indexOf('intent');
@@ -91,7 +92,7 @@ export function createWorkflowRegistry(project,runtime){
       }
     }catch(error){if(error.code!=='ENOENT')throw error;}
     const verified=await evidence();
-    const history=await versions();return{counts:{base:base.length,total:base.length+rows.length,approved:base.length+count(null,'approved'),approved_additional:count(null,'approved'),pending:count(null,'pending'),rejected:count(null,'rejected')},per_intent,intents:source.labels,missing_examples_total:missing,dataset_version:snapshot.approved_revision||snapshot.revision,active:await active(),last_training:history.versions.find(row=>row.run_type!=='imported_reference')||null,final_test_size:final_size,rubric:[
+    const history=await versions();return{counts:{base:base.length,total:base.length+rows.length,approved:base.length+count(null,'approved'),approved_additional:count(null,'approved'),pending:count(null,'pending'),rejected:count(null,'rejected')},per_intent,intents:labels,missing_examples_total:missing,dataset_version:snapshot.approved_revision||snapshot.revision,active:await active(),last_training:history.versions.find(row=>row.run_type!=='imported_reference')||null,final_test_size:final_size,rubric:[
       {id:'dataset',title:'20 ejemplos por intención',status:missing?'Pendiente de datos':'Cumplido',evidence:`Faltan ${missing} ejemplos aprobados.`},
       {id:'pln',title:'PLN e inferencia consistente',status:'Cumplido',evidence:'Tokenizador compartido, TF-IDF y comprobación de exportación en cada jornada.'},
       {id:'models',title:'Dos clasificadores y selección',status:history.versions.some(row=>row.status==='succeeded'&&Object.keys(row.models||{}).length>=2&&row.cv?.naive_bayes&&row.cv?.logistic_regression)?'Cumplido':'Pendiente de verificación',evidence:'CV estratificada de cinco pliegues; selección por F1 macro. Las referencias con un solo algoritmo no acreditan esta comparación.'},

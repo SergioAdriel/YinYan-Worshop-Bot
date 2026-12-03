@@ -27,9 +27,10 @@ from sklearn.metrics import (
 from sklearn.model_selection import StratifiedKFold, cross_validate
 
 from scripts.team_store import TeamStore, key as example_key
+from src.benchmark import evaluation_spec
 from src.preprocessing import tokenize
 from src.simulation import (
-    EVALUATION, PARAMETERS, ROOT, SOURCE, THRESHOLDS, evaluate,
+    PARAMETERS, ROOT, SOURCE, THRESHOLDS, evaluate,
     make_pipeline, predict, read_evaluation, read_source, write_json,
 )
 from src.train import explain_error
@@ -114,16 +115,17 @@ def _evaluate_live_baseline(write_outputs=True):
     base = [example for day in source["days"] for example in day["examples"]]
     additional = _live_examples()
     training = base + additional
-    labels = sorted(source["labels"])
+    catalog = json.loads((ROOT / "data/intenciones.json").read_text(encoding="utf-8"))
     categories = {}
     for row in training:
-        if row.get("intent") not in labels or not isinstance(row.get("text"), str) or not tokenize(row["text"]):
+        if row.get("intent") not in catalog or not isinstance(row.get("text"), str) or not tokenize(row["text"]):
             raise ValueError("Hay un ejemplo sin texto útil o con una categoría desconocida.")
         normalized = example_key(row["text"])
         if normalized in categories and categories[normalized] != row["intent"]:
             raise ValueError(f"El texto {row['text']!r} tiene categorías contradictorias.")
         categories[normalized] = row["intent"]
     per_intent = dict(sorted(Counter(row["intent"] for row in training).items()))
+    labels = list(per_intent)
     if min(per_intent.values()) < 5:
         raise ValueError("La comparación estratificada necesita cinco ejemplos por intención.")
     pipelines = {
@@ -156,7 +158,9 @@ def _evaluate_live_baseline(write_outputs=True):
         stage_pipelines.append(make_pipeline().fit(
             [row["text"] for row in cumulative], [row["intent"] for row in cumulative]))
 
+    evaluation_file, _ = evaluation_spec(labels)
     evaluation = read_evaluation(training)
+    reference_evaluation = read_evaluation(base)
     expected = [row["intent"] for row in evaluation]
     models, predictions, errors = {}, {}, []
     for name, pipeline in pipelines.items():
@@ -181,13 +185,13 @@ def _evaluate_live_baseline(write_outputs=True):
         "coverage": accepted_count / len(evaluation),
         "accuracy_among_accepted": correct_accepted / accepted_count if accepted_count else None,
         "thresholds": THRESHOLDS,
-        "note": "El acierto global usa las 80 categorías más probables, incluso cuando el bot pide aclaración. La cobertura indica cuántas consultas acepta sin ese rechazo estadístico.",
+        "note": "El acierto global usa la categoría más probable de cada consulta, incluso cuando el bot pide aclaración. La cobertura indica cuántas consultas superan el filtro estadístico.",
     }
     curve = []
     count = 0
     for stage, pipeline in zip(source["days"], stage_pipelines):
         count += len(stage["examples"])
-        observed = evaluate(pipeline, evaluation)
+        observed = evaluate(pipeline, reference_evaluation)
         curve.append({"day": stage["day"], "total_examples": count,
                       **{key: observed[key] for key in ("accuracy", "precision_macro", "correct", "total", "accepted")}})
     prior = json.loads((ROOT / "data/reference/simulation-metrics.json").read_text(encoding="utf-8"))
@@ -222,19 +226,19 @@ def _evaluate_live_baseline(write_outputs=True):
                            "logistic_regression": {"C": 8.0, "max_iter": 2000, "random_state": SEED}},
             "representation": "TF-IDF de unigramas y bigramas, frecuencia sublineal y normalización L2; mismo tokenizador, stopwords y lematización ligera que la aplicación.",
             "fit_order": "CV y ajuste de ambos modelos y las quince etapas antes de leer la evaluación.",
-            "evaluation_policy": "Benchmark de desarrollo fijo de 80 consultas. No se seleccionan modelos ni parámetros con su resultado. Por su uso repetido requiere una nueva prueba inédita para la evaluación final.",
+            "evaluation_policy": f"Benchmark de desarrollo de {len(evaluation)} consultas. No se seleccionan modelos ni parámetros con su resultado. La evaluación final requiere una prueba inédita.",
             "matrix_order": "Filas: categoría real; columnas: predicción; orden de labels.",
         },
         "provenance": {
             "base": "Base de 240 ejemplos preparados para quince etapas acumulativas. No representa quince jornadas reales ni demuestra aportaciones históricas de personas.",
             "additional": "Aportaciones vivas registradas en data/team, respetando sus autores y fechas originales.",
-            "evaluation": "80 consultas sintéticas de data/test.csv; sin coincidencias tras tokenización con el entrenamiento.",
+            "evaluation": f"{len(evaluation)} consultas sintéticas de {evaluation_file.relative_to(ROOT).as_posix()}, sin coincidencias tras tokenización con el entrenamiento.",
             "timestamps": "generated_at es la hora real de este cálculo; no modifica las fechas de datos ni de modelos anteriores.",
         },
         "snapshot_data": {"base_examples": base, "additional_examples": additional,
                           "training_examples": training, "evaluation": evaluation},
         "hashes": {"base_file_sha256": sha256(SOURCE.read_bytes()).hexdigest(),
-                   "evaluation_file_sha256": sha256(EVALUATION.read_bytes()).hexdigest(),
+                   "evaluation_file_sha256": sha256(evaluation_file.read_bytes()).hexdigest(),
                    "additional_examples_sha256": _digest(additional),
                    "training_snapshot_sha256": _digest(training),
                    "preprocessing_sha256": sha256((ROOT / "src/preprocessing.py").read_bytes()).hexdigest()},

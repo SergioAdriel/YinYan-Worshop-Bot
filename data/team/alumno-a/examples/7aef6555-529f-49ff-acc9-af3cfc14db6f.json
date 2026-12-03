@@ -1,0 +1,12 @@
+{
+  "id": "7aef6555-529f-49ff-acc9-af3cfc14db6f",
+  "text": "¿Cuáles fueron las principales causas de la Revolución francesa?",
+  "intent": "fuera_contexto",
+  "author": "alumno-a",
+  "created_at": "2026-12-03T05:25:39.365Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "source": "manual",
+  "review_status": "pending",
+  "dataset_version": "8e9f46a4f92a675b15d365cd20126f76c2ea943e82d4351cce6815a12c603d65"
+}

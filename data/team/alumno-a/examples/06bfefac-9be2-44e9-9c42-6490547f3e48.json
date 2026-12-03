@@ -1,0 +1,12 @@
+{
+  "id": "06bfefac-9be2-44e9-9c42-6490547f3e48",
+  "text": "¿Cuál es la diferencia entre un mamífero y un reptil?",
+  "intent": "fuera_contexto",
+  "author": "alumno-a",
+  "created_at": "2026-12-03T05:27:39.339Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "source": "manual",
+  "review_status": "pending",
+  "dataset_version": "35ad46707d3b50bda276456536c20f34982b3a4c24ed152a4cc26e12c50f032f"
+}
