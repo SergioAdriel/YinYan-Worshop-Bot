@@ -1,11 +1,14 @@
 # YinYan Workshop: chatbot de soporte técnico informático
 
-Fecha de corte: 1 de diciembre de 2026
 Desarrollador principal: Sergio Adriel Muñoz Camarena
-Docente: VICTOR MANUEL SANCHEZ SANCHEZ
 Integrantes declarados: Erick Mendoza Mendoza; Daniel Gibran Luciano Tellez; Sergio Adriel Muñoz Camarena; Raynier Jetsahe Torres Flores
+Grupo: 1959 · Inteligencia Artificial
+Institución: FES Aragón
+Docente: VICTOR MANUEL SANCHEZ SANCHEZ
+Fecha de corte: 3 de diciembre de 2026
+Entrega final prevista: 4 de diciembre de 2026
 
-Siete páginas principales; portada y referencias separadas.
+Siete páginas principales, además de portada y referencias.
 
 ## 1. Problema, objetivo y organización
 
@@ -17,15 +20,15 @@ El equipo está integrado por Erick Mendoza Mendoza y Daniel Gibran Luciano Tell
 
 La aplicación separa clasificación supervisada, gestor de diálogo e interfaz. El aprendizaje consiste en ajustar TF-IDF y el clasificador a ejemplos etiquetados; las respuestas provienen de plantillas.
 
-La base de datos inicial y sus quince cortes acumulativos son sintéticos y conservan su procedencia. Los entrenamientos nuevos son jornadas ejecutadas realmente: cada una registra su fecha, responsable, versión de datos y resultados. La revisión del 1 de diciembre es un prototipo funcional; la entrega final está prevista para el 4 de diciembre de 2026.
+La base inicial y sus quince cortes acumulativos son sintéticos. Cada jornada de entrenamiento registra su fecha, responsable, versión de datos y resultados. La entrega final está prevista para el 4 de diciembre de 2026.
 
 La herramienta local utiliza Node.js o Python en 127.0.0.1 para revisar ejemplos, entrenar y conservar consultas. La exportación pública de dist/ ejecuta el clasificador y el diálogo dentro del navegador, sin API ni acceso al historial del equipo. scripts/build.mjs prepara esta web para alojamiento estático. Las conversaciones públicas permanecen en memoria durante la sesión.
 
 ## 2. Dataset, intenciones y procedencia
 
-La versión evaluada utiliza 240 ejemplos sintéticos de base y 208 ejemplos adicionales activos: 448 en total, distribuidos entre 16 intenciones. La evaluación contiene 80 consultas adicionales, separadas del ajuste. La tabla muestra los datos efectivos de esta ejecución.
+La versión evaluada utiliza 240 ejemplos sintéticos de base y 229 ejemplos adicionales activos: 469 en total, distribuidos entre 17 intenciones. La evaluación contiene 85 consultas adicionales, separadas del ajuste. La tabla muestra los datos efectivos de esta ejecución.
 
-Falta un ejemplo pertinente y diverso para llegar al mínimo de 20 por intención. El total general supera 200, pero ese total no sustituye el mínimo de cada categoría.
+Todas las categorías alcanzan el mínimo de 20 ejemplos por intención.
 
 Las etiquetas representan necesidades comunicativas distintas; el equipo es una entidad del contexto, no una clase adicional. Su significado y acción se describen en docs/dominio-e-intenciones.md. Los ejemplos están en JSON y las consultas de evaluación en CSV.
 
@@ -39,10 +42,11 @@ Los archivos de data/team/ contienen las aportaciones nuevas por responsable. Em
 | ayuda | 29 | 5 |
 | carga | 39 | 5 |
 | conexion | 32 | 5 |
-| contacto | 19 | 5 |
+| contacto | 20 | 5 |
 | controles | 23 | 5 |
 | despedida | 26 | 5 |
 | encendido | 34 | 5 |
+| fuera_contexto | 20 | 5 |
 | liquidos | 23 | 5 |
 | pantalla | 31 | 5 |
 | presupuesto | 22 | 5 |
@@ -60,9 +64,9 @@ TF-IDF representa unigramas y bigramas, con frecuencia sublineal, IDF suavizado 
 
 Se comparan Multinomial Naive Bayes (alpha=0.25), regresión logística (C=8, max_iter=2000) y Random Forest (48 árboles, semilla 42) con los mismos ejemplos y TF-IDF. Se utilizan cinco pliegues estratificados con mezcla y semilla 42. El vectorizador se ajusta dentro de cada pliegue y el F1 macro promedio identifica al ganador de validación.
 
-Naive Bayes: F1 macro 0.6452 ± 0.0312; Regresión logística: F1 macro 0.6872 ± 0.0542; Random Forest: F1 macro 0.5915 ± 0.0230. El ganador de validación es Regresión logística. La versión documentada contiene Random Forest, UUID 894e714b-0d55-40cc-bf00-60efdd08bf57. Random Forest se conserva para inspeccionar rutas, condiciones TF-IDF y probabilidades de hojas. Esta elección educativa no implica mayor rendimiento: la regresión logística obtiene mejor F1 en esta jornada. Cada jornada conserva modelos, vectorizadores, parámetros, métricas y matrices. La activación es explícita y valida sus artefactos.
+Naive Bayes: F1 macro 0.6547 ± 0.0327; Regresión logística: F1 macro 0.7009 ± 0.0546; Random Forest: F1 macro 0.5532 ± 0.0363. El ganador de validación es Regresión logística. La versión documentada contiene Random Forest, UUID 931b1de9-37c9-4424-85aa-46d22c7ec09a. Random Forest se conserva para inspeccionar rutas, condiciones TF-IDF y probabilidades de hojas. Esta elección educativa no implica mayor rendimiento: la regresión logística obtiene mejor F1 en esta jornada. Cada jornada conserva modelos, vectorizadores, parámetros, métricas y matrices. La activación es explícita y valida sus artefactos.
 
-La comparación por validación utiliza únicamente particiones del entrenamiento; Random Forest se conserva por su inspección educativa. El benchmark de 80 mensajes ya fue observado durante el desarrollo del proyecto. Sus cifras actuales son de evaluación de desarrollo; para una afirmación final independiente hace falta reservar una prueba nueva y no ajustarse a sus errores.
+La validación usa particiones del entrenamiento. El benchmark de 85 consultas se usa para describir el desempeño de desarrollo. La prueba final se abre cuando ya están congelados la versión y sus parámetros.
 
 La curva de la base va de 16 ejemplos y 13/80 aciertos en la etapa inicial a 240 ejemplos y 69/80 en la etapa 15. Cada etapa ajusta un modelo real con los ejemplos acumulados; no se agregan errores aleatorios ni se fija un porcentaje de éxito.
 
@@ -72,17 +76,17 @@ Las cuatro métricas se calculan sobre la categoría más probable de cada consu
 
 El modelo activo es Random Forest; el ganador por F1 macro de validación es Regresión logística. El porcentaje de esta tabla mide clasificación, no calidad de reparación ni probabilidad de diagnóstico físico correcto.
 
-El modelo activo acierta 51/80 etiquetas. Su F1 macro de validación (59.15%) es mucho menor que el F1 del conjunto de evaluación (67.56%). La menor cantidad de entrenamiento por pliegue y diferencias de dificultad o estilo entre particiones sintéticas pueden contribuir a la brecha; esta observación no demuestra su causa. Se necesita una prueba nueva de origen independiente para valorar generalización.
+En desarrollo, el Random Forest acierta 51/85 etiquetas. Su F1 macro es 55.32% en validación cruzada y 63.08% en el benchmark.
 
-Con confianza mínima 0.24, margen 0.045 y cobertura léxica 0.20, el modelo activo acepta directamente 72/80 consultas. Entre las aceptadas acierta 47. En el resto puede pedir aclaración. Cobertura de aceptación y accuracy global son medidas diferentes: se cuenta una categoría más probable incluso cuando se rechaza para conversar.
+Con confianza mínima 0.24, margen 0.045 y cobertura léxica 0.20, el modelo activo acepta directamente 69/85 consultas. Entre las aceptadas acierta 50. En el resto puede pedir aclaración. Cobertura de aceptación y accuracy global son medidas diferentes: se cuenta una categoría más probable incluso cuando se rechaza para conversar.
 
 Las matrices usan etiqueta real en filas y predicción en columnas. Las celdas fuera de la diagonal muestran confusiones; sus imágenes originales y valores están disponibles en reports/ y en el notebook para ampliarlos. La variación de los resultados al agregar ejemplos no garantiza una mejora con usuarios reales.
 
 | Modelo | Accuracy | Precision macro | Recall macro | F1 macro |
 | --- | ---: | ---: | ---: | ---: |
-| Naive Bayes | 83.75% | 87.80% | 83.75% | 84.47% |
-| Regresión logística | 86.25% | 88.24% | 86.25% | 86.24% |
-| Random Forest | 63.75% | 83.82% | 63.75% | 67.56% |
+| Naive Bayes | 82.35% | 87.22% | 82.35% | 83.33% |
+| Regresión logística | 83.53% | 86.86% | 83.53% | 83.73% |
+| Random Forest | 60.00% | 78.53% | 60.00% | 63.08% |
 
 ![current-confusion-naive_bayes](../reports/current-confusion-naive_bayes.png)
 
@@ -94,19 +98,19 @@ Las matrices usan etiqueta real en filas y predicción en columnas. Las celdas f
 
 El flujo recibe el mensaje, prepara el texto, clasifica la intención, consulta el estado, selecciona una respuesta y actualiza el contexto. El estado conserva dispositivo, falla, pregunta pendiente y respuestas previas. Una respuesta como «sí» completa la comprobación pendiente y modifica la orientación posterior.
 
-El gestor sostiene al menos tres turnos relacionados. Pregunta datos faltantes, conserva el dispositivo cuando una frase técnica no se clasifica y distingue un reinicio del equipo de un parpadeo de pantalla mediante opciones guiadas. Tras intentos sin aclarar ofrece contacto, evitando repetir indefinidamente el mismo mensaje.
+El gestor conserva el equipo y la falla después de dar orientación. Los mensajes ambiguos o ajenos al caso retoman una pregunta sobre la falla identificada. Una falla nueva descrita por el usuario puede abrir otro diagnóstico. Las opciones guiadas distinguen un reinicio del equipo de un parpadeo de pantalla.
 
 Las frases desconocidas, ambiguas o con baja confianza provocan aclaraciones o una explicación del alcance. Las opciones elegidas se registran como decisión del usuario; no se cuentan como aciertos del clasificador. Nueva consulta elimina el contexto. Las alertas de líquido o batería dañada priorizan detener el uso y acudir a revisión.
 
-La interfaz se organiza en Chat, Consultas y Entrenar. En Consultas se revisa el texto completo y su categoría antes de aprobar un ejemplo. El botón de entrenamiento usa la base y los ejemplos activos; después se selecciona el modelo personalizado para probarlo. Consultar y entrenar son operaciones distintas.
+La interfaz se organiza en Chat, Consultas, Ejemplos y entrenar, Jornadas y Progreso. Se revisa el texto y su etiqueta antes de entrenar. La nueva jornada puede probarse antes de activarla.
 
-Cada consulta y ejemplo se guarda en data/team/alumno-a/ o data/team/alumno-b/, con identificador, autor, fecha UTC asignada por el servidor y zona America/Mexico_City. La página muestra fecha y hora locales. Una revisión enlaza a su consulta con source_query_id; retirar un ejemplo añade un registro y conserva la conversación.
+data/team/ guarda consultas, ejemplos y revisiones con identificador, responsable y fecha UTC. La página muestra la hora de Ciudad de México. data/training/ conserva instantáneas, modelos y resultados. El selector atribuye los registros a un responsable.
 
-Al iniciar un turno, recibir-aportes.cmd ejecuta pull. Al terminar, subir-aportes.cmd confirma data/team/ y hace push. El compañero recibe las fechas originales. El código y la bitácora viajan por Git; los modelos personales quedan en data/local/ y se reentrenan en cada computadora. El selector A/B identifica aportaciones, pero no autentica usuarios.
+El arranque normal y la evaluación de entrega usan TF-IDF y Random Forest en local. La preparación con OpenAI se habilita únicamente con la opción explícita de arranque y queda fuera de estas métricas.
 
 ## 6. Pruebas funcionales y errores observados
 
-Las pruebas de tests/ comprueban contexto, reinicio, aclaraciones, paridad, persistencia y servidores. El registro reports/current-dialogue-results.json contiene 7/7 casos funcionales aprobados con el modelo actual, transcripciones de varios turnos y seis consultas de sondeo nuevas respecto al entrenamiento. Este archivo se distingue de la evidencia del experimento anterior. La suite registró 118/118 pruebas aprobadas, 0 fallidas y 0 omitidas, con ejecución terminada el 2026-12-01T22:27:41.574Z. El flujo de navegador registra 12 comprobaciones aprobadas y 0 fallidas; su alcance y fecha están en reports/workflow-browser-results.json.
+Las pruebas de tests/ comprueban contexto, reinicio, aclaraciones, paridad, persistencia y servidores. El registro reports/current-dialogue-results.json contiene 8/8 casos funcionales aprobados con el modelo actual, transcripciones de varios turnos y seis consultas de sondeo nuevas respecto al entrenamiento. Este archivo se distingue de la evidencia del experimento anterior. La suite registró 124/124 pruebas aprobadas, 0 fallidas y 0 omitidas, con ejecución terminada el 2026-12-03T22:44:23.045Z. El flujo de navegador registra 12 comprobaciones aprobadas y 0 fallidas; su alcance y fecha están en reports/workflow-browser-results.json.
 
 Las comprobaciones distinguen pruebas aisladas del gestor con clasificación inyectada de pruebas con un modelo real. Se cubren paráfrasis, mensajes nuevos, tres turnos, ambigüedad, consultas fuera del dominio, recuperación de consultas y reinicio del contexto.
 
@@ -134,13 +138,13 @@ Etiqueta esperada: ayuda; predicción: contacto. Las peticiones generales y la c
 
 El prototipo integra un clasificador supervisado propio, un proceso de preparación reproducible, contexto conversacional y una interfaz local que permite revisión humana y entrenamiento colaborativo. La comparación actual de tres algoritmos y sus métricas permite explicar sus diferencias sin confundirlas con las de versiones anteriores.
 
-Falta un ejemplo pertinente y diverso para llegar al mínimo de 20 por intención. El total general supera 200, pero ese total no sustituye el mínimo de cada categoría. El trabajo posterior consiste en incorporar datos, revisar, aprobar, entrenar, evaluar y guardar una jornada. El panel muestra el déficit por intención y el estado de los requisitos. La revisión humana de diversidad, el enlace del repositorio y la defensa de todos los integrantes deben acompañar la entrega final.
+Todas las categorías alcanzan el mínimo de 20 ejemplos por intención. Quedan por confirmar la revisión humana de los datos sintéticos, la entrega de la URL al docente y la defensa del equipo.
 
-Los resultados provienen de datos pequeños y sintéticos. Persisten límites ante jerga, negación compleja, paráfrasis poco cubiertas y dos fallas simultáneas. La confianza no está calibrada para afirmar certeza de diagnóstico. La evaluación ya consultada debe complementarse con una prueba nueva reservada para la entrega final.
+Prueba final reservada y ejecutada localmente: 40/51 aciertos, accuracy 78.43%, precisión macro 77.06%, recall macro 78.43% y F1 macro 76.51%. Las consultas son sintéticas y fueron preparadas con Codex. El resultado mide el clasificador en este conjunto reservado. En fuera_contexto, el clasificador acertó 0/3; las reglas de alcance se evalúan por separado en el chat.
 
-Para reproducir: instalar requirements-lock.txt; iniciar.cmd abre el servidor. El botón Entrenar modelo crea una jornada; su activación es un paso posterior. reproducir-notebook.cmd y generar-reporte.cmd actualizan los documentos; --version permite seleccionar una jornada congelada. La prueba final preparada en data/final-test.csv debe contener al menos 50 consultas nuevas y mantenerse reservada; no se usa al entrenar ni para seleccionar modelos.
+iniciar.cmd abre el servidor local. reproducir-notebook.cmd y generar-reporte.cmd actualizan los documentos de la jornada activa. La prueba final y su recibo se conservan con la versión evaluada.
 
-El notebook notebooks/experimentacion.ipynb registra 12/12 celdas de código ejecutadas, 4 salidas PNG y 0 errores de ejecución. Su contenido, dependencias y resultados deben acompañar el mismo corpus de esta revisión. Las cifras no afirman una nueva prueba en Chrome.
+El notebook registra 13/13 celdas ejecutadas, 4 salidas PNG y 0 errores de ejecución.
 
 ![Evolución por etapas](../reports/current-learning-curve.png)
 
@@ -156,4 +160,4 @@ Python Software Foundation. Documentación de Python y http.server. https://docs
 
 YinYan Workshop. Perfil de contacto proporcionado: https://www.instagram.com/yinyan_workshop/. No se usó como fuente de consultas de entrenamiento.
 
-Fuentes: instantánea de la jornada 894e714b-0d55-40cc-bf00-60efdd08bf57; data/simulation.json y data/team/; src/training_runs.py y src/preprocessing.py; web/ml.js y web/dialogue.js; reports/current-experiment.json y sus figuras; tests/; notebooks/experimentacion.ipynb. Clasificador documentado: Random Forest.
+Fuentes: instantánea de la jornada 931b1de9-37c9-4424-85aa-46d22c7ec09a; data/simulation.json y data/team/; src/training_runs.py y src/preprocessing.py; web/ml.js y web/dialogue.js; reports/current-experiment.json y sus figuras; tests/; notebooks/experimentacion.ipynb. Clasificador documentado: Random Forest.

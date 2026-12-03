@@ -15,20 +15,28 @@ def write_status():
     tests = read_json(ROOT / 'reports/test-results.json', {})
     browser = read_json(ROOT / 'reports/workflow-browser-results.json', {})
     delivery = read_json(ROOT / 'reports/current-delivery-verification.json', {})
+    team = read_json(ROOT / 'docs/equipo.json')
     active = state['active'].get('version')
+    final = state['final_evaluation']
+    automated = sum(row['source'] == 'synthetic' and row['reviewed_by'] == 'system' for row in snapshot['approved_examples'])
+    final_balance = 'La prueba final sigue pendiente.'
+    if final:
+        final_balance = (f"{final['correct']}/{final['total']} aciertos ({100 * final['metrics']['accuracy']:.2f} %). "
+                         f"F1 macro {100 * final['metrics']['f1_macro']:.2f} %. "
+                         f"[Resultado de la jornada](data/training/{final['result_path']}).")
     checked = {row['id']: row['status'] for row in state['rubric']}
     verified = tests.get('complete') and checked['context'] == 'Cumplido'
     functionality = 'Cumplido' if verified else 'Pendiente de verificación'
     evidence = 'reports/test-results.json; tests/; reports/workflow-browser-results.json'
     rows = [
         ('Dominio único y delimitado, opción B', 'Cumplido', 'docs/dominio-e-intenciones.md: soporte de computadoras, celulares y consolas.'),
-        ('Diez intenciones con significado y acciones', 'Cumplido', '16 intenciones en data/simulation.json y docs/dominio-e-intenciones.md.'),
+        ('Diez intenciones con significado y acciones', 'Cumplido', f"{len(state['intents'])} intenciones en data/intenciones.json y docs/dominio-e-intenciones.md."),
         ('Doscientos ejemplos de entrenamiento', 'Cumplido' if state['counts']['approved'] >= 200 else 'Pendiente de datos', f"{state['counts']['approved']} muestras de base y aportaciones aprobadas."),
         ('Veinte ejemplos por intención', checked['dataset'], f"Ejemplos aprobados que faltan: {state['missing_examples_total']}; tabla por intención más abajo."),
         ('Procedencia y datos estructurados', 'Cumplido', 'JSON/CSV; base sintética identificada y eventos reales nuevos en data/team/.'),
-        ('Diversidad y revisión humana de los ejemplos nuevos', 'Pendiente de datos', 'Flujo de revisión implementado; completar y revisar las expresiones que faltan.'),
+        ('Diversidad y revisión humana de los ejemplos nuevos', 'Pendiente de verificación', f"Queda por confirmar la revisión humana de los datos sintéticos. Ejemplos aprobados por el sistema: {automated}."),
         ('Ausencia de duplicados y etiquetas contradictorias', functionality, 'Tokenización compartida y rechazo de coincidencias con base, benchmark y prueba final; tests/example-review.test.mjs.'),
-        ('Prueba final independiente de al menos 50 consultas', checked['final'], f"data/final-test.csv: {state['final_test_size']} consultas; benchmark conocido separado de 80 mensajes."),
+        ('Prueba final independiente de al menos 50 consultas', checked['final'], f"data/final-test.csv contiene {state['final_test_size']} consultas reservadas. {final_balance}"),
         ('Normalización, limpieza y caracteres especiales', checked['pln'], 'src/preprocessing.py; web/ml.js; pruebas de paridad.'),
         ('Tokenización y lematización ligera', checked['pln'], 'Diccionario explícito, negación conservada y mismo proceso en entrenamiento e inferencia.'),
         ('TF-IDF ajustado dentro de cada partición', checked['pln'], 'Pipeline unigramas/bigramas, frecuencia sublineal y normalización L2.'),
@@ -58,14 +66,14 @@ def write_status():
         ('URL del repositorio GitHub entregada al profesor', 'Pendiente de verificación', 'Repositorio configurado en GitHub; falta confirmar la entrega de su URL al docente.'),
         ('Defensa y comprensión de todos los integrantes', 'Pendiente de verificación', 'Guía de demostración disponible; la presentación en vivo corresponde al equipo.'),
     ]
-    title = '# Prototipo funcional — Estado al 1 de diciembre de 2026'
-    lines = [title, '', 'Entrega final prevista: **4 de diciembre de 2026**. Esta matriz distingue infraestructura comprobada, datos pendientes y verificaciones de entrega; no declara terminado el proyecto.', '',
+    title = f"# Estado de la rúbrica al {team['fecha']}"
+    lines = [title, '', f"**{team['institucion']} · Grupo {team['grupo']}**. Entrega prevista para el **4 de diciembre de 2026**.", '',
              'Estados: **Cumplido**, **Pendiente de datos**, **Pendiente de verificación**, **No cumplido**.', '',
              '| Requisito | Estado | Evidencia |', '| --- | --- | --- |']
     lines += [f'| {name} | {status} | {description} |' for name, status, description in rows]
     lines += ['', '## Distribución del dataset', '', '| Intención | Base | Aprobados con base | Pendientes | Rechazados | Faltan para 20 |', '| --- | ---: | ---: | ---: | ---: | ---: |']
     lines += [f"| {row['intent']} | {row['base']} | {row['approved']} | {row['pending']} | {row['rejected']} | {row['missing']} |" for row in state['per_intent']]
-    lines += ['', f"Ejemplos aprobados de entrenamiento que faltan: **{state['missing_examples_total']}**. Consultas de prueba final pendientes: **{max(0, 50-state['final_test_size'])}**. No se agregaron muestras para aparentar cumplimiento.", '', '## Verificación del avance', '',
+    lines += ['', f"Ejemplos aprobados de entrenamiento que faltan: **{state['missing_examples_total']}**. Consultas reservadas: **{state['final_test_size']}** (mínimo 50).", '', '## Verificación del avance', '',
               f"Suite de pruebas: {tests.get('passed', 0)}/{tests.get('tests', 0)} aprobadas, {tests.get('failed', 0)} fallidas, {tests.get('skipped', 0)} omitidas.",
               f"Navegador: {browser.get('passed', 0)} comprobaciones aprobadas y {browser.get('failed', 0)} fallidas; jornadas de QA aisladas en Temp."]
     if active:
@@ -73,15 +81,15 @@ def write_status():
         lines += ['', f"Modelo activo: **{active['selected_model']}**, jornada **{active['journey']}**, UUID `{active['id']}`.",
                   f"Ejecución real: `{active['created_at']}` a `{active['finished_at']}`; responsable `{active['author']}`.",
                   f"Benchmark conocido: {values['correct']}/{values['total']} aciertos ({100*values['accuracy']:.2f} %), F1 macro {100*values['f1_macro']:.2f} %. Random Forest se conserva para inspeccionar árboles; el ganador de validación se informa por separado."]
-    lines += ['', 'Las pruebas del sistema verifican componentes y flujos; no sustituyen la revisión lingüística, la nueva prueba reservada ni la demostración con preguntas del docente.', '']
+    lines += ['', 'El entrenamiento, las pruebas y los documentos se ejecutaron en local. La revisión de diversidad, la entrega al docente y la defensa se registran por separado.', '']
     lines += ['## Estado de las cinco áreas evaluadas', '',
               '| Área | Estado actual | Pendiente o limitación |',
               '| --- | --- | --- |',
-              f"| Dataset y PLN | {state['counts']['approved']} ejemplos; {len(state['per_intent'])} intenciones; PLN implementado | Faltan {state['missing_examples_total']} ejemplos aprobados para completar veinte por intención y cerrar la revisión de diversidad. |",
+              f"| Dataset y PLN | {state['counts']['approved']} ejemplos, {len(state['per_intent'])} intenciones y PLN implementado | {state['missing_examples_total']} ejemplos faltantes para el mínimo. Queda por confirmar la revisión humana de los datos sintéticos. |",
               '| Entrenamiento y comparación | Tres clasificadores y cinco pliegues comparables | Random Forest se conserva para inspeccionar árboles; la regresión logística tiene mejor F1 en la jornada activa. |',
               f"| Diseño conversacional | {checked['context']} | Mantener las comprobaciones de tres turnos, ambigüedad, temas ajenos y reinicio. |",
-              f"| Evaluación experimental | Métricas y matrices de desarrollo disponibles | Prueba final independiente: {state['final_test_size']}/50 consultas. No está completada. |",
-              f"| Integración y documentación | Documentos: {checked['documents']} | Completar institución y grupo; presentar la demostración y defensa del equipo. |", '',
+              f"| Evaluación experimental | Métricas y matrices de desarrollo disponibles. {final_balance} | Las consultas finales sintéticas requieren revisión humana si se presentan como evidencia de diversidad lingüística. |",
+              f"| Integración y documentación | Documentos: {checked['documents']} | Confirmar la entrega de la URL y presentar la demostración y defensa del equipo. |", '',
               'Esta revisión describe evidencias y pendientes; no asigna una calificación oficial.', '']
     forest = read_json(ROOT / 'reports/forest-validation.json', {})
     if forest.get('version_id') == registry.active_id() and forest.get('configurations'):

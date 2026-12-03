@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T22:19:34.563Z",
+  "generated_at": "2026-12-03T22:40:35.168Z",
   "passed": 6,
   "failed": 0,
   "failures": [],
@@ -12,7 +12,9 @@
     "/demo/ml.js",
     "/demo/dialogue.js",
     "/demo/decision-map.js",
+    "/demo/chat-preparation.js",
     "/demo/model.json",
+    "/demo/chat-config.json",
     "/demo/favicon.svg"
   ],
   "subpath": "/demo/"

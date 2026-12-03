@@ -1,6 +1,6 @@
 # Dominio y diseño conversacional
 
-Revisión: 1 de diciembre de 2026.
+Revisión: 3 de diciembre de 2026.
 
 ## Objetivo y límites
 
@@ -38,7 +38,7 @@ Se incluyen al menos tres variantes de respuesta en las intenciones donde la acc
 
 ## Estado utilizado
 
-El gestor conserva el tipo de equipo, la falla activa, la etapa de la consulta y las respuestas a preguntas pendientes. Una respuesta corta como «Wi-Fi» se interpreta dentro de la pregunta sobre conexión; por sí sola no equivale a una nueva clasificación de síntomas. Las consultas nuevas se clasifican mediante el modelo entrenado. Las reglas de seguridad y los comandos de reinicio tienen prioridad explícita.
+El gestor conserva el tipo de equipo, la falla activa, la etapa y las respuestas pendientes. Los turnos ambiguos retoman una pregunta sobre el equipo y la falla, incluso después de la orientación inicial. Un síntoma nuevo descrito por el usuario puede abrir otro diagnóstico. Las reglas de seguridad y los comandos de reinicio tienen prioridad.
 
 El historial visible no sustituye el contexto: los datos retenidos modifican la siguiente pregunta y el resumen. Reiniciar elimina esos datos y deja una conversación nueva.
 
@@ -47,7 +47,7 @@ El historial visible no sustituye el contexto: los datos retenidos modifican la 
 - Sin equipo o síntoma suficiente: solicitar el dato que falta.
 - Mensaje compatible con varias fallas: pedir al usuario que identifique la falla principal.
 - Vocabulario sin cobertura o clasificación de baja confianza: reconocer la limitación y proponer una reformulación.
-- Tema ajeno a reparación informática: devolver «Fuera de contexto» cuando una regla de alcance o una predicción aceptada identifica la intención. La versión activa puede usar la regla mientras no tenga ejemplos aprobados de esta clase.
+- Tema ajeno a reparación informática: devolver «Fuera de contexto» cuando una regla de alcance o una predicción aceptada identifica la intención. La jornada activa incluye ejemplos de esta clase. Las reglas del diálogo conservan la falla en curso.
 - Precio, horario o dirección no configurados: indicar que deben confirmarse directamente en Instagram.
 - Líquido, olor a quemado o batería hinchada: priorizar la interrupción del uso y la valoración profesional.
 

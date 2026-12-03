@@ -2,8 +2,10 @@ import {pendingQueryStorage} from './pending-queries.js';
 import {renderDecisionMap} from './decision-map.js';
 ﻿import {loadClassifier} from './ml.js';
 import {createConversation} from './dialogue.js';
+import {loadTextPreparer} from './chat-preparation.js';
 
 const $ = id => document.getElementById(id);
+const chatPreparation = loadTextPreparer();
 const state = {
   manifest: null, catalog: null, intenciones: null, day: 15, conversation: null, modelLoading: true, sending: false,
   custom: false, customResult: null, retryModel: null, examples: [], revision: '', storageReady: false,
@@ -148,22 +150,24 @@ async function send(raw) {
   const conversation = state.conversation, sessionId = state.sessionId;
   showView('chat'); state.sending = true; refreshControls();
   $('quick-start').hidden = true;
+  $('open-decision-map').disabled = true;
   appendMessage(text, 'user'); $('message-input').value = '';
+  $('query-save-status').textContent = 'Preparando respuesta…';
   const author = state.author;
   try {
     await new Promise(resolve => requestAnimationFrame(resolve));
-    let response, prediction, thresholds, contextual;
+    let response, prediction, thresholds, contextual, preparation;
     const previousStage = conversation.state.stage;
     try {
-      response = conversation.reply(text, (value, limits, usedContext) => {
-        prediction = value; thresholds = limits; contextual = usedContext;
+      response = await conversation.reply(text, (value, limits, usedContext, prepared) => {
+        prediction = value; thresholds = limits; contextual = usedContext; preparation = prepared;
       });
     }
     catch (error) {
       console.error('Consulta local:', error);
       response = {text: 'No pude procesar esa consulta. Intenta describir una sola falla o inicia una consulta nueva.', intent: 'desconocida', accepted: false};
     }
-    latestDecision = [response, prediction, thresholds, previousStage, contextual];
+    latestDecision = [response, prediction, thresholds, previousStage, contextual, preparation];
     $('open-decision-map').disabled = false;
     appendMessage(response.text, 'assistant', response);
     updateContext(response);
@@ -337,8 +341,9 @@ async function changeModel(url, custom, descriptor = null) {
   $('model-error').hidden = true; state.retryModel = {url, custom, day: state.day, descriptor};
   try {
     const identity = loadedModelIdentity(url, descriptor);
-    const classifier = await loadClassifier(url);
-    state.conversation = createConversation(classifier, {concise: true});
+    const [classifier, prepareText] = await Promise.all([loadClassifier(url), chatPreparation]);
+    state.conversation = createConversation(classifier, {concise: true, prepareText});
+    $('llm-notice').hidden = !prepareText;
     state.custom = custom;
     state.customResult = customSnapshot;
     state.modelDescriptor = descriptor || {preview:true, source:'history'};
@@ -575,6 +580,7 @@ function renderSavedExamples() {
     const status = example.review_status || 'pending';
     meta.append(node('span', '', person(example.author)), node('span', 'intent-label', label(example.intent)), timeNode(example), node('span', `review-badge ${status}`, statusName(status)));
     if (example.source_query_id) meta.append(node('span', '', 'Desde una consulta'));
+    if (example.source === 'synthetic') meta.append(node('span', '', 'Ejemplo sintético'));
     if (example.reviewed_by) meta.append(node('span', '', `Revisó: ${person(example.reviewed_by)} · ${dateText(example.reviewed_at)}`));
     content.append(node('p', 'record-text', example.text), meta, node('p', 'record-version small muted', `Registro ${shortened(example.id)} · dataset ${shortened(example.dataset_version)}`));
     if (example.review_conflict) content.append(node('p', 'form-status', 'Hay revisiones en conflicto. Revisa el texto y la categoría antes de resolver su estado.'));

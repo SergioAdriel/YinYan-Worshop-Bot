@@ -20,7 +20,7 @@
     </div>
   </header>
   <main>
-    <div class="prototype-heading"><p class="eyebrow">PROTOTIPO FUNCIONAL — AVANCE AL 1 DE DICIEMBRE DE 2026</p><p>Entrega final: 4 de diciembre de 2026 · El equipo puede seguir incorporando y revisando ejemplos.</p></div>
+    <div class="prototype-heading"><p class="eyebrow">PROYECTO FINAL I · FES ARAGÓN</p><p>Grupo 1959 · Inteligencia Artificial</p></div>
     <p class="local-note"><span id="author-role">Datos: incorporación y revisión de ejemplos.</span> Las operaciones se guardan con responsable y hora real de Ciudad de México. Esta selección no es un inicio de sesión.</p>
     <nav class="tabs" aria-label="Secciones">
       <button id="tab-chat" class="tab active" data-view="chat" aria-current="page">Chat</button>
@@ -38,6 +38,7 @@
           <div id="chat-scroll" class="chat-scroll"><div id="messages" role="log" aria-live="polite" aria-relevant="additions text"></div><div id="quick-start" class="quick-start"><p>Por ejemplo:</p><div><button data-prompt="mi compu esta bien lenta" disabled>mi compu esta bien lenta</button><button data-prompt="el cel no me carga" disabled>el cel no me carga</button></div></div></div>
           <div id="suggestions" class="suggestions" aria-label="Respuestas sugeridas"></div>
           <form id="chat-form" class="composer"><label class="sr-only" for="message-input">Escribe tu consulta</label><textarea id="message-input" rows="2" maxlength="1200" placeholder="¿Qué le pasa a tu equipo?" disabled></textarea><button id="send-button" type="submit" class="button" disabled>Enviar</button></form>
+          <p id="llm-notice" class="chat-footer" hidden>OpenAI prepara el mensaje y, cuando aplica, la pregunta de seguimiento. Evita incluir datos personales.</p>
           <p id="query-save-status" class="chat-footer" role="status">Cada mensaje y su respuesta se guardan al enviarlos.</p>
         </section>
         <aside class="chat-aside">
@@ -88,7 +89,7 @@
       <div class="section-heading"><div><h2>Progreso del prototipo</h2><p>Estado calculado a partir de los ejemplos guardados, las jornadas y las verificaciones disponibles.</p></div><button id="refresh-progress" class="button secondary small">Actualizar</button></div>
       <p id="progress-status" class="form-status" role="status">Cargando progreso…</p><div id="progress-counters" class="progress-counters"></div>
       <section class="card progress-section"><h3>Ejemplos por intención</h3><p class="small muted">El entrenamiento usa la base y los ejemplos aprobados. Faltan se calcula respecto a 20 ejemplos por intención.</p><div class="table-scroll"><table><thead><tr><th>Intención</th><th>Base</th><th>Aprobados nuevos</th><th>Pendientes</th><th>Rechazados</th><th>Faltan</th></tr></thead><tbody id="progress-intents"></tbody></table></div></section>
-      <section class="card progress-section"><h3>Modelo y evaluación</h3><dl id="progress-model"></dl><p class="small muted">La prueba final se reserva para una evaluación controlada. Las 80 consultas de desarrollo se usan como benchmark y no se presentan como una nueva prueba final.</p></section>
+      <section class="card progress-section"><h3>Modelo y evaluación</h3><dl id="progress-model"></dl><p class="small muted">El benchmark mide desempeño en desarrollo. La prueba final utiliza consultas reservadas y registra su resultado en la jornada evaluada.</p></section>
       <section class="card progress-section"><h3>Cumplimiento de la rúbrica</h3><div id="rubric-status"></div></section>
       <section class="card progress-section"><h3>Equipo y responsabilidades</h3><dl class="team-roles"><div><dt>Erick Mendoza Mendoza</dt><dd>Incorporación de ejemplos, expresiones y revisión de categorías.</dd></div><div><dt>Daniel Gibran Luciano Tellez</dt><dd>Organización del dataset, etiquetas y diversidad de expresiones.</dd></div><div><dt>Sergio Adriel Muñoz Camarena</dt><dd>Desarrollo principal, diálogo, integración e interfaz.</dd></div><div><dt>Raynier Jetsahe Torres Flores</dt><dd>Desarrollo, entrenamiento, comparación y verificación.</dd></div></dl><p class="small muted">La asignación de responsabilidades no acredita cantidades individuales ni sesiones históricas.</p></section>
     </section>

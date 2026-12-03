@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T22:28:01.004112+00:00",
-  "active_id": "894e714b-0d55-40cc-bf00-60efdd08bf57",
+  "generated_at": "2026-12-03T22:44:47.117293+00:00",
+  "active_id": "931b1de9-37c9-4424-85aa-46d22c7ec09a",
   "requirements": [
     {
       "requirement": "Dominio único y delimitado, opción B",
@@ -10,17 +10,17 @@
     {
       "requirement": "Diez intenciones con significado y acciones",
       "status": "Cumplido",
-      "evidence": "16 intenciones en data/simulation.json y docs/dominio-e-intenciones.md."
+      "evidence": "17 intenciones en data/intenciones.json y docs/dominio-e-intenciones.md."
     },
     {
       "requirement": "Doscientos ejemplos de entrenamiento",
       "status": "Cumplido",
-      "evidence": "448 muestras de base y aportaciones aprobadas."
+      "evidence": "469 muestras de base y aportaciones aprobadas."
     },
     {
       "requirement": "Veinte ejemplos por intención",
-      "status": "Pendiente de datos",
-      "evidence": "Ejemplos aprobados que faltan: 1; tabla por intención más abajo."
+      "status": "Cumplido",
+      "evidence": "Ejemplos aprobados que faltan: 0; tabla por intención más abajo."
     },
     {
       "requirement": "Procedencia y datos estructurados",
@@ -29,8 +29,8 @@
     },
     {
       "requirement": "Diversidad y revisión humana de los ejemplos nuevos",
-      "status": "Pendiente de datos",
-      "evidence": "Flujo de revisión implementado; completar y revisar las expresiones que faltan."
+      "status": "Pendiente de verificación",
+      "evidence": "Queda por confirmar la revisión humana de los datos sintéticos. Ejemplos aprobados por el sistema: 1."
     },
     {
       "requirement": "Ausencia de duplicados y etiquetas contradictorias",
@@ -39,8 +39,8 @@
     },
     {
       "requirement": "Prueba final independiente de al menos 50 consultas",
-      "status": "Pendiente de datos",
-      "evidence": "data/final-test.csv: 0 consultas; benchmark conocido separado de 80 mensajes."
+      "status": "Cumplido",
+      "evidence": "data/final-test.csv contiene 51 consultas reservadas. 40/51 aciertos (78.43 %). F1 macro 76.51 %. [Resultado de la jornada](data/training/runs/931b1de9-37c9-4424-85aa-46d22c7ec09a/final-evaluation-dfd1990c91b881d484b376ed7e52ecfdbb589bc2efbe1286221a32839c4b2e81.json)."
     },
     {
       "requirement": "Normalización, limpieza y caracteres especiales",
@@ -186,9 +186,9 @@
   "progress": {
     "counts": {
       "base": 240,
-      "total": 448,
-      "approved": 448,
-      "approved_additional": 208,
+      "total": 469,
+      "approved": 469,
+      "approved_additional": 229,
       "pending": 0,
       "rejected": 0
     },
@@ -316,10 +316,18 @@
       {
         "intent": "contacto",
         "base": 15,
-        "approved": 19,
+        "approved": 20,
         "pending": 0,
         "rejected": 0,
-        "missing": 1
+        "missing": 0
+      },
+      {
+        "intent": "fuera_contexto",
+        "base": 0,
+        "approved": 20,
+        "pending": 0,
+        "rejected": 0,
+        "missing": 0
       }
     ],
     "intents": {
@@ -338,44 +346,53 @@
       "controles": "Controles",
       "liquidos": "Líquidos",
       "presupuesto": "Presupuesto",
-      "contacto": "Contacto"
+      "contacto": "Contacto",
+      "fuera_contexto": "Fuera de contexto"
     },
-    "missing_examples_total": 1,
-    "dataset_version": "446c1681e4de1facf789128e3c073a908d4fb1fcc78714c9c46785935a1bd2c4",
+    "missing_examples_total": 0,
+    "dataset_version": "ea057bbeef50e299dc3ac4e74120788b8227e9df586b54e57a504ee3e9dc0119",
     "active": {
-      "active_id": "894e714b-0d55-40cc-bf00-60efdd08bf57",
-      "model_url": "./api/versions/894e714b-0d55-40cc-bf00-60efdd08bf57/model.json",
+      "active_id": "931b1de9-37c9-4424-85aa-46d22c7ec09a",
+      "model_url": "./api/versions/931b1de9-37c9-4424-85aa-46d22c7ec09a/model.json",
       "version": {
         "format_version": 2,
-        "id": "894e714b-0d55-40cc-bf00-60efdd08bf57",
-        "journey": 11,
-        "created_at": "2026-11-25T20:38:46.469Z",
-        "started_at": "2026-11-25T20:38:46.469Z",
-        "finished_at": "2026-11-25T20:39:36.318Z",
+        "id": "931b1de9-37c9-4424-85aa-46d22c7ec09a",
+        "journey": 13,
+        "created_at": "2026-12-03T22:36:12.860Z",
+        "started_at": "2026-12-03T22:36:12.860Z",
+        "finished_at": "2026-12-03T22:36:21.734Z",
         "author": "system",
         "initiated_by": "programmatic_execution",
         "timezone": "America/Mexico_City",
         "timestamp_kind": "recorded",
         "status": "succeeded",
         "approval_status": "approved",
-        "dataset_version": "2d0e246885a4b9d30988ad556735fe3ad6d6b40c818e3f8be99b9603f2fcf986",
-        "approved_revision": "446c1681e4de1facf789128e3c073a908d4fb1fcc78714c9c46785935a1bd2c4",
+        "dataset_version": "3d12700e5eeb8070af5fb7c8124671355981e660d0e4b7a22a78aeb41655e81c",
+        "approved_revision": "ea057bbeef50e299dc3ac4e74120788b8227e9df586b54e57a504ee3e9dc0119",
         "message": "Tres clasificadores evaluados. Random Forest listo para revisar y activar.",
+        "training_config": {
+          "random_forest": {
+            "n_estimators": 48,
+            "random_state": 42,
+            "n_jobs": 1
+          }
+        },
         "counts": {
           "base": 240,
-          "additional": 208,
-          "total": 448,
-          "test": 80,
-          "intents": 16,
+          "additional": 229,
+          "total": 469,
+          "test": 85,
+          "intents": 17,
           "per_intent": {
             "almacenamiento": 29,
             "ayuda": 29,
             "carga": 39,
             "conexion": 32,
-            "contacto": 19,
+            "contacto": 20,
             "controles": 23,
             "despedida": 26,
             "encendido": 34,
+            "fuera_contexto": 20,
             "liquidos": 23,
             "pantalla": 31,
             "presupuesto": 22,
@@ -395,6 +412,7 @@
           "controles",
           "despedida",
           "encendido",
+          "fuera_contexto",
           "liquidos",
           "pantalla",
           "presupuesto",
@@ -405,54 +423,54 @@
           "temperatura"
         ],
         "process_id": null,
-        "storage_path": "runs/894e714b-0d55-40cc-bf00-60efdd08bf57",
+        "storage_path": "runs/931b1de9-37c9-4424-85aa-46d22c7ec09a",
         "selected_model": "random_forest",
         "cv_winner": "logistic_regression",
         "active_model": "random_forest",
         "cv": {
           "naive_bayes": {
-            "f1_macro_mean": 0.6452179006494022,
-            "f1_macro_std": 0.031243370250133018,
-            "accuracy_mean": 0.6675405742821473,
+            "f1_macro_mean": 0.6547455684719824,
+            "f1_macro_std": 0.032717163718808805,
+            "accuracy_mean": 0.6630976893159459,
             "fold_f1_macro": [
-              0.5959296218487395,
-              0.6321505888117731,
-              0.6493763181263181,
-              0.6911970076492135,
-              0.6574359668109668
+              0.6027204821322467,
+              0.6738867695569571,
+              0.6608400457471664,
+              0.6988248775446008,
+              0.637455667378941
             ]
           },
           "logistic_regression": {
-            "f1_macro_mean": 0.6871785104515368,
-            "f1_macro_std": 0.05415700524514565,
-            "accuracy_mean": 0.7077403245942572,
+            "f1_macro_mean": 0.7008975939780893,
+            "f1_macro_std": 0.05458179575313423,
+            "accuracy_mean": 0.7036604895904828,
             "fold_f1_macro": [
-              0.6011315073815074,
-              0.6541859182484182,
-              0.75708910059239,
-              0.7179875314743736,
-              0.7054984945609946
+              0.6121277415395062,
+              0.6825847355259119,
+              0.7800144300144299,
+              0.7187467846910571,
+              0.7110142781195412
             ]
           },
           "random_forest": {
-            "f1_macro_mean": 0.5915210738774644,
-            "f1_macro_std": 0.023031770812400144,
-            "accuracy_mean": 0.5848689138576779,
+            "f1_macro_mean": 0.5532109201308064,
+            "f1_macro_std": 0.03626910783842934,
+            "accuracy_mean": 0.55442690459849,
             "fold_f1_macro": [
-              0.5584930742631982,
-              0.6267018760225282,
-              0.5911134004884004,
-              0.577958241377359,
-              0.6033387772358361
+              0.5131291910703675,
+              0.6146300475847639,
+              0.5229928726133659,
+              0.5465646912359714,
+              0.5687377981495628
             ]
           }
         },
         "models": {
           "naive_bayes": {
-            "accuracy": 0.8375,
-            "precision_macro": 0.8779761904761905,
-            "recall_macro": 0.8375,
-            "f1_macro": 0.844665404040404,
+            "accuracy": 0.8235294117647058,
+            "precision_macro": 0.8722307104660046,
+            "recall_macro": 0.8235294117647058,
+            "f1_macro": 0.8333333333333334,
             "confusion_matrix": [
               [
                 5,
@@ -470,6 +488,7 @@
                 0,
                 0,
                 0,
+                0,
                 0
               ],
               [
@@ -488,6 +507,7 @@
                 0,
                 0,
                 0,
+                0,
                 0
               ],
               [
@@ -495,6 +515,7 @@
                 0,
                 4,
                 1,
+                0,
                 0,
                 0,
                 0,
@@ -524,6 +545,7 @@
                 0,
                 0,
                 0,
+                0,
                 0
               ],
               [
@@ -532,6 +554,7 @@
                 1,
                 0,
                 4,
+                0,
                 0,
                 0,
                 0,
@@ -560,6 +583,7 @@
                 0,
                 0,
                 0,
+                0,
                 0
               ],
               [
@@ -567,7 +591,7 @@
                 0,
                 0,
                 0,
-                0,
+                1,
                 0,
                 4,
                 0,
@@ -575,7 +599,8 @@
                 0,
                 0,
                 0,
-                1,
+                0,
+                0,
                 0,
                 0,
                 0
@@ -585,6 +610,26 @@
                 0,
                 1,
                 1,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                0,
+                0,
                 0,
                 0,
                 0,
@@ -607,6 +652,7 @@
                 0,
                 0,
                 0,
+                0,
                 4,
                 0,
                 0,
@@ -626,6 +672,7 @@
                 0,
                 1,
                 0,
+                0,
                 4,
                 0,
                 0,
@@ -638,6 +685,7 @@
                 0,
                 1,
                 1,
+                0,
                 0,
                 0,
                 0,
@@ -653,6 +701,7 @@
                 0
               ],
               [
+                0,
                 0,
                 0,
                 0,
@@ -683,26 +732,9 @@
                 0,
                 0,
                 0,
-                5,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
                 0,
                 5,
+                0,
                 0,
                 0
               ],
@@ -722,400 +754,11 @@
                 0,
                 0,
                 5,
-                0
-              ],
-              [
-                0,
-                0,
-                1,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                4
-              ]
-            ],
-            "per_class": {
-              "almacenamiento": {
-                "precision": 1.0,
-                "recall": 1.0,
-                "f1-score": 1.0,
-                "support": 5.0
-              },
-              "ayuda": {
-                "precision": 0.75,
-                "recall": 0.6,
-                "f1-score": 0.6666666666666666,
-                "support": 5.0
-              },
-              "carga": {
-                "precision": 0.4,
-                "recall": 0.8,
-                "f1-score": 0.5333333333333333,
-                "support": 5.0
-              },
-              "conexion": {
-                "precision": 0.7142857142857143,
-                "recall": 1.0,
-                "f1-score": 0.8333333333333334,
-                "support": 5.0
-              },
-              "contacto": {
-                "precision": 1.0,
-                "recall": 0.8,
-                "f1-score": 0.8888888888888888,
-                "support": 5.0
-              },
-              "controles": {
-                "precision": 1.0,
-                "recall": 1.0,
-                "f1-score": 1.0,
-                "support": 5.0
-              },
-              "despedida": {
-                "precision": 0.8,
-                "recall": 0.8,
-                "f1-score": 0.8,
-                "support": 5.0
-              },
-              "encendido": {
-                "precision": 0.75,
-                "recall": 0.6,
-                "f1-score": 0.6666666666666666,
-                "support": 5.0
-              },
-              "liquidos": {
-                "precision": 1.0,
-                "recall": 0.8,
-                "f1-score": 0.8888888888888888,
-                "support": 5.0
-              },
-              "pantalla": {
-                "precision": 1.0,
-                "recall": 0.8,
-                "f1-score": 0.8888888888888888,
-                "support": 5.0
-              },
-              "presupuesto": {
-                "precision": 1.0,
-                "recall": 0.6,
-                "f1-score": 0.75,
-                "support": 5.0
-              },
-              "rendimiento": {
-                "precision": 1.0,
-                "recall": 0.8,
-                "f1-score": 0.8888888888888888,
-                "support": 5.0
-              },
-              "saludo": {
-                "precision": 0.8333333333333334,
-                "recall": 1.0,
-                "f1-score": 0.9090909090909091,
-                "support": 5.0
-              },
-              "software": {
-                "precision": 1.0,
-                "recall": 1.0,
-                "f1-score": 1.0,
-                "support": 5.0
-              },
-              "sonido": {
-                "precision": 1.0,
-                "recall": 1.0,
-                "f1-score": 1.0,
-                "support": 5.0
-              },
-              "temperatura": {
-                "precision": 0.8,
-                "recall": 0.8,
-                "f1-score": 0.8,
-                "support": 5.0
-              },
-              "accuracy": 0.8375,
-              "macro avg": {
-                "precision": 0.8779761904761905,
-                "recall": 0.8375,
-                "f1-score": 0.844665404040404,
-                "support": 80.0
-              },
-              "weighted avg": {
-                "precision": 0.8779761904761905,
-                "recall": 0.8375,
-                "f1-score": 0.844665404040404,
-                "support": 80.0
-              }
-            },
-            "correct": 67,
-            "total": 80
-          },
-          "logistic_regression": {
-            "accuracy": 0.8625,
-            "precision_macro": 0.8824404761904762,
-            "recall_macro": 0.8625,
-            "f1_macro": 0.8623737373737375,
-            "confusion_matrix": [
-              [
-                5,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
                 0,
                 0
               ],
               [
                 0,
-                3,
-                0,
-                0,
-                0,
-                0,
-                1,
-                0,
-                0,
-                0,
-                0,
-                1,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                4,
-                1,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                5,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0,
-                5,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0,
-                0,
-                5,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0,
-                1,
-                0,
-                4,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                1,
-                1,
-                0,
-                0,
-                0,
-                3,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                1,
-                0,
-                0,
-                0,
-                0,
-                0,
-                4,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                5,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                2,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                3,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                4,
-                0,
-                0,
-                0,
-                1
-              ],
-              [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                5,
-                0,
-                0,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                5,
-                0,
-                0
-              ],
-              [
                 0,
                 0,
                 0,
@@ -1137,6 +780,7 @@
                 0,
                 0,
                 1,
+                0,
                 0,
                 0,
                 0,
@@ -1166,9 +810,9 @@
                 "support": 5.0
               },
               "carga": {
-                "precision": 0.5714285714285714,
+                "precision": 0.36363636363636365,
                 "recall": 0.8,
-                "f1-score": 0.6666666666666666,
+                "f1-score": 0.5,
                 "support": 5.0
               },
               "conexion": {
@@ -1178,9 +822,9 @@
                 "support": 5.0
               },
               "contacto": {
-                "precision": 0.8333333333333334,
-                "recall": 1.0,
-                "f1-score": 0.9090909090909091,
+                "precision": 0.8,
+                "recall": 0.8,
+                "f1-score": 0.8,
                 "support": 5.0
               },
               "controles": {
@@ -1196,6 +840,12 @@
                 "support": 5.0
               },
               "encendido": {
+                "precision": 0.75,
+                "recall": 0.6,
+                "f1-score": 0.6666666666666666,
+                "support": 5.0
+              },
+              "fuera_contexto": {
                 "precision": 1.0,
                 "recall": 0.6,
                 "f1-score": 0.75,
@@ -1209,8 +859,8 @@
               },
               "pantalla": {
                 "precision": 1.0,
-                "recall": 1.0,
-                "f1-score": 1.0,
+                "recall": 0.8,
+                "f1-score": 0.8888888888888888,
                 "support": 5.0
               },
               "presupuesto": {
@@ -1220,9 +870,9 @@
                 "support": 5.0
               },
               "rendimiento": {
-                "precision": 0.8,
+                "precision": 1.0,
                 "recall": 0.8,
-                "f1-score": 0.8,
+                "f1-score": 0.8888888888888888,
                 "support": 5.0
               },
               "saludo": {
@@ -1249,60 +899,62 @@
                 "f1-score": 0.8,
                 "support": 5.0
               },
-              "accuracy": 0.8625,
+              "accuracy": 0.8235294117647058,
               "macro avg": {
-                "precision": 0.8824404761904762,
-                "recall": 0.8625,
-                "f1-score": 0.8623737373737375,
-                "support": 80.0
+                "precision": 0.8722307104660046,
+                "recall": 0.8235294117647058,
+                "f1-score": 0.8333333333333334,
+                "support": 85.0
               },
               "weighted avg": {
-                "precision": 0.8824404761904763,
-                "recall": 0.8625,
-                "f1-score": 0.8623737373737373,
-                "support": 80.0
+                "precision": 0.8722307104660046,
+                "recall": 0.8235294117647058,
+                "f1-score": 0.8333333333333333,
+                "support": 85.0
               }
             },
-            "correct": 69,
-            "total": 80
+            "correct": 70,
+            "total": 85
           },
-          "random_forest": {
-            "accuracy": 0.6375,
-            "precision_macro": 0.8382440476190476,
-            "recall_macro": 0.6375000000000001,
-            "f1_macro": 0.6756358225108225,
+          "logistic_regression": {
+            "accuracy": 0.8352941176470589,
+            "precision_macro": 0.8686274509803921,
+            "recall_macro": 0.8352941176470589,
+            "f1_macro": 0.8372846108140226,
             "confusion_matrix": [
               [
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
                 3,
-                1,
-                0,
-                1,
                 0,
                 0,
                 0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0
-              ],
-              [
                 0,
                 1,
                 0,
                 0,
-                4,
                 0,
                 0,
                 0,
-                0,
-                0,
-                0,
-                0,
+                1,
                 0,
                 0,
                 0,
@@ -1312,8 +964,9 @@
                 0,
                 0,
                 4,
-                0,
                 1,
+                0,
+                0,
                 0,
                 0,
                 0,
@@ -1330,8 +983,9 @@
                 0,
                 0,
                 0,
-                4,
-                1,
+                5,
+                0,
+                0,
                 0,
                 0,
                 0,
@@ -1360,6 +1014,457 @@
                 0,
                 0,
                 0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4
+              ]
+            ],
+            "per_class": {
+              "almacenamiento": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 5.0
+              },
+              "ayuda": {
+                "precision": 0.5,
+                "recall": 0.6,
+                "f1-score": 0.5454545454545454,
+                "support": 5.0
+              },
+              "carga": {
+                "precision": 0.5714285714285714,
+                "recall": 0.8,
+                "f1-score": 0.6666666666666666,
+                "support": 5.0
+              },
+              "conexion": {
+                "precision": 0.7142857142857143,
+                "recall": 1.0,
+                "f1-score": 0.8333333333333334,
+                "support": 5.0
+              },
+              "contacto": {
+                "precision": 0.7142857142857143,
+                "recall": 1.0,
+                "f1-score": 0.8333333333333334,
+                "support": 5.0
+              },
+              "controles": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 5.0
+              },
+              "despedida": {
+                "precision": 0.8,
+                "recall": 0.8,
+                "f1-score": 0.8,
+                "support": 5.0
+              },
+              "encendido": {
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1-score": 0.75,
+                "support": 5.0
+              },
+              "fuera_contexto": {
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1-score": 0.75,
+                "support": 5.0
+              },
+              "liquidos": {
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1-score": 0.8888888888888888,
+                "support": 5.0
+              },
+              "pantalla": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 5.0
+              },
+              "presupuesto": {
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1-score": 0.75,
+                "support": 5.0
+              },
+              "rendimiento": {
+                "precision": 0.6666666666666666,
+                "recall": 0.8,
+                "f1-score": 0.7272727272727273,
+                "support": 5.0
+              },
+              "saludo": {
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1-score": 0.8888888888888888,
+                "support": 5.0
+              },
+              "software": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 5.0
+              },
+              "sonido": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 5.0
+              },
+              "temperatura": {
+                "precision": 0.8,
+                "recall": 0.8,
+                "f1-score": 0.8,
+                "support": 5.0
+              },
+              "accuracy": 0.8352941176470589,
+              "macro avg": {
+                "precision": 0.8686274509803921,
+                "recall": 0.8352941176470589,
+                "f1-score": 0.8372846108140226,
+                "support": 85.0
+              },
+              "weighted avg": {
+                "precision": 0.8686274509803923,
+                "recall": 0.8352941176470589,
+                "f1-score": 0.8372846108140225,
+                "support": 85.0
+              }
+            },
+            "correct": 71,
+            "total": 85
+          },
+          "random_forest": {
+            "accuracy": 0.6,
+            "precision_macro": 0.7852941176470589,
+            "recall_macro": 0.6,
+            "f1_macro": 0.6307868601986248,
+            "confusion_matrix": [
+              [
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                4,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
                 0
               ],
               [
@@ -1369,6 +1474,7 @@
                 0,
                 1,
                 4,
+                0,
                 0,
                 0,
                 0,
@@ -1396,6 +1502,7 @@
                 0,
                 0,
                 0,
+                0,
                 0
               ],
               [
@@ -1414,15 +1521,12 @@
                 0,
                 0,
                 0,
+                0,
                 0
               ],
               [
                 0,
-                0,
-                0,
-                0,
                 2,
-                0,
                 0,
                 0,
                 3,
@@ -1432,6 +1536,30 @@
                 0,
                 0,
                 0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
                 0
               ],
               [
@@ -1443,6 +1571,7 @@
                 0,
                 0,
                 1,
+                0,
                 0,
                 4,
                 0,
@@ -1457,10 +1586,11 @@
                 0,
                 0,
                 0,
-                4,
+                3,
                 0,
                 0,
                 0,
+                1,
                 0,
                 0,
                 1,
@@ -1472,9 +1602,10 @@
               ],
               [
                 0,
-                1,
+                0,
                 1,
                 0,
+                1,
                 0,
                 0,
                 0,
@@ -1501,12 +1632,14 @@
                 0,
                 0,
                 0,
+                0,
                 4,
                 0,
                 0,
                 0
               ],
               [
+                0,
                 0,
                 0,
                 0,
@@ -1539,24 +1672,26 @@
                 0,
                 0,
                 0,
+                0,
                 3,
                 0
               ],
               [
                 0,
+                1,
                 0,
                 0,
-                0,
-                4,
-                0,
-                0,
-                0,
-                0,
+                2,
                 0,
                 0,
                 0,
                 0,
                 0,
+                0,
+                0,
+                0,
+                0,
+                1,
                 0,
                 1
               ]
@@ -1564,14 +1699,14 @@
             "per_class": {
               "almacenamiento": {
                 "precision": 1.0,
-                "recall": 0.6,
-                "f1-score": 0.75,
+                "recall": 0.8,
+                "f1-score": 0.8888888888888888,
                 "support": 5.0
               },
               "ayuda": {
-                "precision": 0.3333333333333333,
+                "precision": 0.25,
                 "recall": 0.2,
-                "f1-score": 0.25,
+                "f1-score": 0.2222222222222222,
                 "support": 5.0
               },
               "carga": {
@@ -1581,15 +1716,15 @@
                 "support": 5.0
               },
               "conexion": {
-                "precision": 0.8,
+                "precision": 1.0,
                 "recall": 0.8,
-                "f1-score": 0.8,
+                "f1-score": 0.8888888888888888,
                 "support": 5.0
               },
               "contacto": {
-                "precision": 0.17857142857142858,
+                "precision": 0.16666666666666666,
                 "recall": 1.0,
-                "f1-score": 0.30303030303030304,
+                "f1-score": 0.2857142857142857,
                 "support": 5.0
               },
               "controles": {
@@ -1610,10 +1745,16 @@
                 "f1-score": 0.8,
                 "support": 5.0
               },
+              "fuera_contexto": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 5.0
+              },
               "liquidos": {
                 "precision": 1.0,
-                "recall": 0.6,
-                "f1-score": 0.75,
+                "recall": 0.4,
+                "f1-score": 0.5714285714285714,
                 "support": 5.0
               },
               "pantalla": {
@@ -1641,9 +1782,9 @@
                 "support": 5.0
               },
               "software": {
-                "precision": 1.0,
+                "precision": 0.8333333333333334,
                 "recall": 1.0,
-                "f1-score": 1.0,
+                "f1-score": 0.9090909090909091,
                 "support": 5.0
               },
               "sonido": {
@@ -1658,22 +1799,22 @@
                 "f1-score": 0.2857142857142857,
                 "support": 5.0
               },
-              "accuracy": 0.6375,
+              "accuracy": 0.6,
               "macro avg": {
-                "precision": 0.8382440476190476,
-                "recall": 0.6375000000000001,
-                "f1-score": 0.6756358225108225,
-                "support": 80.0
+                "precision": 0.7852941176470589,
+                "recall": 0.6,
+                "f1-score": 0.6307868601986248,
+                "support": 85.0
               },
               "weighted avg": {
-                "precision": 0.8382440476190475,
-                "recall": 0.6375,
-                "f1-score": 0.6756358225108225,
-                "support": 80.0
+                "precision": 0.7852941176470588,
+                "recall": 0.6,
+                "f1-score": 0.6307868601986248,
+                "support": 85.0
               }
             },
             "correct": 51,
-            "total": 80
+            "total": 85
           }
         },
         "errors": [
@@ -1681,9 +1822,9 @@
             "model": "naive_bayes",
             "text": "Hasta otra ocasión, taller",
             "expected": "despedida",
-            "predicted": "saludo",
+            "predicted": "contacto",
             "correct": false,
-            "interpretation": "Un cierre indirecto sin fórmulas habituales puede carecer de las señales léxicas aprendidas. Resultado observado: saludo; etiqueta esperada: despedida."
+            "interpretation": "Un cierre indirecto sin fórmulas habituales puede carecer de las señales léxicas aprendidas. Resultado observado: contacto; etiqueta esperada: despedida."
           },
           {
             "model": "naive_bayes",
@@ -1782,6 +1923,30 @@
             "interpretation": "Los canales, citas y horarios tienen vocabulario heterogéneo y pueden compartir una petición de presupuesto. Resultado observado: carga; etiqueta esperada: contacto."
           },
           {
+            "model": "naive_bayes",
+            "text": "¿Cuál es la capital de Argentina?",
+            "expected": "fuera_contexto",
+            "predicted": "carga",
+            "correct": false,
+            "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: carga; etiqueta esperada: fuera_contexto."
+          },
+          {
+            "model": "naive_bayes",
+            "text": "¿Me puedes explicar qué es la fotosíntesis?",
+            "expected": "fuera_contexto",
+            "predicted": "ayuda",
+            "correct": false,
+            "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: ayuda; etiqueta esperada: fuera_contexto."
+          },
+          {
+            "model": "logistic_regression",
+            "text": "Buenísima tarde, gente del taller",
+            "expected": "saludo",
+            "predicted": "contacto",
+            "correct": false,
+            "interpretation": "Una fórmula de saludo coloquial no siempre comparte los términos más frecuentes del entrenamiento. Resultado observado: contacto; etiqueta esperada: saludo."
+          },
+          {
             "model": "logistic_regression",
             "text": "Hasta otra ocasión, taller",
             "expected": "despedida",
@@ -1868,6 +2033,22 @@
             "predicted": "ayuda",
             "correct": false,
             "interpretation": "Una solicitud de precio puede incluir el síntoma técnico; la acción comercial debe dominar la etiqueta. Resultado observado: ayuda; etiqueta esperada: presupuesto."
+          },
+          {
+            "model": "logistic_regression",
+            "text": "¿Cuál es la capital de Argentina?",
+            "expected": "fuera_contexto",
+            "predicted": "rendimiento",
+            "correct": false,
+            "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: rendimiento; etiqueta esperada: fuera_contexto."
+          },
+          {
+            "model": "logistic_regression",
+            "text": "¿Me puedes explicar qué es la fotosíntesis?",
+            "expected": "fuera_contexto",
+            "predicted": "ayuda",
+            "correct": false,
+            "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: ayuda; etiqueta esperada: fuera_contexto."
           },
           {
             "model": "random_forest",
@@ -1961,17 +2142,17 @@
             "model": "random_forest",
             "text": "El teléfono se pone hirviendo tras usarlo un rato",
             "expected": "temperatura",
-            "predicted": "contacto",
+            "predicted": "software",
             "correct": false,
-            "interpretation": "La causa térmica puede describirse mediante metáforas y mezclarse con efectos de lentitud. Resultado observado: contacto; etiqueta esperada: temperatura."
+            "interpretation": "La causa térmica puede describirse mediante metáforas y mezclarse con efectos de lentitud. Resultado observado: software; etiqueta esperada: temperatura."
           },
           {
             "model": "random_forest",
             "text": "Mi torre necesita enfriarse para seguir funcionando",
             "expected": "temperatura",
-            "predicted": "contacto",
+            "predicted": "ayuda",
             "correct": false,
-            "interpretation": "La causa térmica puede describirse mediante metáforas y mezclarse con efectos de lentitud. Resultado observado: contacto; etiqueta esperada: temperatura."
+            "interpretation": "La causa térmica puede describirse mediante metáforas y mezclarse con efectos de lentitud. Resultado observado: ayuda; etiqueta esperada: temperatura."
           },
           {
             "model": "random_forest",
@@ -1985,9 +2166,9 @@
             "model": "random_forest",
             "text": "Los menús de la consola se mueven a tirones",
             "expected": "rendimiento",
-            "predicted": "ayuda",
+            "predicted": "contacto",
             "correct": false,
-            "interpretation": "La lentitud se expresa con metáforas y efectos que también aparecen en software o almacenamiento. Resultado observado: ayuda; etiqueta esperada: rendimiento."
+            "interpretation": "La lentitud se expresa con metáforas y efectos que también aparecen en software o almacenamiento. Resultado observado: contacto; etiqueta esperada: rendimiento."
           },
           {
             "model": "random_forest",
@@ -2033,17 +2214,9 @@
             "model": "random_forest",
             "text": "Necesito hacer sitio en la consola para otro juego",
             "expected": "almacenamiento",
-            "predicted": "ayuda",
+            "predicted": "fuera_contexto",
             "correct": false,
-            "interpretation": "El espacio y la detección de unidades son distintos, pero aparecen junto con palabras comunes a instalación y rendimiento. Resultado observado: ayuda; etiqueta esperada: almacenamiento."
-          },
-          {
-            "model": "random_forest",
-            "text": "El explorador no muestra el SSD que acabo de conectar",
-            "expected": "almacenamiento",
-            "predicted": "conexion",
-            "correct": false,
-            "interpretation": "El espacio y la detección de unidades son distintos, pero aparecen junto con palabras comunes a instalación y rendimiento. Resultado observado: conexion; etiqueta esperada: almacenamiento."
+            "interpretation": "El espacio y la detección de unidades son distintos, pero aparecen junto con palabras comunes a instalación y rendimiento. Resultado observado: fuera_contexto; etiqueta esperada: almacenamiento."
           },
           {
             "model": "random_forest",
@@ -2071,11 +2244,19 @@
           },
           {
             "model": "random_forest",
-            "text": "Antes de autorizar el trabajo necesito conocer el presupuesto",
-            "expected": "presupuesto",
+            "text": "Entró refresco por las rejillas de la consola",
+            "expected": "liquidos",
             "predicted": "contacto",
             "correct": false,
-            "interpretation": "Una solicitud de precio puede incluir el síntoma técnico; la acción comercial debe dominar la etiqueta. Resultado observado: contacto; etiqueta esperada: presupuesto."
+            "interpretation": "Una bebida o situación nueva puede no compartir los términos agua, humedad o derrame del corpus. Resultado observado: contacto; etiqueta esperada: liquidos."
+          },
+          {
+            "model": "random_forest",
+            "text": "Antes de autorizar el trabajo necesito conocer el presupuesto",
+            "expected": "presupuesto",
+            "predicted": "fuera_contexto",
+            "correct": false,
+            "interpretation": "Una solicitud de precio puede incluir el síntoma técnico; la acción comercial debe dominar la etiqueta. Resultado observado: fuera_contexto; etiqueta esperada: presupuesto."
           },
           {
             "model": "random_forest",
@@ -2100,6 +2281,46 @@
             "predicted": "contacto",
             "correct": false,
             "interpretation": "Una solicitud de precio puede incluir el síntoma técnico; la acción comercial debe dominar la etiqueta. Resultado observado: contacto; etiqueta esperada: presupuesto."
+          },
+          {
+            "model": "random_forest",
+            "text": "¿Cuál es la capital de Argentina?",
+            "expected": "fuera_contexto",
+            "predicted": "contacto",
+            "correct": false,
+            "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: contacto; etiqueta esperada: fuera_contexto."
+          },
+          {
+            "model": "random_forest",
+            "text": "¿Me puedes explicar qué es la fotosíntesis?",
+            "expected": "fuera_contexto",
+            "predicted": "ayuda",
+            "correct": false,
+            "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: ayuda; etiqueta esperada: fuera_contexto."
+          },
+          {
+            "model": "random_forest",
+            "text": "¿Quién ganó el Mundial de fútbol de 2022?",
+            "expected": "fuera_contexto",
+            "predicted": "contacto",
+            "correct": false,
+            "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: contacto; etiqueta esperada: fuera_contexto."
+          },
+          {
+            "model": "random_forest",
+            "text": "¿Cómo puedo preparar una pizza casera?",
+            "expected": "fuera_contexto",
+            "predicted": "ayuda",
+            "correct": false,
+            "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: ayuda; etiqueta esperada: fuera_contexto."
+          },
+          {
+            "model": "random_forest",
+            "text": "¿Me recomiendas una película de terror?",
+            "expected": "fuera_contexto",
+            "predicted": "contacto",
+            "correct": false,
+            "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: contacto; etiqueta esperada: fuera_contexto."
           }
         ],
         "predictions": {
@@ -2155,7 +2376,7 @@
             {
               "text": "Hasta otra ocasión, taller",
               "expected": "despedida",
-              "predicted": "saludo",
+              "predicted": "contacto",
               "correct": false
             },
             {
@@ -2583,14 +2804,44 @@
               "expected": "contacto",
               "predicted": "contacto",
               "correct": true
+            },
+            {
+              "text": "¿Cuál es la capital de Argentina?",
+              "expected": "fuera_contexto",
+              "predicted": "carga",
+              "correct": false
+            },
+            {
+              "text": "¿Me puedes explicar qué es la fotosíntesis?",
+              "expected": "fuera_contexto",
+              "predicted": "ayuda",
+              "correct": false
+            },
+            {
+              "text": "¿Quién ganó el Mundial de fútbol de 2022?",
+              "expected": "fuera_contexto",
+              "predicted": "fuera_contexto",
+              "correct": true
+            },
+            {
+              "text": "¿Cómo puedo preparar una pizza casera?",
+              "expected": "fuera_contexto",
+              "predicted": "fuera_contexto",
+              "correct": true
+            },
+            {
+              "text": "¿Me recomiendas una película de terror?",
+              "expected": "fuera_contexto",
+              "predicted": "fuera_contexto",
+              "correct": true
             }
           ],
           "logistic_regression": [
             {
               "text": "Buenísima tarde, gente del taller",
               "expected": "saludo",
-              "predicted": "saludo",
-              "correct": true
+              "predicted": "contacto",
+              "correct": false
             },
             {
               "text": "Hola YinYan, les saludo",
@@ -3064,6 +3315,36 @@
               "text": "¿Cuál es la cuenta oficial para mandarles un DM?",
               "expected": "contacto",
               "predicted": "contacto",
+              "correct": true
+            },
+            {
+              "text": "¿Cuál es la capital de Argentina?",
+              "expected": "fuera_contexto",
+              "predicted": "rendimiento",
+              "correct": false
+            },
+            {
+              "text": "¿Me puedes explicar qué es la fotosíntesis?",
+              "expected": "fuera_contexto",
+              "predicted": "ayuda",
+              "correct": false
+            },
+            {
+              "text": "¿Quién ganó el Mundial de fútbol de 2022?",
+              "expected": "fuera_contexto",
+              "predicted": "fuera_contexto",
+              "correct": true
+            },
+            {
+              "text": "¿Cómo puedo preparar una pizza casera?",
+              "expected": "fuera_contexto",
+              "predicted": "fuera_contexto",
+              "correct": true
+            },
+            {
+              "text": "¿Me recomiendas una película de terror?",
+              "expected": "fuera_contexto",
+              "predicted": "fuera_contexto",
               "correct": true
             }
           ],
@@ -3233,13 +3514,13 @@
             {
               "text": "El teléfono se pone hirviendo tras usarlo un rato",
               "expected": "temperatura",
-              "predicted": "contacto",
+              "predicted": "software",
               "correct": false
             },
             {
               "text": "Mi torre necesita enfriarse para seguir funcionando",
               "expected": "temperatura",
-              "predicted": "contacto",
+              "predicted": "ayuda",
               "correct": false
             },
             {
@@ -3263,7 +3544,7 @@
             {
               "text": "Los menús de la consola se mueven a tirones",
               "expected": "rendimiento",
-              "predicted": "ayuda",
+              "predicted": "contacto",
               "correct": false
             },
             {
@@ -3383,7 +3664,7 @@
             {
               "text": "Necesito hacer sitio en la consola para otro juego",
               "expected": "almacenamiento",
-              "predicted": "ayuda",
+              "predicted": "fuera_contexto",
               "correct": false
             },
             {
@@ -3395,8 +3676,8 @@
             {
               "text": "El explorador no muestra el SSD que acabo de conectar",
               "expected": "almacenamiento",
-              "predicted": "conexion",
-              "correct": false
+              "predicted": "almacenamiento",
+              "correct": true
             },
             {
               "text": "El sistema se queda repitiendo el logotipo una y otra vez",
@@ -3473,8 +3754,8 @@
             {
               "text": "Entró refresco por las rejillas de la consola",
               "expected": "liquidos",
-              "predicted": "liquidos",
-              "correct": true
+              "predicted": "contacto",
+              "correct": false
             },
             {
               "text": "Me advierte que hay humedad en el puerto del teléfono",
@@ -3497,7 +3778,7 @@
             {
               "text": "Antes de autorizar el trabajo necesito conocer el presupuesto",
               "expected": "presupuesto",
-              "predicted": "contacto",
+              "predicted": "fuera_contexto",
               "correct": false
             },
             {
@@ -3547,22 +3828,53 @@
               "expected": "contacto",
               "predicted": "contacto",
               "correct": true
+            },
+            {
+              "text": "¿Cuál es la capital de Argentina?",
+              "expected": "fuera_contexto",
+              "predicted": "contacto",
+              "correct": false
+            },
+            {
+              "text": "¿Me puedes explicar qué es la fotosíntesis?",
+              "expected": "fuera_contexto",
+              "predicted": "ayuda",
+              "correct": false
+            },
+            {
+              "text": "¿Quién ganó el Mundial de fútbol de 2022?",
+              "expected": "fuera_contexto",
+              "predicted": "contacto",
+              "correct": false
+            },
+            {
+              "text": "¿Cómo puedo preparar una pizza casera?",
+              "expected": "fuera_contexto",
+              "predicted": "ayuda",
+              "correct": false
+            },
+            {
+              "text": "¿Me recomiendas una película de terror?",
+              "expected": "fuera_contexto",
+              "predicted": "contacto",
+              "correct": false
             }
           ]
         },
         "acceptance": {
-          "accepted": 72,
-          "total": 80,
-          "correct_accepted": 47,
-          "coverage": 0.9,
-          "accuracy_among_accepted": 0.6527777777777778
+          "accepted": 69,
+          "total": 85,
+          "correct_accepted": 50,
+          "coverage": 0.8117647058823529,
+          "accuracy_among_accepted": 0.7246376811594203
         },
         "comparison": {
-          "previous_id": "accf7c11-4756-456a-a413-4cc827263e24",
-          "accuracy_delta": -0.21250000000000002,
-          "f1_macro_delta": -0.16989538239538238,
+          "previous_id": "9b6e3257-38a4-4173-9d63-c9d4a9b440ad",
+          "accuracy_delta": 0.03529411764705881,
+          "f1_macro_delta": 0.027077497665732864,
+          "same_benchmark": true,
           "same_dataset": false,
-          "note": "Comparación sobre el mismo benchmark de desarrollo; cambios de datos no demuestran generalización."
+          "note": "Comparación sobre el mismo benchmark de desarrollo. Las diferencias no demuestran generalización."
         },
         "checks": {
           "dataset_valid": true,
@@ -3586,17 +3898,18 @@
           "minimum_test": 50,
           "training_total_met": true,
           "intents_met": true,
-          "per_intent_met": false,
-          "test_total_met": false,
+          "per_intent_met": true,
+          "test_total_met": true,
           "per_intent_missing": {
             "almacenamiento": 0,
             "ayuda": 0,
             "carga": 0,
             "conexion": 0,
-            "contacto": 1,
+            "contacto": 0,
             "controles": 0,
             "despedida": 0,
             "encendido": 0,
+            "fuera_contexto": 0,
             "liquidos": 0,
             "pantalla": 0,
             "presupuesto": 0,
@@ -3606,7 +3919,7 @@
             "sonido": 0,
             "temperatura": 0
           },
-          "missing_examples_total": 1
+          "missing_examples_total": 0
         },
         "protocol": {
           "seed": 42,
@@ -3626,26 +3939,26 @@
               "n_jobs": 1
             }
           },
-          "evaluation_policy": "80 consultas conocidas de desarrollo; el conjunto final reservado no participa en entrenamiento ni selección."
+          "evaluation_policy": "85 consultas conocidas de desarrollo; el conjunto final reservado no participa en entrenamiento ni selección."
         },
         "artifact_hashes": {
-          "snapshot.json": "5212408cff590f7852dc9b309bf0f7bef7d45d2e55ad1281846aff6ae7a7545d",
-          "benchmark.json": "be49dd1e70aa600831f9101fe60c4bd6cf6e0e1e1495e771fe8296922a1785e5",
-          "model.json": "69af578896f5560e6795018059ec866ceb8025272f1ab50587c182fc72cca1bf",
-          "naive_bayes.json": "561119b5556bb0ea1d66b3fa297ad4b1ad88ca4db0c1d95bcdcfe48d5258636e",
-          "naive_bayes.joblib": "e24c48c1d5dd1bc2002e28b355db31ea512018e89a8d549947276f6d7716325d",
-          "logistic_regression.json": "5b5fd99a57cdbe55f2e74dc9565098236486e87a9d675ff8e27a011dd5730cad",
-          "logistic_regression.joblib": "41ef955a3172f3e3643a00ce20c56d7c35abe05b6651bdeecd4c996a1cf8607b",
-          "random_forest.json": "69af578896f5560e6795018059ec866ceb8025272f1ab50587c182fc72cca1bf",
-          "random_forest.joblib": "f1ac673f4f0234eda6dfa08b7561688894bf6628c33f5d4b75a38f2293c1c64c",
-          "confusion-naive_bayes.png": "53535539a2ec46dbfb871ff774c3236678dd26325f63b7c7e46808c69101bb79",
-          "confusion-logistic_regression.png": "59c9bd264cd2a043048b249e8aa6c970d0f901f958bcacd01abd65fda770552b",
-          "confusion-random_forest.png": "c35ad94a35370487d0cd3da75370f4d50d7bd755e4e6c4c256767b45fbf42152"
+          "snapshot.json": "11d524167a369e36cedb9407cecbf43d0f4d0a86539a224faf3e7b3be6d8c5f4",
+          "benchmark.json": "4b5e833015fad32b99426a84eb07456015a6c92d19c2f2072f1e80141fbf9008",
+          "model.json": "bf9f736df184d925dc59537f9848e55bfb6c45a189c16840374037e953a5bc4d",
+          "naive_bayes.json": "dba7458dd8382579b8622d79e2bf5f0b3289d1ef3f64189aa1842b2f61d2dedd",
+          "naive_bayes.joblib": "274c06b3c649f876a0ec8d5dbec6b72022424973e247622b55125ddd0cb62d9c",
+          "logistic_regression.json": "b0794d29befce907e957f7b08f931d1cda8c5a1eeff05cba26aae9bf8cf042f9",
+          "logistic_regression.joblib": "20a6e21fb26919b7ddbb46b154d402a0c96fab4ee3629368d4939d88e789766f",
+          "random_forest.json": "bf9f736df184d925dc59537f9848e55bfb6c45a189c16840374037e953a5bc4d",
+          "random_forest.joblib": "88d39b605b3acad9b8f61b3854886b8dac60c190432957cf1ebc4dbf6c01e2e8",
+          "confusion-naive_bayes.png": "4deabaeb6fe0224c8871e1e2977927ef1ec52b827256ec737bf1205617aa30e7",
+          "confusion-logistic_regression.png": "a602f288b7532971f7677dd6df767ed609408865aea841a1282352cfd996b4ec",
+          "confusion-random_forest.png": "9e36517218e0601ec59d7888a7145812207e0b923978a7f377f13df5c5503273"
         },
         "hashes": {
           "base_file_sha256": "7af90b4134f51e9fa01c144f11f981078029a177df1001493b85818404c64e08",
-          "evaluation_file_sha256": "946a397dd8acc1ec3f1b8c0aeda90008567235ae41389030033ed831e0673271",
-          "training_snapshot_sha256": "5212408cff590f7852dc9b309bf0f7bef7d45d2e55ad1281846aff6ae7a7545d",
+          "evaluation_file_sha256": "ab03d882efa7cb8a169c6d940157db77da8182ec8f53abe288a0daaf9188dbc8",
+          "training_snapshot_sha256": "11d524167a369e36cedb9407cecbf43d0f4d0a86539a224faf3e7b3be6d8c5f4",
           "preprocessing_sha256": "630ff5a8afca484d7eb5566740f94c3bbca8c0cd6883ac494d47313ce931cf6a"
         },
         "curve": [
@@ -3787,40 +4100,833 @@
         ],
         "curve_verified": true,
         "kind": "active",
-        "model_url": "./api/versions/894e714b-0d55-40cc-bf00-60efdd08bf57/model.json"
+        "model_url": "./api/versions/931b1de9-37c9-4424-85aa-46d22c7ec09a/model.json",
+        "final_evaluation": {
+          "run_id": "931b1de9-37c9-4424-85aa-46d22c7ec09a",
+          "dataset_sha256": "39cb3921a236ecfd913a86657f24df99641fd8449d43d9817edcea6e8459b88f",
+          "dataset_canonical_sha256": "dfd1990c91b881d484b376ed7e52ecfdbb589bc2efbe1286221a32839c4b2e81",
+          "evaluated_at": "2026-12-03T22:38:26.365Z",
+          "author": "system",
+          "scope": "Evaluación final explícita; no usada en selección ni entrenamiento.",
+          "metrics": {
+            "accuracy": 0.7843137254901961,
+            "precision_macro": 0.7705882352941176,
+            "recall_macro": 0.784313725490196,
+            "f1_macro": 0.7651260504201681,
+            "confusion_matrix": [
+              [
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            ],
+            "per_class": {
+              "almacenamiento": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3.0
+              },
+              "ayuda": {
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1-score": 0.75,
+                "support": 3.0
+              },
+              "carga": {
+                "precision": 0.3333333333333333,
+                "recall": 0.3333333333333333,
+                "f1-score": 0.3333333333333333,
+                "support": 3.0
+              },
+              "conexion": {
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.6666666666666666,
+                "support": 3.0
+              },
+              "contacto": {
+                "precision": 0.5,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.5714285714285714,
+                "support": 3.0
+              },
+              "controles": {
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.8,
+                "support": 3.0
+              },
+              "despedida": {
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.8,
+                "support": 3.0
+              },
+              "encendido": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1-score": 0.8571428571428571,
+                "support": 3.0
+              },
+              "fuera_contexto": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 3.0
+              },
+              "liquidos": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3.0
+              },
+              "pantalla": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3.0
+              },
+              "presupuesto": {
+                "precision": 1.0,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.8,
+                "support": 3.0
+              },
+              "rendimiento": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1-score": 0.8571428571428571,
+                "support": 3.0
+              },
+              "saludo": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3.0
+              },
+              "software": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3.0
+              },
+              "sonido": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 3.0
+              },
+              "temperatura": {
+                "precision": 0.5,
+                "recall": 0.6666666666666666,
+                "f1-score": 0.5714285714285714,
+                "support": 3.0
+              },
+              "accuracy": 0.7843137254901961,
+              "macro avg": {
+                "precision": 0.7705882352941176,
+                "recall": 0.784313725490196,
+                "f1-score": 0.7651260504201681,
+                "support": 51.0
+              },
+              "weighted avg": {
+                "precision": 0.7705882352941176,
+                "recall": 0.7843137254901961,
+                "f1-score": 0.7651260504201681,
+                "support": 51.0
+              }
+            }
+          },
+          "total": 51,
+          "sources": {
+            "sintetica_codex": 51
+          },
+          "predictions": [
+            {
+              "text": "Muy buenas tardes, un gusto visitar su chat.",
+              "expected": "saludo",
+              "predicted": "saludo"
+            },
+            {
+              "text": "Buenas, por aquí les mando un saludo cordial.",
+              "expected": "saludo",
+              "predicted": "saludo"
+            },
+            {
+              "text": "Hola a quienes andan atendiendo hoy.",
+              "expected": "saludo",
+              "predicted": "saludo"
+            },
+            {
+              "text": "Con eso termino, hasta la próxima y buen turno.",
+              "expected": "despedida",
+              "predicted": "despedida"
+            },
+            {
+              "text": "Cierro el chat por hoy. Cuídense mucho.",
+              "expected": "despedida",
+              "predicted": "temperatura"
+            },
+            {
+              "text": "Ya me voy, gracias por orientarme. Hasta luego.",
+              "expected": "despedida",
+              "predicted": "despedida"
+            },
+            {
+              "text": "¿Qué problemas puedo consultar aquí y cómo empiezo?",
+              "expected": "ayuda",
+              "predicted": "ayuda"
+            },
+            {
+              "text": "Quisiera saber para qué sirve el asistente del taller.",
+              "expected": "ayuda",
+              "predicted": "ayuda"
+            },
+            {
+              "text": "Antes de escribir mi consulta, ¿qué equipos atiende este bot?",
+              "expected": "ayuda",
+              "predicted": "ayuda"
+            },
+            {
+              "text": "Después de apagar mi PC quedó muerta; al apretar el botón ni gira el ventilador.",
+              "expected": "encendido",
+              "predicted": "encendido"
+            },
+            {
+              "text": "La portátil no inicia: oprimo el botón y ni siquiera prende el LED de energía.",
+              "expected": "encendido",
+              "predicted": "encendido"
+            },
+            {
+              "text": "Desperté y el teléfono no logra encender; no aparece el logotipo ni vibra.",
+              "expected": "encendido",
+              "predicted": "encendido"
+            },
+            {
+              "text": "Cuando conecto el adaptador, la batería del portátil sigue clavada en 23 por ciento.",
+              "expected": "carga",
+              "predicted": "carga"
+            },
+            {
+              "text": "Mi teléfono muestra que recibe corriente, pero se descarga mientras está enchufado.",
+              "expected": "carga",
+              "predicted": "temperatura"
+            },
+            {
+              "text": "Para que la tableta detecte el cargador tengo que moverle al conector varias veces.",
+              "expected": "carga",
+              "predicted": "rendimiento"
+            },
+            {
+              "text": "Al exportar un video, mi computadora se calienta muchísimo y se apaga por temperatura.",
+              "expected": "temperatura",
+              "predicted": "temperatura"
+            },
+            {
+              "text": "Después de jugar un rato la parte de atrás de la consola se pone demasiado caliente.",
+              "expected": "temperatura",
+              "predicted": "temperatura"
+            },
+            {
+              "text": "El teléfono se siente ardiendo aunque solo esté leyendo y no lo esté cargando.",
+              "expected": "temperatura",
+              "predicted": "carga"
+            },
+            {
+              "text": "Mi PC termina mostrando el escritorio, pero ahora tarda minutos en dejarme abrir algo.",
+              "expected": "rendimiento",
+              "predicted": "rendimiento"
+            },
+            {
+              "text": "La tableta va a tirones cada que paso de una aplicación a otra.",
+              "expected": "rendimiento",
+              "predicted": "rendimiento"
+            },
+            {
+              "text": "Todo en la laptop se vuelve lento cuando abro varios archivos, incluso mover el puntero.",
+              "expected": "rendimiento",
+              "predicted": "rendimiento"
+            },
+            {
+              "text": "La portátil dice conectado a Wi-Fi, pero da error al intentar abrir cualquier página.",
+              "expected": "conexion",
+              "predicted": "carga"
+            },
+            {
+              "text": "La consola se sale de la red inalámbrica y tengo que volver a poner la contraseña.",
+              "expected": "conexion",
+              "predicted": "conexion"
+            },
+            {
+              "text": "Mi teléfono no detecta ninguna red inalámbrica aunque estoy junto al módem.",
+              "expected": "conexion",
+              "predicted": "conexion"
+            },
+            {
+              "text": "De un día para otro al teléfono le salió una mancha morada que tapa media pantalla.",
+              "expected": "pantalla",
+              "predicted": "pantalla"
+            },
+            {
+              "text": "La portátil hace el sonido de arranque, pero la imagen aparece y desaparece.",
+              "expected": "pantalla",
+              "predicted": "pantalla"
+            },
+            {
+              "text": "La imagen de la computadora tiene media pantalla en negro; la otra mitad sí muestra el escritorio.",
+              "expected": "pantalla",
+              "predicted": "pantalla"
+            },
+            {
+              "text": "Mi micrófono se oye entrecortado en las llamadas, pero nadie más tiene ese problema.",
+              "expected": "sonido",
+              "predicted": "sonido"
+            },
+            {
+              "text": "No sale ningún sonido de la computadora ni con audífonos ni por sus bocinas.",
+              "expected": "sonido",
+              "predicted": "sonido"
+            },
+            {
+              "text": "En la consola se escucha un zumbido encima del audio de los juegos.",
+              "expected": "sonido",
+              "predicted": "sonido"
+            },
+            {
+              "text": "El teléfono dice que no tiene espacio suficiente ni para tomar una foto más.",
+              "expected": "almacenamiento",
+              "predicted": "almacenamiento"
+            },
+            {
+              "text": "El equipo no detecta la memoria USB donde tengo guardada la tarea.",
+              "expected": "almacenamiento",
+              "predicted": "almacenamiento"
+            },
+            {
+              "text": "Al intentar guardar una partida me salió un aviso de almacenamiento saturado.",
+              "expected": "almacenamiento",
+              "predicted": "almacenamiento"
+            },
+            {
+              "text": "Actualicé el programa y desde ese momento avisa que hay un archivo de configuración inválido al iniciarlo.",
+              "expected": "software",
+              "predicted": "software"
+            },
+            {
+              "text": "La aplicación de mensajes se cierra sola justo al tocar la opción de abrir un chat.",
+              "expected": "software",
+              "predicted": "software"
+            },
+            {
+              "text": "El sistema entra con normalidad, pero falla al instalar cualquier programa y muestra el mismo código.",
+              "expected": "software",
+              "predicted": "software"
+            },
+            {
+              "text": "No puedo seleccionar nada con el mando; el cursor se va hacia la izquierda sin mover la palanca.",
+              "expected": "controles",
+              "predicted": "controles"
+            },
+            {
+              "text": "El botón A del mando dejó de marcar aunque la consola sigue detectando el control.",
+              "expected": "controles",
+              "predicted": "controles"
+            },
+            {
+              "text": "El control de la consola dejó de emparejarse por Bluetooth; parpadea sin conectarse.",
+              "expected": "controles",
+              "predicted": "conexion"
+            },
+            {
+              "text": "Se derramó una bebida en el puerto de mi celular y quedó mojado.",
+              "expected": "liquidos",
+              "predicted": "liquidos"
+            },
+            {
+              "text": "A la consola le cayó refresco por encima mientras estaba conectada.",
+              "expected": "liquidos",
+              "predicted": "liquidos"
+            },
+            {
+              "text": "Abrí la mochila y vi que una botella goteó directo sobre el teclado de mi computadora.",
+              "expected": "liquidos",
+              "predicted": "liquidos"
+            },
+            {
+              "text": "¿Tienen alguna tarifa para diagnosticar fallas de encendido antes de autorizar el arreglo?",
+              "expected": "presupuesto",
+              "predicted": "encendido"
+            },
+            {
+              "text": "¿Me darían un estimado de precio para sustituir el puerto de mi celular?",
+              "expected": "presupuesto",
+              "predicted": "presupuesto"
+            },
+            {
+              "text": "¿Cuánto tendría que pagar por una limpieza interna y revisión de la consola?",
+              "expected": "presupuesto",
+              "predicted": "presupuesto"
+            },
+            {
+              "text": "¿Hay algún correo del taller donde pueda preguntar cómo les hago llegar mi equipo?",
+              "expected": "contacto",
+              "predicted": "contacto"
+            },
+            {
+              "text": "¿Me comparten una referencia para ubicar la entrada cuando vaya a dejárselo?",
+              "expected": "contacto",
+              "predicted": "contacto"
+            },
+            {
+              "text": "¿Hasta qué hora puedo pasar por mi equipo y con quién debo avisar al llegar?",
+              "expected": "contacto",
+              "predicted": "ayuda"
+            },
+            {
+              "text": "¿En qué época conviene sembrar albahaca en el jardín?",
+              "expected": "fuera_contexto",
+              "predicted": "contacto"
+            },
+            {
+              "text": "¿Me cuentas de qué trata la novela Cien años de soledad?",
+              "expected": "fuera_contexto",
+              "predicted": "contacto"
+            },
+            {
+              "text": "¿Cómo puedo organizar un torneo de ajedrez entre vecinos?",
+              "expected": "fuera_contexto",
+              "predicted": "ayuda"
+            }
+          ],
+          "errors": [
+            {
+              "text": "Cierro el chat por hoy. Cuídense mucho.",
+              "expected": "despedida",
+              "predicted": "temperatura",
+              "interpretation": "Un cierre indirecto sin fórmulas habituales puede carecer de las señales léxicas aprendidas. Resultado observado: temperatura; etiqueta esperada: despedida."
+            },
+            {
+              "text": "Mi teléfono muestra que recibe corriente, pero se descarga mientras está enchufado.",
+              "expected": "carga",
+              "predicted": "temperatura",
+              "interpretation": "La dependencia del cable puede expresarse sin mencionar batería o cargador. Resultado observado: temperatura; etiqueta esperada: carga."
+            },
+            {
+              "text": "Para que la tableta detecte el cargador tengo que moverle al conector varias veces.",
+              "expected": "carga",
+              "predicted": "rendimiento",
+              "interpretation": "La dependencia del cable puede expresarse sin mencionar batería o cargador. Resultado observado: rendimiento; etiqueta esperada: carga."
+            },
+            {
+              "text": "El teléfono se siente ardiendo aunque solo esté leyendo y no lo esté cargando.",
+              "expected": "temperatura",
+              "predicted": "carga",
+              "interpretation": "La causa térmica puede describirse mediante metáforas y mezclarse con efectos de lentitud. Resultado observado: carga; etiqueta esperada: temperatura."
+            },
+            {
+              "text": "La portátil dice conectado a Wi-Fi, pero da error al intentar abrir cualquier página.",
+              "expected": "conexion",
+              "predicted": "carga",
+              "interpretation": "Una comparación entre dispositivos requiere interpretar que navegar se refiere a acceso a red. Resultado observado: carga; etiqueta esperada: conexion."
+            },
+            {
+              "text": "El control de la consola dejó de emparejarse por Bluetooth; parpadea sin conectarse.",
+              "expected": "controles",
+              "predicted": "conexion",
+              "interpretation": "Los periféricos de entrada abarcan palabras variadas; una referencia indirecta al cursor puede confundirse. Resultado observado: conexion; etiqueta esperada: controles."
+            },
+            {
+              "text": "¿Tienen alguna tarifa para diagnosticar fallas de encendido antes de autorizar el arreglo?",
+              "expected": "presupuesto",
+              "predicted": "encendido",
+              "interpretation": "Una solicitud de precio puede incluir el síntoma técnico; la acción comercial debe dominar la etiqueta. Resultado observado: encendido; etiqueta esperada: presupuesto."
+            },
+            {
+              "text": "¿Hasta qué hora puedo pasar por mi equipo y con quién debo avisar al llegar?",
+              "expected": "contacto",
+              "predicted": "ayuda",
+              "interpretation": "Los canales, citas y horarios tienen vocabulario heterogéneo y pueden compartir una petición de presupuesto. Resultado observado: ayuda; etiqueta esperada: contacto."
+            },
+            {
+              "text": "¿En qué época conviene sembrar albahaca en el jardín?",
+              "expected": "fuera_contexto",
+              "predicted": "contacto",
+              "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: contacto; etiqueta esperada: fuera_contexto."
+            },
+            {
+              "text": "¿Me cuentas de qué trata la novela Cien años de soledad?",
+              "expected": "fuera_contexto",
+              "predicted": "contacto",
+              "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: contacto; etiqueta esperada: fuera_contexto."
+            },
+            {
+              "text": "¿Cómo puedo organizar un torneo de ajedrez entre vecinos?",
+              "expected": "fuera_contexto",
+              "predicted": "ayuda",
+              "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: ayuda; etiqueta esperada: fuera_contexto."
+            }
+          ]
+        }
       }
     },
     "last_training": {
       "format_version": 2,
-      "id": "894e714b-0d55-40cc-bf00-60efdd08bf57",
-      "journey": 11,
-      "created_at": "2026-11-25T20:38:46.469Z",
-      "started_at": "2026-11-25T20:38:46.469Z",
-      "finished_at": "2026-11-25T20:39:36.318Z",
+      "id": "931b1de9-37c9-4424-85aa-46d22c7ec09a",
+      "journey": 13,
+      "created_at": "2026-12-03T22:36:12.860Z",
+      "started_at": "2026-12-03T22:36:12.860Z",
+      "finished_at": "2026-12-03T22:36:21.734Z",
       "author": "system",
       "initiated_by": "programmatic_execution",
       "timezone": "America/Mexico_City",
       "timestamp_kind": "recorded",
       "status": "succeeded",
       "approval_status": "approved",
-      "dataset_version": "2d0e246885a4b9d30988ad556735fe3ad6d6b40c818e3f8be99b9603f2fcf986",
-      "approved_revision": "446c1681e4de1facf789128e3c073a908d4fb1fcc78714c9c46785935a1bd2c4",
+      "dataset_version": "3d12700e5eeb8070af5fb7c8124671355981e660d0e4b7a22a78aeb41655e81c",
+      "approved_revision": "ea057bbeef50e299dc3ac4e74120788b8227e9df586b54e57a504ee3e9dc0119",
       "message": "Tres clasificadores evaluados. Random Forest listo para revisar y activar.",
+      "training_config": {
+        "random_forest": {
+          "n_estimators": 48,
+          "random_state": 42,
+          "n_jobs": 1
+        }
+      },
       "counts": {
         "base": 240,
-        "additional": 208,
-        "total": 448,
-        "test": 80,
-        "intents": 16,
+        "additional": 229,
+        "total": 469,
+        "test": 85,
+        "intents": 17,
         "per_intent": {
           "almacenamiento": 29,
           "ayuda": 29,
           "carga": 39,
           "conexion": 32,
-          "contacto": 19,
+          "contacto": 20,
           "controles": 23,
           "despedida": 26,
           "encendido": 34,
+          "fuera_contexto": 20,
           "liquidos": 23,
           "pantalla": 31,
           "presupuesto": 22,
@@ -3840,6 +4946,7 @@
         "controles",
         "despedida",
         "encendido",
+        "fuera_contexto",
         "liquidos",
         "pantalla",
         "presupuesto",
@@ -3850,54 +4957,54 @@
         "temperatura"
       ],
       "process_id": null,
-      "storage_path": "runs/894e714b-0d55-40cc-bf00-60efdd08bf57",
+      "storage_path": "runs/931b1de9-37c9-4424-85aa-46d22c7ec09a",
       "selected_model": "random_forest",
       "cv_winner": "logistic_regression",
       "active_model": "random_forest",
       "cv": {
         "naive_bayes": {
-          "f1_macro_mean": 0.6452179006494022,
-          "f1_macro_std": 0.031243370250133018,
-          "accuracy_mean": 0.6675405742821473,
+          "f1_macro_mean": 0.6547455684719824,
+          "f1_macro_std": 0.032717163718808805,
+          "accuracy_mean": 0.6630976893159459,
           "fold_f1_macro": [
-            0.5959296218487395,
-            0.6321505888117731,
-            0.6493763181263181,
-            0.6911970076492135,
-            0.6574359668109668
+            0.6027204821322467,
+            0.6738867695569571,
+            0.6608400457471664,
+            0.6988248775446008,
+            0.637455667378941
           ]
         },
         "logistic_regression": {
-          "f1_macro_mean": 0.6871785104515368,
-          "f1_macro_std": 0.05415700524514565,
-          "accuracy_mean": 0.7077403245942572,
+          "f1_macro_mean": 0.7008975939780893,
+          "f1_macro_std": 0.05458179575313423,
+          "accuracy_mean": 0.7036604895904828,
           "fold_f1_macro": [
-            0.6011315073815074,
-            0.6541859182484182,
-            0.75708910059239,
-            0.7179875314743736,
-            0.7054984945609946
+            0.6121277415395062,
+            0.6825847355259119,
+            0.7800144300144299,
+            0.7187467846910571,
+            0.7110142781195412
           ]
         },
         "random_forest": {
-          "f1_macro_mean": 0.5915210738774644,
-          "f1_macro_std": 0.023031770812400144,
-          "accuracy_mean": 0.5848689138576779,
+          "f1_macro_mean": 0.5532109201308064,
+          "f1_macro_std": 0.03626910783842934,
+          "accuracy_mean": 0.55442690459849,
           "fold_f1_macro": [
-            0.5584930742631982,
-            0.6267018760225282,
-            0.5911134004884004,
-            0.577958241377359,
-            0.6033387772358361
+            0.5131291910703675,
+            0.6146300475847639,
+            0.5229928726133659,
+            0.5465646912359714,
+            0.5687377981495628
           ]
         }
       },
       "models": {
         "naive_bayes": {
-          "accuracy": 0.8375,
-          "precision_macro": 0.8779761904761905,
-          "recall_macro": 0.8375,
-          "f1_macro": 0.844665404040404,
+          "accuracy": 0.8235294117647058,
+          "precision_macro": 0.8722307104660046,
+          "recall_macro": 0.8235294117647058,
+          "f1_macro": 0.8333333333333334,
           "confusion_matrix": [
             [
               5,
@@ -3915,6 +5022,7 @@
               0,
               0,
               0,
+              0,
               0
             ],
             [
@@ -3933,6 +5041,7 @@
               0,
               0,
               0,
+              0,
               0
             ],
             [
@@ -3940,6 +5049,7 @@
               0,
               4,
               1,
+              0,
               0,
               0,
               0,
@@ -3969,6 +5079,7 @@
               0,
               0,
               0,
+              0,
               0
             ],
             [
@@ -3977,6 +5088,7 @@
               1,
               0,
               4,
+              0,
               0,
               0,
               0,
@@ -4005,6 +5117,7 @@
               0,
               0,
               0,
+              0,
               0
             ],
             [
@@ -4012,7 +5125,7 @@
               0,
               0,
               0,
-              0,
+              1,
               0,
               4,
               0,
@@ -4020,7 +5133,8 @@
               0,
               0,
               0,
-              1,
+              0,
+              0,
               0,
               0,
               0
@@ -4030,6 +5144,26 @@
               0,
               1,
               1,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
               0,
               0,
               0,
@@ -4052,6 +5186,7 @@
               0,
               0,
               0,
+              0,
               4,
               0,
               0,
@@ -4071,6 +5206,7 @@
               0,
               1,
               0,
+              0,
               4,
               0,
               0,
@@ -4083,6 +5219,7 @@
               0,
               1,
               1,
+              0,
               0,
               0,
               0,
@@ -4098,6 +5235,7 @@
               0
             ],
             [
+              0,
               0,
               0,
               0,
@@ -4128,26 +5266,9 @@
               0,
               0,
               0,
-              5,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
               0,
               5,
+              0,
               0,
               0
             ],
@@ -4167,400 +5288,11 @@
               0,
               0,
               5,
-              0
-            ],
-            [
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              4
-            ]
-          ],
-          "per_class": {
-            "almacenamiento": {
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1-score": 1.0,
-              "support": 5.0
-            },
-            "ayuda": {
-              "precision": 0.75,
-              "recall": 0.6,
-              "f1-score": 0.6666666666666666,
-              "support": 5.0
-            },
-            "carga": {
-              "precision": 0.4,
-              "recall": 0.8,
-              "f1-score": 0.5333333333333333,
-              "support": 5.0
-            },
-            "conexion": {
-              "precision": 0.7142857142857143,
-              "recall": 1.0,
-              "f1-score": 0.8333333333333334,
-              "support": 5.0
-            },
-            "contacto": {
-              "precision": 1.0,
-              "recall": 0.8,
-              "f1-score": 0.8888888888888888,
-              "support": 5.0
-            },
-            "controles": {
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1-score": 1.0,
-              "support": 5.0
-            },
-            "despedida": {
-              "precision": 0.8,
-              "recall": 0.8,
-              "f1-score": 0.8,
-              "support": 5.0
-            },
-            "encendido": {
-              "precision": 0.75,
-              "recall": 0.6,
-              "f1-score": 0.6666666666666666,
-              "support": 5.0
-            },
-            "liquidos": {
-              "precision": 1.0,
-              "recall": 0.8,
-              "f1-score": 0.8888888888888888,
-              "support": 5.0
-            },
-            "pantalla": {
-              "precision": 1.0,
-              "recall": 0.8,
-              "f1-score": 0.8888888888888888,
-              "support": 5.0
-            },
-            "presupuesto": {
-              "precision": 1.0,
-              "recall": 0.6,
-              "f1-score": 0.75,
-              "support": 5.0
-            },
-            "rendimiento": {
-              "precision": 1.0,
-              "recall": 0.8,
-              "f1-score": 0.8888888888888888,
-              "support": 5.0
-            },
-            "saludo": {
-              "precision": 0.8333333333333334,
-              "recall": 1.0,
-              "f1-score": 0.9090909090909091,
-              "support": 5.0
-            },
-            "software": {
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1-score": 1.0,
-              "support": 5.0
-            },
-            "sonido": {
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1-score": 1.0,
-              "support": 5.0
-            },
-            "temperatura": {
-              "precision": 0.8,
-              "recall": 0.8,
-              "f1-score": 0.8,
-              "support": 5.0
-            },
-            "accuracy": 0.8375,
-            "macro avg": {
-              "precision": 0.8779761904761905,
-              "recall": 0.8375,
-              "f1-score": 0.844665404040404,
-              "support": 80.0
-            },
-            "weighted avg": {
-              "precision": 0.8779761904761905,
-              "recall": 0.8375,
-              "f1-score": 0.844665404040404,
-              "support": 80.0
-            }
-          },
-          "correct": 67,
-          "total": 80
-        },
-        "logistic_regression": {
-          "accuracy": 0.8625,
-          "precision_macro": 0.8824404761904762,
-          "recall_macro": 0.8625,
-          "f1_macro": 0.8623737373737375,
-          "confusion_matrix": [
-            [
-              5,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
               0,
               0
             ],
             [
               0,
-              3,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              4,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              0,
-              5,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              0,
-              0,
-              5,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              0,
-              0,
-              0,
-              5,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              4,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              1,
-              1,
-              0,
-              0,
-              0,
-              3,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              4,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              5,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              2,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              3,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              4,
-              0,
-              0,
-              0,
-              1
-            ],
-            [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              5,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              5,
-              0,
-              0
-            ],
-            [
               0,
               0,
               0,
@@ -4582,6 +5314,7 @@
               0,
               0,
               1,
+              0,
               0,
               0,
               0,
@@ -4611,9 +5344,9 @@
               "support": 5.0
             },
             "carga": {
-              "precision": 0.5714285714285714,
+              "precision": 0.36363636363636365,
               "recall": 0.8,
-              "f1-score": 0.6666666666666666,
+              "f1-score": 0.5,
               "support": 5.0
             },
             "conexion": {
@@ -4623,9 +5356,9 @@
               "support": 5.0
             },
             "contacto": {
-              "precision": 0.8333333333333334,
-              "recall": 1.0,
-              "f1-score": 0.9090909090909091,
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1-score": 0.8,
               "support": 5.0
             },
             "controles": {
@@ -4641,6 +5374,12 @@
               "support": 5.0
             },
             "encendido": {
+              "precision": 0.75,
+              "recall": 0.6,
+              "f1-score": 0.6666666666666666,
+              "support": 5.0
+            },
+            "fuera_contexto": {
               "precision": 1.0,
               "recall": 0.6,
               "f1-score": 0.75,
@@ -4654,8 +5393,8 @@
             },
             "pantalla": {
               "precision": 1.0,
-              "recall": 1.0,
-              "f1-score": 1.0,
+              "recall": 0.8,
+              "f1-score": 0.8888888888888888,
               "support": 5.0
             },
             "presupuesto": {
@@ -4665,9 +5404,9 @@
               "support": 5.0
             },
             "rendimiento": {
-              "precision": 0.8,
+              "precision": 1.0,
               "recall": 0.8,
-              "f1-score": 0.8,
+              "f1-score": 0.8888888888888888,
               "support": 5.0
             },
             "saludo": {
@@ -4694,60 +5433,62 @@
               "f1-score": 0.8,
               "support": 5.0
             },
-            "accuracy": 0.8625,
+            "accuracy": 0.8235294117647058,
             "macro avg": {
-              "precision": 0.8824404761904762,
-              "recall": 0.8625,
-              "f1-score": 0.8623737373737375,
-              "support": 80.0
+              "precision": 0.8722307104660046,
+              "recall": 0.8235294117647058,
+              "f1-score": 0.8333333333333334,
+              "support": 85.0
             },
             "weighted avg": {
-              "precision": 0.8824404761904763,
-              "recall": 0.8625,
-              "f1-score": 0.8623737373737373,
-              "support": 80.0
+              "precision": 0.8722307104660046,
+              "recall": 0.8235294117647058,
+              "f1-score": 0.8333333333333333,
+              "support": 85.0
             }
           },
-          "correct": 69,
-          "total": 80
+          "correct": 70,
+          "total": 85
         },
-        "random_forest": {
-          "accuracy": 0.6375,
-          "precision_macro": 0.8382440476190476,
-          "recall_macro": 0.6375000000000001,
-          "f1_macro": 0.6756358225108225,
+        "logistic_regression": {
+          "accuracy": 0.8352941176470589,
+          "precision_macro": 0.8686274509803921,
+          "recall_macro": 0.8352941176470589,
+          "f1_macro": 0.8372846108140226,
           "confusion_matrix": [
             [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
               3,
-              1,
-              0,
-              1,
               0,
               0,
               0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
               0,
               1,
               0,
               0,
-              4,
               0,
               0,
               0,
-              0,
-              0,
-              0,
-              0,
+              1,
               0,
               0,
               0,
@@ -4757,8 +5498,9 @@
               0,
               0,
               4,
-              0,
               1,
+              0,
+              0,
               0,
               0,
               0,
@@ -4775,8 +5517,9 @@
               0,
               0,
               0,
-              4,
-              1,
+              5,
+              0,
+              0,
               0,
               0,
               0,
@@ -4805,6 +5548,457 @@
               0,
               0,
               0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4
+            ]
+          ],
+          "per_class": {
+            "almacenamiento": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 5.0
+            },
+            "ayuda": {
+              "precision": 0.5,
+              "recall": 0.6,
+              "f1-score": 0.5454545454545454,
+              "support": 5.0
+            },
+            "carga": {
+              "precision": 0.5714285714285714,
+              "recall": 0.8,
+              "f1-score": 0.6666666666666666,
+              "support": 5.0
+            },
+            "conexion": {
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1-score": 0.8333333333333334,
+              "support": 5.0
+            },
+            "contacto": {
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1-score": 0.8333333333333334,
+              "support": 5.0
+            },
+            "controles": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 5.0
+            },
+            "despedida": {
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1-score": 0.8,
+              "support": 5.0
+            },
+            "encendido": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1-score": 0.75,
+              "support": 5.0
+            },
+            "fuera_contexto": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1-score": 0.75,
+              "support": 5.0
+            },
+            "liquidos": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1-score": 0.8888888888888888,
+              "support": 5.0
+            },
+            "pantalla": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 5.0
+            },
+            "presupuesto": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1-score": 0.75,
+              "support": 5.0
+            },
+            "rendimiento": {
+              "precision": 0.6666666666666666,
+              "recall": 0.8,
+              "f1-score": 0.7272727272727273,
+              "support": 5.0
+            },
+            "saludo": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1-score": 0.8888888888888888,
+              "support": 5.0
+            },
+            "software": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 5.0
+            },
+            "sonido": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 5.0
+            },
+            "temperatura": {
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1-score": 0.8,
+              "support": 5.0
+            },
+            "accuracy": 0.8352941176470589,
+            "macro avg": {
+              "precision": 0.8686274509803921,
+              "recall": 0.8352941176470589,
+              "f1-score": 0.8372846108140226,
+              "support": 85.0
+            },
+            "weighted avg": {
+              "precision": 0.8686274509803923,
+              "recall": 0.8352941176470589,
+              "f1-score": 0.8372846108140225,
+              "support": 85.0
+            }
+          },
+          "correct": 71,
+          "total": 85
+        },
+        "random_forest": {
+          "accuracy": 0.6,
+          "precision_macro": 0.7852941176470589,
+          "recall_macro": 0.6,
+          "f1_macro": 0.6307868601986248,
+          "confusion_matrix": [
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
               0
             ],
             [
@@ -4814,6 +6008,7 @@
               0,
               1,
               4,
+              0,
               0,
               0,
               0,
@@ -4841,6 +6036,7 @@
               0,
               0,
               0,
+              0,
               0
             ],
             [
@@ -4859,15 +6055,12 @@
               0,
               0,
               0,
+              0,
               0
             ],
             [
               0,
-              0,
-              0,
-              0,
               2,
-              0,
               0,
               0,
               3,
@@ -4877,6 +6070,30 @@
               0,
               0,
               0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
               0
             ],
             [
@@ -4888,6 +6105,7 @@
               0,
               0,
               1,
+              0,
               0,
               4,
               0,
@@ -4902,10 +6120,11 @@
               0,
               0,
               0,
-              4,
+              3,
               0,
               0,
               0,
+              1,
               0,
               0,
               1,
@@ -4917,9 +6136,10 @@
             ],
             [
               0,
-              1,
+              0,
               1,
               0,
+              1,
               0,
               0,
               0,
@@ -4946,12 +6166,14 @@
               0,
               0,
               0,
+              0,
               4,
               0,
               0,
               0
             ],
             [
+              0,
               0,
               0,
               0,
@@ -4984,24 +6206,26 @@
               0,
               0,
               0,
+              0,
               3,
               0
             ],
             [
               0,
+              1,
               0,
               0,
-              0,
-              4,
-              0,
-              0,
-              0,
-              0,
+              2,
               0,
               0,
               0,
               0,
               0,
+              0,
+              0,
+              0,
+              0,
+              1,
               0,
               1
             ]
@@ -5009,14 +6233,14 @@
           "per_class": {
             "almacenamiento": {
               "precision": 1.0,
-              "recall": 0.6,
-              "f1-score": 0.75,
+              "recall": 0.8,
+              "f1-score": 0.8888888888888888,
               "support": 5.0
             },
             "ayuda": {
-              "precision": 0.3333333333333333,
+              "precision": 0.25,
               "recall": 0.2,
-              "f1-score": 0.25,
+              "f1-score": 0.2222222222222222,
               "support": 5.0
             },
             "carga": {
@@ -5026,15 +6250,15 @@
               "support": 5.0
             },
             "conexion": {
-              "precision": 0.8,
+              "precision": 1.0,
               "recall": 0.8,
-              "f1-score": 0.8,
+              "f1-score": 0.8888888888888888,
               "support": 5.0
             },
             "contacto": {
-              "precision": 0.17857142857142858,
+              "precision": 0.16666666666666666,
               "recall": 1.0,
-              "f1-score": 0.30303030303030304,
+              "f1-score": 0.2857142857142857,
               "support": 5.0
             },
             "controles": {
@@ -5055,10 +6279,16 @@
               "f1-score": 0.8,
               "support": 5.0
             },
+            "fuera_contexto": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 5.0
+            },
             "liquidos": {
               "precision": 1.0,
-              "recall": 0.6,
-              "f1-score": 0.75,
+              "recall": 0.4,
+              "f1-score": 0.5714285714285714,
               "support": 5.0
             },
             "pantalla": {
@@ -5086,9 +6316,9 @@
               "support": 5.0
             },
             "software": {
-              "precision": 1.0,
+              "precision": 0.8333333333333334,
               "recall": 1.0,
-              "f1-score": 1.0,
+              "f1-score": 0.9090909090909091,
               "support": 5.0
             },
             "sonido": {
@@ -5103,37 +6333,38 @@
               "f1-score": 0.2857142857142857,
               "support": 5.0
             },
-            "accuracy": 0.6375,
+            "accuracy": 0.6,
             "macro avg": {
-              "precision": 0.8382440476190476,
-              "recall": 0.6375000000000001,
-              "f1-score": 0.6756358225108225,
-              "support": 80.0
+              "precision": 0.7852941176470589,
+              "recall": 0.6,
+              "f1-score": 0.6307868601986248,
+              "support": 85.0
             },
             "weighted avg": {
-              "precision": 0.8382440476190475,
-              "recall": 0.6375,
-              "f1-score": 0.6756358225108225,
-              "support": 80.0
+              "precision": 0.7852941176470588,
+              "recall": 0.6,
+              "f1-score": 0.6307868601986248,
+              "support": 85.0
             }
           },
           "correct": 51,
-          "total": 80
+          "total": 85
         }
       },
       "acceptance": {
-        "accepted": 72,
-        "total": 80,
-        "correct_accepted": 47,
-        "coverage": 0.9,
-        "accuracy_among_accepted": 0.6527777777777778
+        "accepted": 69,
+        "total": 85,
+        "correct_accepted": 50,
+        "coverage": 0.8117647058823529,
+        "accuracy_among_accepted": 0.7246376811594203
       },
       "comparison": {
-        "previous_id": "accf7c11-4756-456a-a413-4cc827263e24",
-        "accuracy_delta": -0.21250000000000002,
-        "f1_macro_delta": -0.16989538239538238,
+        "previous_id": "9b6e3257-38a4-4173-9d63-c9d4a9b440ad",
+        "accuracy_delta": 0.03529411764705881,
+        "f1_macro_delta": 0.027077497665732864,
+        "same_benchmark": true,
         "same_dataset": false,
-        "note": "Comparación sobre el mismo benchmark de desarrollo; cambios de datos no demuestran generalización."
+        "note": "Comparación sobre el mismo benchmark de desarrollo. Las diferencias no demuestran generalización."
       },
       "checks": {
         "dataset_valid": true,
@@ -5157,17 +6388,18 @@
         "minimum_test": 50,
         "training_total_met": true,
         "intents_met": true,
-        "per_intent_met": false,
-        "test_total_met": false,
+        "per_intent_met": true,
+        "test_total_met": true,
         "per_intent_missing": {
           "almacenamiento": 0,
           "ayuda": 0,
           "carga": 0,
           "conexion": 0,
-          "contacto": 1,
+          "contacto": 0,
           "controles": 0,
           "despedida": 0,
           "encendido": 0,
+          "fuera_contexto": 0,
           "liquidos": 0,
           "pantalla": 0,
           "presupuesto": 0,
@@ -5177,7 +6409,7 @@
           "sonido": 0,
           "temperatura": 0
         },
-        "missing_examples_total": 1
+        "missing_examples_total": 0
       },
       "protocol": {
         "seed": 42,
@@ -5197,12 +6429,12 @@
             "n_jobs": 1
           }
         },
-        "evaluation_policy": "80 consultas conocidas de desarrollo; el conjunto final reservado no participa en entrenamiento ni selección."
+        "evaluation_policy": "85 consultas conocidas de desarrollo; el conjunto final reservado no participa en entrenamiento ni selección."
       },
       "hashes": {
         "base_file_sha256": "7af90b4134f51e9fa01c144f11f981078029a177df1001493b85818404c64e08",
-        "evaluation_file_sha256": "946a397dd8acc1ec3f1b8c0aeda90008567235ae41389030033ed831e0673271",
-        "training_snapshot_sha256": "5212408cff590f7852dc9b309bf0f7bef7d45d2e55ad1281846aff6ae7a7545d",
+        "evaluation_file_sha256": "ab03d882efa7cb8a169c6d940157db77da8182ec8f53abe288a0daaf9188dbc8",
+        "training_snapshot_sha256": "11d524167a369e36cedb9407cecbf43d0f4d0a86539a224faf3e7b3be6d8c5f4",
         "preprocessing_sha256": "630ff5a8afca484d7eb5566740f94c3bbca8c0cd6883ac494d47313ce931cf6a"
       },
       "curve": [
@@ -5344,15 +6576,474 @@
       ],
       "curve_verified": true,
       "kind": "active",
-      "model_url": "./api/versions/894e714b-0d55-40cc-bf00-60efdd08bf57/model.json"
+      "model_url": "./api/versions/931b1de9-37c9-4424-85aa-46d22c7ec09a/model.json"
     },
-    "final_test_size": 0,
+    "final_test_size": 51,
+    "final_evaluation": {
+      "total": 51,
+      "correct": 40,
+      "metrics": {
+        "accuracy": 0.7843137254901961,
+        "precision_macro": 0.7705882352941176,
+        "recall_macro": 0.784313725490196,
+        "f1_macro": 0.7651260504201681,
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "per_class": {
+          "almacenamiento": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "ayuda": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1-score": 0.75,
+            "support": 3.0
+          },
+          "carga": {
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.3333333333333333,
+            "support": 3.0
+          },
+          "conexion": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6666666666666666,
+            "support": 3.0
+          },
+          "contacto": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.5714285714285714,
+            "support": 3.0
+          },
+          "controles": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "despedida": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "encendido": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "fuera_contexto": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "liquidos": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "pantalla": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "presupuesto": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "rendimiento": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "saludo": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "software": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "sonido": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "temperatura": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.5714285714285714,
+            "support": 3.0
+          },
+          "accuracy": 0.7843137254901961,
+          "macro avg": {
+            "precision": 0.7705882352941176,
+            "recall": 0.784313725490196,
+            "f1-score": 0.7651260504201681,
+            "support": 51.0
+          },
+          "weighted avg": {
+            "precision": 0.7705882352941176,
+            "recall": 0.7843137254901961,
+            "f1-score": 0.7651260504201681,
+            "support": 51.0
+          }
+        }
+      },
+      "sources": {
+        "sintetica_codex": 51
+      },
+      "evaluated_at": "2026-12-03T22:38:26.365Z",
+      "dataset_sha256": "39cb3921a236ecfd913a86657f24df99641fd8449d43d9817edcea6e8459b88f",
+      "dataset_path": "data/final-test.csv",
+      "result_path": "runs/931b1de9-37c9-4424-85aa-46d22c7ec09a/final-evaluation-dfd1990c91b881d484b376ed7e52ecfdbb589bc2efbe1286221a32839c4b2e81.json"
+    },
     "rubric": [
       {
         "id": "dataset",
         "title": "20 ejemplos por intención",
-        "status": "Pendiente de datos",
-        "evidence": "Faltan 1 ejemplos aprobados."
+        "status": "Cumplido",
+        "evidence": "Faltan 0 ejemplos aprobados."
       },
       {
         "id": "pln",
@@ -5369,8 +7060,8 @@
       {
         "id": "final",
         "title": "Prueba final independiente",
-        "status": "Pendiente de datos",
-        "evidence": "0/50 consultas; evaluación explícita por versión y recibo de apertura."
+        "status": "Cumplido",
+        "evidence": "51 consultas reservadas; evaluación explícita por versión y recibo de apertura."
       },
       {
         "id": "context",

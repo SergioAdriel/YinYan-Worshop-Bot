@@ -8,7 +8,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const python=process.env.YINYAN_PYTHON||resolve(root,'runtime/python/python.exe');
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 async function runServer(command,args,port){
-  const child=spawn(command,args,{cwd:root,env:{...process.env,PORT:String(port)},windowsHide:true,stdio:'pipe'});
+  const child=spawn(command,args,{cwd:root,env:{...process.env,OPENAI_API_KEY:'',PORT:String(port)},windowsHide:true,stdio:'pipe'});
   let output='';child.stdout.on('data',data=>output+=data);child.stderr.on('data',data=>output+=data);
   const origin=`http://127.0.0.1:${port}`;
   try{
@@ -17,13 +17,19 @@ async function runServer(command,args,port){
     assert.equal(ready,true,output);
     const health=await (await fetch(`${origin}/health`)).json();assert.equal(health.mode,'local');assert.equal(health.offline,true);
     const home=await fetch(`${origin}/`);assert.equal(home.status,200);assert.match(await home.text(),/YinYan Workshop/);
+    const chatConfig=await fetch(`${origin}/chat-config.json`);
+    assert.deepEqual(await chatConfig.json(),{openai:false});
+    const prepare=await fetch(`${origin}/api/chat/prepare`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'No enciende'})});
+    assert.equal(prepare.status,503);
+    assert.equal((await fetch(`${origin}/chat-config.json`,{headers:{Origin:'https://otro.example'}})).status,403);
     const active=await(await fetch(`${origin}/api/models/active`)).json();
     assert.equal(typeof active.model_url,'string');
     const modelUrl=new URL(active.model_url,origin+'/');
     assert.equal(modelUrl.origin,origin);
-    const model=await (await fetch(modelUrl)).json();assert.equal(model.classes.length,16);
+    const model=await (await fetch(modelUrl)).json();
     const metadata=await(await fetch(`${origin}/api/versions/${active.active_id||active.version?.id||active.baseline?.id}`)).json();
     assert.ok(metadata.counts.total>=200);assert.equal(metadata.counts.total,model.trained_examples);
+    assert.deepEqual(model.classes,metadata.labels);
     assert.equal(metadata.selected_model,model.model_type);
     const pdf=await fetch(`${origin}/downloads/reporte-tecnico.pdf`);assert.equal(pdf.status,200);assert.ok(Buffer.from(await pdf.arrayBuffer()).subarray(0,5).equals(Buffer.from('%PDF-')));
     const notebook=await (await fetch(`${origin}/downloads/experimentacion.ipynb`)).json();assert.equal(notebook.nbformat,4);

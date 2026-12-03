@@ -40,9 +40,10 @@ function intentValue(value) {
   if(!INTENTS.has(value)) throw apiError('Elige una categoría válida.');
   return value;
 }
-function cleanExample(row) {
+function cleanExample(row, stored = false) {
   if(!row || typeof row !== 'object' || Array.isArray(row)) throw apiError('Cada ejemplo debe ser un objeto.');
-  return {text:textValue(row.text),intent:intentValue(row.intent),author:authorValue(row.author)};
+  const author = stored && row.author === 'system' && row.source === 'synthetic' ? 'system' : authorValue(row.author);
+  return {text:textValue(row.text),intent:intentValue(row.intent),author};
 }
 
 // Lector CSV sin dependencias: conserva comas, comillas y saltos en campos.
@@ -106,7 +107,8 @@ export function createTeamStore({project,runtime}) {
   const pathFor = (author,kind,id) => resolve(folder,authorValue(author),kind,`${uuidId(id)}.json`);
   async function records(kind) {
     const rows = [];
-    for(const author of AUTHORS) {
+    const authors = ['examples', 'events'].includes(kind) ? [...AUTHORS, 'system'] : AUTHORS;
+    for(const author of authors) {
       const directory = resolve(folder,author,kind);
       let files;
       try {files = await readdir(directory);} catch(error) {if(error.code === 'ENOENT') continue; throw error;}
@@ -152,7 +154,7 @@ export function createTeamStore({project,runtime}) {
   const revisionFor=rows=>hash(JSON.stringify([...rows].sort((a,b)=>a.id.localeCompare(b.id)).map(projection)));
   // El estado visible se reconstruye aplicando los eventos al ejemplo original.
   function materialize(original,events) {
-    const clean=cleanExample(original);
+    const clean=cleanExample(original, true);
     const row={id:original.id,...clean,created_at:original.created_at??null,timezone:TIMEZONE,
       timestamp_kind:original.timestamp_kind||'unknown',source:original.source||'manual'};
     if(original.source_query_id)row.source_query_id=original.source_query_id;

@@ -40,11 +40,11 @@
       "estado": "Responsabilidad indicada por el equipo"
     }
   ],
-  "grupo": "Por completar",
-  "institucion": "Por completar",
-  "fecha": "1 de diciembre de 2026",
-  "fecha_corte": "2026-12-01",
+  "grupo": "1959 · Inteligencia Artificial",
+  "institucion": "FES Aragón",
+  "fecha": "3 de diciembre de 2026",
+  "fecha_corte": "2026-12-03",
   "fecha_entrega": "2026-12-04",
-  "titulo_avance": "PROTOTIPO FUNCIONAL — REVISIÓN AL 1 DE DICIEMBRE DE 2026",
-  "estado": "Prototipo funcional en avance; ampliación de datos y evaluación final pendientes"
+  "titulo_avance": "PROYECTO FINAL I · ENTREGA LOCAL",
+  "estado": "Entrega técnica local con entrenamiento y evaluación reservada; quedan por confirmar la revisión humana, la entrega al docente y la defensa"
 }

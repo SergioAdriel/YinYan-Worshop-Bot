@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT))
 
 
 def main():
+    import argparse
     import json
     from datetime import datetime, timezone
     import sklearn
@@ -21,10 +22,14 @@ def main():
     from src.training_runs import Registry, FOREST_PARAMS, atomic_json, read_json
 
     registry = Registry()
-    active_id = registry.active_id()
-    if not active_id:
-        raise ValueError('Se necesita una versión activa con instantánea.')
-    frozen = read_json(registry.run_folder(active_id) / 'snapshot.json')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--version', help='Jornada congelada que se compara. Por defecto se usa la activa.')
+    args = parser.parse_args()
+    version_id = args.version or registry.active_id()
+    if not version_id:
+        raise ValueError('Se necesita una jornada con instantánea.')
+    registry.validate_artifacts(version_id)
+    frozen = read_json(registry.run_folder(version_id) / 'snapshot.json')
     current = TeamStore(ROOT, registry.runtime).snapshot()
     if current['approved_revision'] != frozen['approved_revision']:
         raise ValueError('Hay ejemplos aprobados nuevos. Entrena esa revisión antes de comparar esta instantánea.')
@@ -47,7 +52,7 @@ def main():
         results.append(row)
         print(json.dumps(row), flush=True)
     best = max(results, key=lambda row: row['f1_macro_mean'])
-    report = {'generated_at': datetime.now(timezone.utc).isoformat(), 'version_id': active_id,
+    report = {'generated_at': datetime.now(timezone.utc).isoformat(), 'version_id': version_id,
               'approved_revision': frozen['approved_revision'], 'training_count': len(rows),
               'sklearn_version': sklearn.__version__, 'selection': 'Mayor F1 macro medio en cinco pliegues estratificados del entrenamiento; semilla 42.',
               'final_holdout_used': False, 'benchmark_used_for_selection': False,

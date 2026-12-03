@@ -93,6 +93,7 @@ const QUESTIONS = {
   pantalla: {
     first: '¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?',
     second: '¿El equipo da luz, sonido o vibración y el problema comenzó después de un golpe?',
+    followup: 'Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?',
     detail: /\b(negra|negro|lineas|rayas|imagen|tactil|tacto|golpe|quebrada|rota|parpadea|brillo|vibra|sonido)\b/,
     advice: [
       'Revisa brillo y conexiones externas de video, si tu equipo las usa. Una pantalla con líneas, daño físico o tacto que no responde requiere inspección; no presiones el panel ni uses calor. Si no hay señales de vida, revisaremos también encendido.',
@@ -225,20 +226,45 @@ function isDeviceOnly(text) {
   return DEVICE_PATTERNS.some(([,pattern]) => pattern.exec(name)?.[0] === name);
 }
 
-// Estas pistas se utilizan únicamente para pedir una aclaración entre síntomas;
-// nunca sustituyen al clasificador para elegir la intención de una consulta.
+// Las pistas permiten distinguir una falla nueva de un seguimiento. La intención la elige el clasificador.
 function competingSymptoms(text) {
   const hints = [
     ['encendido', /\b(no (enciende|prende|arranca))\b/],
     ['carga', /\b(no carga|no esta cargando|carga lento)\b/],
     ['temperatura', /\b(se calienta|sobrecalienta|muy caliente)\b/],
-    ['conexion', /\b(sin internet|no conecta|no se conecta)\b/],
-    ['pantalla', /\b(pantalla (negra|rota|quebrada)|lineas en la pantalla)\b/],
-    ['sonido', /\b(no (?:se (?:oye|escucha)|tiene sonido)|sin sonido)\b/],
+    ['conexion', /\b(sin internet|no conecta|no se conecta|(?:wi[ -]?fi|internet) (?:no funciona|falla|se corta))\b/],
+    ['pantalla', /\b(pantalla (?:negra|rota|quebrada|se apago|no da imagen)|lineas en la pantalla|falla la pantalla)\b/],
+    ['sonido', /\b(no (?:se (?:oye|escucha)|tiene sonido)|sin sonido|(?:audio|sonido) no funciona)\b/],
     ['rendimiento', /\b(esta lent[oa]|muy lent[oa]|se traba)\b/],
+    ['almacenamiento', /\b(sin espacio|no (?:hay|queda|tengo) espacio|(?:disco|memoria) (?:esta )?llen[oa]|no detecta (?:el disco|la unidad|la tarjeta))\b/],
+    ['software', /\b(?:app|aplicacion|programa|sistema|juego)\b.*\b(?:error|no (?:abre|arranca|funciona)|se (?:cierra|congela))\b/],
+    ['controles', /\b(?:control|mando|joystick|palanca|botones)\b.*\b(?:no (?:conecta|responde|funciona)|se mueve sol[oa]|se atora|drift)\b/],
   ];
   return hints.filter(([, pattern]) => pattern.test(text)).map(([label]) => label);
 }
+
+function messageSignals(text, question) {
+  const device = detectDevice(text);
+  const severe = /\b(humo|chispa|chispas|olor a quemado|huele a quemado|bateria (hinchada|inflada|abultada)|bateria se (hincho|inflo)|bateria esta (hinchada|inflada))\b/.test(text);
+  const liquid = /\b(se (mojo|cayo al agua)|le (cayo|entro) (agua|liquido|cafe|refresco)|derrame|mojad[oa]|liquido dentro)\b/.test(text);
+  const hints = competingSymptoms(text);
+  const diagnosticDetail = question && /^(?:solo (?:en|cuando|al)|desde que|despues de|al |sucede |pasa )/.test(text) && !text.includes('?');
+  const workshopRequest = /\b(taller|yinyan|reparacion|reparar)\b/.test(text);
+  const softwareProblem = /\b(app|aplicacion|programa|juego)\b/.test(text)
+    && /\b(error|falla|no (?:abre|carga|funciona)|se (?:cierra|congela|traba))\b/.test(text);
+  const reportedSymptom = hints.length > 0 && /^(?:no (?:se )?(?:oye|escucha|tiene sonido|enciende|prende|arranca|carga|conecta)|pantalla (?:negra|rota|quebrada)|sin sonido)\b/.test(text);
+  const technicalRequest = reportedSymptom || softwareProblem || diagnosticDetail || Boolean(device && (
+    technicalDescription(text) || hints.length || severe || liquid || workshopRequest
+    || /\b(no (?:abre|funciona|responde)|se (?:cierra|congela|traba))\b/.test(text)
+  ));
+  const outsideEquipment = !device && !diagnosticDetail && !severe && !liquid && OUTSIDE_EQUIPMENT.test(text);
+  const outsideTopic = outsideEquipment || (!technicalRequest && OUTSIDE_TOPICS.some(pattern => pattern.test(text)));
+  const serviceQuery = /\b(cuanto (?:cuesta|cobran|sale)|precio|presupuesto|cotiza\w*|contact\w*|instagram|ubicaci[oó]n|ubicados|direcci[oó]n|horario)\b/.test(text);
+  const changesTopic = /\b(otro problema|otra falla|otra consulta|cambiando de tema)\b/.test(text);
+  return {device, severe, liquid, hints, workshopRequest, technicalRequest, outsideTopic, serviceQuery, changesTopic};
+}
+
+const vagueMessage = /^(no funciona|no sirve|esta fallando|tengo un problema|algo no anda|falla algo)[.!?]*$/;
 
 export function createConversation(classifier, config = {}) {
   if (!classifier || typeof classifier.predict !== 'function') throw new TypeError('Se necesita un clasificador entrenado con predict(text).');
@@ -250,6 +276,10 @@ export function createConversation(classifier, config = {}) {
 
   function contact() { return [{ label: 'Contactar por Instagram', url: instagramUrl }]; }
   function activeQuestions() { return FOLLOWUP_QUESTIONS[state.details.variant] || QUESTIONS[state.issue]; }
+  function pendingQuestion(question) {
+    if (state.pending.index === 1) return question.first;
+    return typeof question.second === 'function' ? question.second(answerKind(state.details.respuesta_1 || '')) : question.second;
+  }
 
   function result(text, intent, prediction = {}, {preserveText = false, ...extra} = {}) {
     if (config.concise && !extra.safety && !preserveText) {
@@ -257,8 +287,7 @@ export function createConversation(classifier, config = {}) {
         if (text.startsWith('Está bien.')) text = 'Está bien. Podemos dejar esa comprobación para el taller. ¿Tienes otro detalle de la falla?';
         else if (state.stage === 'dispositivo') text = '¿Te pasa en una computadora, un celular o una consola?';
         else if (state.pending?.kind === 'diagnostico') {
-          const question = activeQuestions();
-          text = state.pending.index === 1 ? question.first : typeof question.second === 'function' ? question.second(answerKind(state.details.respuesta_1 || '')) : question.second;
+          text = pendingQuestion(activeQuestions());
         } else if (state.stage === 'orientacion') {
           const advice = FOLLOWUP_QUESTIONS[state.details.variant]?.advice || (SHORT_ADVICE[intent] ? [SHORT_ADVICE[intent], ...SHORT_ALTERNATIVES[intent]] : null);
           if (advice) text = pick(advice, state.turnCount);
@@ -292,8 +321,26 @@ export function createConversation(classifier, config = {}) {
     });
   }
 
+  function refocusCase(prediction, intent = 'aclaracion') {
+    const {device, issue, pending, recovery} = state;
+    const question = activeQuestions();
+    const focus = {pantalla: 'la pantalla', encendido: 'el encendido'}[issue] || `la falla de ${LABELS[issue]}`;
+    const opening = `Sigamos con ${focus} de tu ${device}.`;
+    const prompt = pending?.kind === 'diagnostico' ? pendingQuestion(question) : question.followup || question.first;
+    const suggestions = pending?.kind === 'diagnostico' ? ['Sí', 'No', 'No estoy seguro'] : [];
+    const unclear = intent === 'aclaracion' || intent === 'desconocida';
+    if (unclear) recovery.attempts += 1;
+    const status = unclear ? {...prediction, accepted:false} : prediction;
+    return result(`${opening} ${prompt}`, intent, status, {
+      preserveText: true, suggestions, actions: recovery.attempts >= 2 ? contact() : [],
+    });
+  }
+
   function outsideResponse(prediction) {
-    state.history.at(-1).outsideContext = true;
+    state.history.at(-1).excludeFromCase = true;
+    if (state.device && activeQuestions() && !state.details.alerta) {
+      return refocusCase({...prediction, accepted:true}, OUTSIDE_CONTEXT);
+    }
     return result('Puedo ayudarte con fallas de computadoras, celulares y consolas. Cuéntame qué le pasa a tu equipo.', OUTSIDE_CONTEXT, prediction, {
       accepted: true,
       suggestions: state.pending?.kind === 'diagnostico' ? ['Sí', 'No', 'No estoy seguro'] : [],
@@ -425,33 +472,44 @@ export function createConversation(classifier, config = {}) {
     });
   }
 
-  function reply(raw, inspectPrediction) {
+  function* processTurn(raw, inspectPrediction) {
     const original = String(raw ?? '').trim();
-    const text = normalize(original);
+    const originalText = normalize(original);
+    let text = originalText;
     if (/^(\/reset|reiniciar|reinicia|reinicia (la )?conversacion|reiniciar (la )?conversacion|nueva conversacion|nueva consulta|empezar de nuevo|borrar (el )?contexto)[.!?]*$/.test(text)) return reset();
     if (!text) return result('Escribe qué le pasa a tu equipo para poder orientarte.', 'aclaracion', { accepted: false });
     if (text.length > 1500) return result('Para poder revisar una consulta a la vez, resume el problema en menos de 1500 caracteres e indica qué equipo usas.', 'aclaracion', { accepted: false });
     state.turnCount += 1;
-    state.history.push({ role: 'user', text: original, turn: state.turnCount });
-    const device = detectDevice(text);
+    const message = {role: 'user', text: original, turn: state.turnCount};
+    state.history.push(message);
+    const activeQuestion = activeQuestions();
+    const question = state.pending?.kind === 'diagnostico' ? activeQuestion : null;
+    let signals = messageSignals(text, question);
+    let preparation;
+    if (config.prepareText && !(signals.outsideTopic || signals.severe || signals.liquid)) {
+      const prepared = yield {message: original, question: question ? pendingQuestion(question) : null};
+      const candidate = typeof prepared?.text === 'string' ? normalize(prepared.text) : '';
+      preparation = candidate ? {model: prepared.model} : {unavailable: true};
+      if (candidate && candidate !== text && !isShortAnswer(text) && !isDeviceOnly(text) && !vagueMessage.test(text)) {
+        const revised = messageSignals(candidate, question);
+        const answer = question ? answerKind(text) : 'detalle';
+        const preservesSignals = (!signals.device || signals.device === revised.device)
+          && signals.hints.every(hint => revised.hints.includes(hint))
+          && (!signals.serviceQuery || revised.serviceQuery)
+          && (!signals.changesTopic || revised.changesTopic)
+          && (answer === 'detalle' || answer === answerKind(candidate))
+          && (!signals.technicalRequest || !revised.outsideTopic);
+        if (preservesSignals) {
+          text = candidate;
+          signals = revised;
+          message.preparedText = preparation.text = prepared.text;
+        }
+      }
+    }
+    const {device, severe, liquid, hints, workshopRequest, technicalRequest, outsideTopic, serviceQuery, changesTopic} = signals;
     const changedDevice = Boolean(device && state.device && device !== state.device);
 
     // Excepciones de seguridad explícitas, anteriores a la decisión estadística.
-    const severe = /\b(humo|chispa|chispas|olor a quemado|huele a quemado|bateria (hinchada|inflada|abultada)|bateria se (hincho|inflo)|bateria esta (hinchada|inflada))\b/.test(text);
-    const liquid = /\b(se (mojo|cayo al agua)|le (cayo|entro) (agua|liquido|cafe|refresco)|derrame|mojad[oa]|liquido dentro)\b/.test(text);
-    const hints = competingSymptoms(text);
-    const question = state.pending?.kind === 'diagnostico' ? activeQuestions() : null;
-    const diagnosticDetail = question && /^(?:solo (?:en|cuando|al)|desde que|despues de|al |sucede |pasa )/.test(text) && !text.includes('?');
-    const workshopRequest = /\b(taller|yinyan|reparacion|reparar)\b/.test(text);
-    const softwareProblem = /\b(app|aplicacion|programa|juego)\b/.test(text)
-      && /\b(error|falla|no (?:abre|carga|funciona)|se (?:cierra|congela|traba))\b/.test(text);
-    const reportedSymptom = hints.length > 0 && /^(?:no (?:se )?(?:oye|escucha|tiene sonido|enciende|prende|arranca|carga|conecta)|pantalla (?:negra|rota|quebrada)|sin sonido)\b/.test(text);
-    const technicalRequest = reportedSymptom || softwareProblem || diagnosticDetail || Boolean(device && (
-      technicalDescription(text) || hints.length || severe || liquid || workshopRequest
-      || /\b(no (?:abre|funciona|responde)|se (?:cierra|congela|traba))\b/.test(text)
-    ));
-    const outsideEquipment = !device && !diagnosticDetail && !severe && !liquid && OUTSIDE_EQUIPMENT.test(text);
-    const outsideTopic = outsideEquipment || (!technicalRequest && OUTSIDE_TOPICS.some(pattern => pattern.test(text)));
     if (severe && !outsideTopic) {
       state.recovery = freshRecovery();
       if (device) state.device = device;
@@ -467,33 +525,36 @@ export function createConversation(classifier, config = {}) {
       return liquidResponse();
     }
 
-    const serviceQuery = /\b(cuanto (?:cuesta|cobran|sale)|precio|presupuesto|cotiza\w*|contact\w*|instagram|ubicaci[oó]n|ubicados|direcci[oó]n|horario)\b/.test(text);
-    const explicitChange = changedDevice || /\b(otro problema|otra falla|otra consulta|cambiando de tema)\b/.test(text);
+    const explicitChange = changedDevice || changesTopic;
     const powerSignal = state.issue === 'encendido' && /\b(luz|luces|led|vibra|vibracion)\b/.test(text);
-    const slotDetail = question?.detail.test(text) && (!text.includes('?') || powerSignal || technicalDescription(text));
+    const slotDetail = activeQuestion?.detail.test(text) && (!text.includes('?') || powerSignal || technicalDescription(text));
+    const differentSymptom = hints.some(hint => hint !== state.issue) && (explicitChange || !question || !slotDetail);
+    const newFault = !serviceQuery && (differentSymptom || ((device || explicitChange) && technicalRequest && (explicitChange || !slotDetail)));
     const related = Boolean(state.issue && !outsideTopic && !explicitChange && !serviceQuery && (
       isShortAnswer(text) || isDeviceOnly(text) || slotDetail
       || hints.includes(state.issue) || /\b(sigue igual|que hago|que sigue|no funciono|ya lo probe)\b/.test(text)
-    ) && !hints.some(hint => hint !== state.issue && !question?.detail.test(text)));
+    ) && !differentSymptom);
     const contextual = related && state.turnCount > caseStart;
-    // El vector usa mensajes del usuario. Las preguntas del bot solo guían el paso pendiente.
+    if (serviceQuery) message.excludeFromCase = true;
+    // Solo se vectorizan los mensajes del caso. La pregunta pendiente orienta la reformulación.
     const modelInput = contextual
-      ? state.history.filter(row => row.role === 'user' && row.turn >= caseStart && !row.outsideContext).map(row => row.text).join('\n')
-      : original;
+      ? state.history.filter(row => row.role === 'user' && row.turn >= caseStart && !row.excludeFromCase).map(row => row.preparedText ?? row.text).join('\n')
+      : message.preparedText ?? original;
     let prediction;
     try { prediction = classifier.predict(modelInput, Boolean(inspectPrediction)) || {}; }
     catch {
       if (outsideTopic) return outsideResponse();
       return result('No pude clasificar el mensaje. Intenta describir el síntoma y el tipo de equipo de nuevo.', 'desconocida', { accepted: false });
     }
-    inspectPrediction?.(prediction, classifier.thresholds, contextual);
+    inspectPrediction?.(prediction, classifier.thresholds, contextual, preparation);
     if (outsideTopic) return outsideResponse(prediction);
     if (/\b(donde estan|ubicados|ubicacion|direccion|horario)\b/.test(text)) {
       return result('Contacta a @yinyan_workshop en Instagram para confirmar ubicación y horario. No tengo esos datos verificados.', 'contacto', prediction, {actions:contact()});
     }
 
     const intent = prediction.intent;
-    if (device && (prediction.accepted || isDeviceOnly(text) || (!state.issue && technicalDescription(text)))) state.device = device;
+    if (device && ((!state.issue && (prediction.accepted || isDeviceOnly(text) || technicalDescription(text)))
+        || (state.pending?.kind === 'dispositivo' && isDeviceOnly(text)))) state.device = device;
 
     const hazardActive = state.issue === 'liquidos' || Boolean(state.details.alerta);
     const hazardousFollowup = /\b(conectar|conectarlo|conectarla|encender|encenderlo|encenderla|prender|prenderlo|cargar|cargarlo|funciona|probar|prueba|seco|seca|reinicia|reinicios|parpadea|parpadia)\b/.test(text);
@@ -504,7 +565,11 @@ export function createConversation(classifier, config = {}) {
 
     // Una frase sin síntoma no aporta datos para iniciar una familia de fallas,
     // aunque un clasificador cerrado le asigne una probabilidad alta.
-    if (/^(no funciona|no sirve|esta fallando|tengo un problema|algo no anda|falla algo)[.!?]*$/.test(text)) {
+    if (vagueMessage.test(text)) {
+      if (state.device && activeQuestion && !hazardActive) {
+        message.excludeFromCase = true;
+        return refocusCase(prediction);
+      }
       const question = state.issue ? `Seguimos con ${LABELS[state.issue]} en tu ${state.device || 'equipo'}. ¿Qué ocurre exactamente y qué comprobación pudiste hacer?` : 'Dime qué equipo tienes y qué ocurre exactamente: por ejemplo, si no enciende, no carga o falla la pantalla.';
       return result(question, 'aclaracion', {...prediction, accepted: false}, {suggestions: BASIC_OPTIONS});
     }
@@ -515,7 +580,7 @@ export function createConversation(classifier, config = {}) {
       if (['aclarar_sintoma','menu_falla'].includes(state.pending?.kind)) state.pending = null;
       return result('Puedes escribir a @yinyan_workshop en Instagram y compartir el resumen de lo que ocurre.', 'contacto', prediction, {actions:contact()});
     }
-    const chosen = resolveChoice(text, prediction);
+    const chosen = resolveChoice(originalText, prediction) || (originalText !== text && resolveChoice(text, prediction));
     if (chosen) return chosen;
     if (intent === OUTSIDE_CONTEXT && prediction.accepted && !related && !technicalRequest
       && !(serviceQuery && workshopRequest) && !isShortAnswer(text) && !isDeviceOnly(text)) {
@@ -560,9 +625,10 @@ export function createConversation(classifier, config = {}) {
       return result(`Mencionas varios síntomas. Para no mezclar las pruebas, ¿qué revisamos primero: ${multiple.map(item => LABELS[item]).join(' o ')}?`, 'aclaracion', prediction, { suggestions: multiple.map(item => LABELS[item]) });
     }
 
-    if (explicitChange && prediction.accepted && FAULTS.has(intent) && intent !== 'liquidos') {
+    if (explicitChange && newFault && prediction.accepted && FAULTS.has(intent) && intent !== 'liquidos') {
       caseStart = state.turnCount;
       state.details = {};
+      if (device) state.device = device;
       return beginFault(intent, prediction);
     }
 
@@ -580,8 +646,10 @@ export function createConversation(classifier, config = {}) {
     const slot = !explicitChange && !serviceQuery && handleSlot(text, prediction, contextual);
     if (slot) return slot;
 
-    // Una nueva falla clasificada tiene prioridad sobre el formulario anterior.
-    if (!contextual && prediction.accepted && FAULTS.has(intent) && intent !== state.issue && !isShortAnswer(text)) {
+    // Durante un caso activo, un cambio de intención también requiere un síntoma nuevo en el mensaje.
+    if (!contextual && prediction.accepted && FAULTS.has(intent) && intent !== state.issue && !isShortAnswer(text)
+        && (!state.issue || newFault)) {
+      if (device) state.device = device;
       if (intent === 'liquidos') { state.issue = intent; state.stage = 'orientacion'; state.pending = null; return liquidResponse(prediction); }
       return beginFault(intent, prediction);
     }
@@ -589,18 +657,23 @@ export function createConversation(classifier, config = {}) {
     const contextualFollowup = /^(?:(?:y|ahora)\s+)*(que hago|que sigue|que puedo hacer|sigue igual|continua igual|no funciono|no mejoro|ya lo hice|ya lo probe|no sirvio)[.!?]*$/.test(text);
     if (contextualFollowup && state.issue && QUESTIONS[state.issue]) {
       if (state.pending?.kind === 'diagnostico') {
-        const question = activeQuestions();
-        const activeQuestion = state.pending.index === 1 ? question.first : (typeof question.second === 'function' ? question.second(answerKind(state.details.respuesta_1 || '')) : question.second);
+        const activeQuestion = pendingQuestion(activeQuestions());
         return result(`Seguimos con el problema de ${LABELS[state.issue]} en tu ${state.device}. Para continuar: ${activeQuestion}`, state.issue, prediction, { suggestions: ['Sí', 'No', 'No estoy seguro'] });
       }
       return result(`Si tu ${state.device || 'equipo'} sigue con el problema de ${LABELS[state.issue]} después de las comprobaciones, solicita revisión física. ${pick(activeQuestions().advice, state.turnCount)}`, state.issue, prediction, { actions: contact() });
     }
 
     if (contextual && state.pending?.kind === 'diagnostico') {
-      return result('Seguimos con la misma falla. Dime qué observaste en la última comprobación.', state.issue, prediction, {preserveText: true});
+      return refocusCase(prediction, state.issue);
     }
     if (contextual && state.stage === 'orientacion' && QUESTIONS[state.issue]) {
+      if (state.device && !hazardActive) return refocusCase(prediction, state.issue);
       return result('Si el problema sigue después de las comprobaciones, comparte el resumen con el taller para continuar la revisión.', state.issue, prediction, {actions: contact(), preserveText: true});
+    }
+
+    if (state.device && activeQuestion && !hazardActive && (!serviceQuery || FAULTS.has(intent))) {
+      message.excludeFromCase = true;
+      return refocusCase(prediction, prediction.accepted ? 'aclaracion' : 'desconocida');
     }
 
     if (!prediction.accepted) {
@@ -658,6 +731,15 @@ export function createConversation(classifier, config = {}) {
     ], state.turnCount), intent, prediction, { actions: contact() });
 
     return result('No pude determinar una respuesta adecuada. Cuéntame una falla concreta de tu computadora, celular o consola.', 'desconocida', { ...prediction, accepted: false });
+  }
+
+  function reply(raw, inspectPrediction) {
+    const turn = processTurn(raw, inspectPrediction);
+    const next = turn.next();
+    if (next.done) return next.value;
+    return Promise.resolve().then(() => config.prepareText(next.value))
+      .catch(() => null)
+      .then(prepared => turn.next(prepared).value);
   }
 
   function liquidResponse(prediction = {}) {

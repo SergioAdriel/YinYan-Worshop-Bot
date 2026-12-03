@@ -27,7 +27,6 @@ REPORTS = ROOT / "reports"
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 MAIN_PAGES = 7
-CUTOFF = "1 de diciembre de 2026"
 BLUE = colors.HexColor("#27382f")
 GREEN = colors.HexColor("#315340")
 MUTED = colors.HexColor("#647265")
@@ -168,13 +167,25 @@ def build_sections(experiment, team, notebook):
         "El total general supera 200, pero ese total no sustituye el mínimo de cada categoría."
         if missing else f"Todas las categorías alcanzan el mínimo de {minimum} ejemplos por intención."
     )
+    final = experiment.get('final_evaluation')
+    final_text = 'La evaluación final sigue pendiente para esta jornada.'
+    if final:
+        metrics = final['metrics']
+        final_text = (f"Prueba final reservada y ejecutada localmente: {final['correct']}/{final['total']} aciertos, "
+                      f"accuracy {percent(metrics['accuracy'])}, precisión macro {percent(metrics['precision_macro'])}, "
+                      f"recall macro {percent(metrics['recall_macro'])} y F1 macro {percent(metrics['f1_macro'])}.")
+        if final['sources'].get('sintetica_codex') == final['total']:
+            final_text += ' Las consultas son sintéticas y fueron preparadas con Codex. El resultado mide el clasificador en este conjunto reservado.'
+        outside = metrics.get('per_class', {}).get('fuera_contexto')
+        if outside and not outside['recall']:
+            final_text += f" En fuera_contexto, el clasificador acertó 0/{int(outside['support'])}; las reglas de alcance se evalúan por separado en el chat."
     return [
         ("1. Problema, objetivo y organización", [
             "YinYan Workshop es un prototipo de soporte técnico informático, correspondiente a la opción B. Su objetivo es interpretar consultas sobre computadoras, celulares y consolas, formular preguntas breves y ofrecer comprobaciones externas o derivación al taller.",
             "El alcance comprende fallas de encendido, carga, temperatura, rendimiento, conexión, pantalla, sonido, almacenamiento, software, controles y líquidos, además de saludo, despedida, ayuda, presupuesto y contacto. No confirma componentes dañados ni promete reparaciones, precios o citas.",
             f"El equipo está integrado por Erick Mendoza Mendoza y Daniel Gibran Luciano Tellez, responsables de construir y revisar el dataset; {primary}, desarrollador principal del chatbot, el gestor y la interfaz; y Raynier Jetsahe Torres Flores, responsable de integración, entrenamiento, comparación y verificación. Esta distribución corresponde a la indicada por el equipo; la bitácora conserva las aportaciones y ejecuciones verificables sin asignar cantidades históricas individuales.",
             "La aplicación separa clasificación supervisada, gestor de diálogo e interfaz. El aprendizaje consiste en ajustar TF-IDF y el clasificador a ejemplos etiquetados; las respuestas provienen de plantillas.",
-            "La base de datos inicial y sus quince cortes acumulativos son sintéticos y conservan su procedencia. Los entrenamientos nuevos son jornadas ejecutadas realmente: cada una registra su fecha, responsable, versión de datos y resultados. La revisión del 1 de diciembre es un prototipo funcional; la entrega final está prevista para el 4 de diciembre de 2026.",
+            "La base inicial y sus quince cortes acumulativos son sintéticos. Cada jornada de entrenamiento registra su fecha, responsable, versión de datos y resultados. La entrega final está prevista para el 4 de diciembre de 2026.",
             "La herramienta local utiliza Node.js o Python en 127.0.0.1 para revisar ejemplos, entrenar y conservar consultas. La exportación pública de dist/ ejecuta el clasificador y el diálogo dentro del navegador, sin API ni acceso al historial del equipo. scripts/build.mjs prepara esta web para alojamiento estático. Las conversaciones públicas permanecen en memoria durante la sesión.",
         ]),
         ("2. Dataset, intenciones y procedencia", [
@@ -189,23 +200,23 @@ def build_sections(experiment, team, notebook):
             "TF-IDF representa unigramas y bigramas, con frecuencia sublineal, IDF suavizado y normalización L2. El vocabulario y el IDF se aprenden exclusivamente con cada partición de entrenamiento. Python y JavaScript comparten las decisiones de preparación e inferencia, verificadas mediante pruebas de paridad.",
             "Se comparan Multinomial Naive Bayes (alpha=0.25), regresión logística (C=8, max_iter=2000) y Random Forest (48 árboles, semilla 42) con los mismos ejemplos y TF-IDF. Se utilizan cinco pliegues estratificados con mezcla y semilla 42. El vectorizador se ajusta dentro de cada pliegue y el F1 macro promedio identifica al ganador de validación.",
             cv_text + f". El ganador de validación es {MODEL_NAMES[winner]}. La versión documentada contiene {MODEL_NAMES[active]}, UUID {experiment.get('version_id', 'base de referencia')}. Random Forest se conserva para inspeccionar rutas, condiciones TF-IDF y probabilidades de hojas. Esta elección educativa no implica mayor rendimiento: la regresión logística obtiene mejor F1 en esta jornada. Cada jornada conserva modelos, vectorizadores, parámetros, métricas y matrices. La activación es explícita y valida sus artefactos.",
-            "La comparación por validación utiliza únicamente particiones del entrenamiento; Random Forest se conserva por su inspección educativa. El benchmark de 80 mensajes ya fue observado durante el desarrollo del proyecto. Sus cifras actuales son de evaluación de desarrollo; para una afirmación final independiente hace falta reservar una prueba nueva y no ajustarse a sus errores.",
+            f"La validación usa particiones del entrenamiento. El benchmark de {counts['test']} consultas se usa para describir el desempeño de desarrollo. La prueba final se abre cuando ya están congelados la versión y sus parámetros.",
             f"La curva de la base va de {curve_start['total_examples']} ejemplos y {curve_start['correct']}/{curve_start['total']} aciertos en la etapa inicial a {curve_end['total_examples']} ejemplos y {curve_end['correct']}/{curve_end['total']} en la etapa 15. Cada etapa ajusta un modelo real con los ejemplos acumulados; no se agregan errores aleatorios ni se fija un porcentaje de éxito.",
         ]),
         ("4. Resultados de la versión actual", [
             "Las cuatro métricas se calculan sobre la categoría más probable de cada consulta: accuracy, precision macro, recall macro y F1 macro. Los promedios macro asignan el mismo peso a cada intención. La tabla compara los algoritmos ajustados con el corpus actual.",
             f"El modelo activo es {MODEL_NAMES[active]}; el ganador por F1 macro de validación es {MODEL_NAMES[winner]}. El porcentaje de esta tabla mide clasificación, no calidad de reparación ni probabilidad de diagnóstico físico correcto.",
-            f"El modelo activo acierta {experiment['models'][active]['correct']}/{experiment['models'][active]['total']} etiquetas. Su F1 macro de validación ({percent(cv[active]['f1_macro_mean'])}) es mucho menor que el F1 del conjunto de evaluación ({percent(experiment['models'][active]['f1_macro'])}). La menor cantidad de entrenamiento por pliegue y diferencias de dificultad o estilo entre particiones sintéticas pueden contribuir a la brecha; esta observación no demuestra su causa. Se necesita una prueba nueva de origen independiente para valorar generalización.",
+            f"En desarrollo, el Random Forest acierta {experiment['models'][active]['correct']}/{experiment['models'][active]['total']} etiquetas. Su F1 macro es {percent(cv[active]['f1_macro_mean'])} en validación cruzada y {percent(experiment['models'][active]['f1_macro'])} en el benchmark.",
             f"Con confianza mínima 0.24, margen 0.045 y cobertura léxica 0.20, el modelo activo acepta directamente {acceptance['accepted']}/{acceptance['total']} consultas. Entre las aceptadas acierta {acceptance['correct_accepted']}. En el resto puede pedir aclaración. Cobertura de aceptación y accuracy global son medidas diferentes: se cuenta una categoría más probable incluso cuando se rechaza para conversar.",
             "Las matrices usan etiqueta real en filas y predicción en columnas. Las celdas fuera de la diagonal muestran confusiones; sus imágenes originales y valores están disponibles en reports/ y en el notebook para ampliarlos. La variación de los resultados al agregar ejemplos no garantiza una mejora con usuarios reales.",
         ]),
         ("5. Diálogo, interfaz y colaboración local", [
             "El flujo recibe el mensaje, prepara el texto, clasifica la intención, consulta el estado, selecciona una respuesta y actualiza el contexto. El estado conserva dispositivo, falla, pregunta pendiente y respuestas previas. Una respuesta como «sí» completa la comprobación pendiente y modifica la orientación posterior.",
-            "El gestor sostiene al menos tres turnos relacionados. Pregunta datos faltantes, conserva el dispositivo cuando una frase técnica no se clasifica y distingue un reinicio del equipo de un parpadeo de pantalla mediante opciones guiadas. Tras intentos sin aclarar ofrece contacto, evitando repetir indefinidamente el mismo mensaje.",
+            "El gestor conserva el equipo y la falla después de dar orientación. Los mensajes ambiguos o ajenos al caso retoman una pregunta sobre la falla identificada. Una falla nueva descrita por el usuario puede abrir otro diagnóstico. Las opciones guiadas distinguen un reinicio del equipo de un parpadeo de pantalla.",
             "Las frases desconocidas, ambiguas o con baja confianza provocan aclaraciones o una explicación del alcance. Las opciones elegidas se registran como decisión del usuario; no se cuentan como aciertos del clasificador. Nueva consulta elimina el contexto. Las alertas de líquido o batería dañada priorizan detener el uso y acudir a revisión.",
-            "La interfaz se organiza en Chat, Consultas y Entrenar. En Consultas se revisa el texto completo y su categoría antes de aprobar un ejemplo. El botón de entrenamiento usa la base y los ejemplos activos; después se selecciona el modelo personalizado para probarlo. Consultar y entrenar son operaciones distintas.",
-            "Cada consulta y ejemplo se guarda en data/team/alumno-a/ o data/team/alumno-b/, con identificador, autor, fecha UTC asignada por el servidor y zona America/Mexico_City. La página muestra fecha y hora locales. Una revisión enlaza a su consulta con source_query_id; retirar un ejemplo añade un registro y conserva la conversación.",
-            "Al iniciar un turno, recibir-aportes.cmd ejecuta pull. Al terminar, subir-aportes.cmd confirma data/team/ y hace push. El compañero recibe las fechas originales. El código y la bitácora viajan por Git; los modelos personales quedan en data/local/ y se reentrenan en cada computadora. El selector A/B identifica aportaciones, pero no autentica usuarios.",
+            "La interfaz se organiza en Chat, Consultas, Ejemplos y entrenar, Jornadas y Progreso. Se revisa el texto y su etiqueta antes de entrenar. La nueva jornada puede probarse antes de activarla.",
+            "data/team/ guarda consultas, ejemplos y revisiones con identificador, responsable y fecha UTC. La página muestra la hora de Ciudad de México. data/training/ conserva instantáneas, modelos y resultados. El selector atribuye los registros a un responsable.",
+            "El arranque normal y la evaluación de entrega usan TF-IDF y Random Forest en local. La preparación con OpenAI se habilita únicamente con la opción explícita de arranque y queda fuera de estas métricas.",
         ]),
         ("6. Pruebas funcionales y errores observados", [
             functional,
@@ -214,10 +225,10 @@ def build_sections(experiment, team, notebook):
         ]),
         ("7. Conclusiones, pendientes y reproducción", [
             "El prototipo integra un clasificador supervisado propio, un proceso de preparación reproducible, contexto conversacional y una interfaz local que permite revisión humana y entrenamiento colaborativo. La comparación actual de tres algoritmos y sus métricas permite explicar sus diferencias sin confundirlas con las de versiones anteriores.",
-            minimum_text + " El trabajo posterior consiste en incorporar datos, revisar, aprobar, entrenar, evaluar y guardar una jornada. El panel muestra el déficit por intención y el estado de los requisitos. La revisión humana de diversidad, el enlace del repositorio y la defensa de todos los integrantes deben acompañar la entrega final.",
-            "Los resultados provienen de datos pequeños y sintéticos. Persisten límites ante jerga, negación compleja, paráfrasis poco cubiertas y dos fallas simultáneas. La confianza no está calibrada para afirmar certeza de diagnóstico. La evaluación ya consultada debe complementarse con una prueba nueva reservada para la entrega final.",
-            "Para reproducir: instalar requirements-lock.txt; iniciar.cmd abre el servidor. El botón Entrenar modelo crea una jornada; su activación es un paso posterior. reproducir-notebook.cmd y generar-reporte.cmd actualizan los documentos; --version permite seleccionar una jornada congelada. La prueba final preparada en data/final-test.csv debe contener al menos 50 consultas nuevas y mantenerse reservada; no se usa al entrenar ni para seleccionar modelos.",
-            f"El notebook notebooks/experimentacion.ipynb registra {notebook['executed_cells']}/{notebook['code_cells']} celdas de código ejecutadas, {notebook['png_outputs']} salidas PNG y {notebook['error_outputs']} errores de ejecución. Su contenido, dependencias y resultados deben acompañar el mismo corpus de esta revisión. Las cifras no afirman una nueva prueba en Chrome.",
+            minimum_text + " Quedan por confirmar la revisión humana de los datos sintéticos, la entrega de la URL al docente y la defensa del equipo.",
+            final_text,
+            "iniciar.cmd abre el servidor local. reproducir-notebook.cmd y generar-reporte.cmd actualizan los documentos de la jornada activa. La prueba final y su recibo se conservan con la versión evaluada.",
+            f"El notebook registra {notebook['executed_cells']}/{notebook['code_cells']} celdas ejecutadas, {notebook['png_outputs']} salidas PNG y {notebook['error_outputs']} errores de ejecución.",
         ]),
     ]
 
@@ -256,6 +267,7 @@ def main():
     experiment = build_current_experiment(write_outputs=True, version_id=args.version)
     metrics_path = REPORTS / "current-experiment.json"
     team = json.loads((DOCS / "equipo.json").read_text(encoding="utf-8-sig"))
+    cutoff = team['fecha']
     notebook = notebook_evidence()
     labels = experiment["labels"]
     train = experiment["counts"]["per_intent"]
@@ -269,7 +281,7 @@ def main():
     members = "; ".join(team.get("integrantes", [])) or "Por completar"
     cover = [Spacer(1, .9 * cm), para("YINYAN\nWORKSHOP", "CoverTitle"), Spacer(1, .3 * cm),
              para("Prototipo funcional de chatbot inteligente", "Heading"),
-             para("Revisi?n al 1 de diciembre de 2026", "Subheading"),
+             para(f"Revisión al {cutoff}", "Subheading"),
              para(team["asignatura"]), para("Opción B · Aprendizaje supervisado · Aplicación local"),
              Spacer(1, .6 * cm), para("Desarrollador principal: " + primary)]
     cover_fields = [("Integrantes declarados", members)]
@@ -277,15 +289,13 @@ def main():
         value = team.get(key, "").strip()
         if value and "completar" not in value.lower() and "pendiente" not in value.lower():
             cover_fields.append((field, value))
-    cover_fields.extend([("Docente", team["docente"]), ("Fecha de corte", CUTOFF), ("Entrega final prevista", '4 de diciembre de 2026')])
+    cover_fields.extend([("Docente", team["docente"]), ("Fecha de corte", cutoff), ("Entrega final prevista", '4 de diciembre de 2026')])
     for name, value in cover_fields:
         cover.append(para(f"{name}: {value}"))
-    cover.extend([Spacer(1, .6 * cm), para("Quince etapas acumulativas de práctica sobre datos sintéticos; las nuevas aportaciones se registran con su hora real.", "Small"),
-                  para("Portada y referencias fuera del límite de ocho cuartillas principales. Este reporte contiene siete páginas principales. Los campos pendientes deben completarse con información real del equipo.", "Small")])
+    cover.extend([Spacer(1, .6 * cm), para("Este reporte contiene siete páginas principales, además de portada y referencias.", "Small")])
     story = [KeepInFrame(width, height, cover, mode="shrink"), PageBreak()]
-    markdown = ["# " + team["proyecto"], "", "Fecha de corte: " + CUTOFF,
-                "Desarrollador principal: " + primary, "Docente: " + team["docente"],
-                "Integrantes declarados: " + members, "", "Siete páginas principales; portada y referencias separadas.", ""]
+    markdown = ["# " + team["proyecto"], "", "Desarrollador principal: " + primary,
+                *[f"{name}: {value}" for name, value in cover_fields], "", "Siete páginas principales, además de portada y referencias.", ""]
     for index, (heading, paragraphs) in enumerate(sections):
         body = [para(heading, "Heading")]
         markdown.extend(["## " + heading, "", *[text + "\n" for text in paragraphs]])
@@ -354,7 +364,7 @@ def main():
     finally:
         temporary.unlink(missing_ok=True)
     atomic_text(DOCS / "reporte-tecnico.md", "\n".join(markdown))
-    verification = {"pdf": "docs/reporte-tecnico.pdf", "cutoff_date": "2026-12-01",
+    verification = {"pdf": "docs/reporte-tecnico.pdf", "cutoff_date": team['fecha_corte'],
                     "pages": pages, "main_content_pages": MAIN_PAGES, "cover_pages": 1, "reference_pages": 1,
                     "metrics_path": "reports/current-experiment.json", "metrics_sha256": sha256(metrics_path.read_bytes()).hexdigest(),
                     "active_model": experiment["active_model"], "cv_winner": experiment["cv_winner"],
@@ -363,7 +373,8 @@ def main():
                     "team_information_pending": any("completar" in str(value).lower() or "pendiente" in str(value).lower() for value in team.values()),
                     "version_id": experiment.get('version_id'), "dataset_version": experiment.get('dataset_version'),
                     "provenance_note": "Base sintética identificada; jornadas posteriores con hora real y versiones conservadas.",
-                    "test_is_development_evaluation": True}
+                    "test_is_development_evaluation": True,
+                    "final_evaluation": experiment.get('final_evaluation')}
     atomic_text(DOCS / "pdf-verification.json", json.dumps(verification, ensure_ascii=False, indent=2) + "\n")
     from src.delivery_verification import verify_delivery
     verify_delivery()

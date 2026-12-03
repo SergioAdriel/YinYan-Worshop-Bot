@@ -11,6 +11,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, 'reports');
 const workspace = await mkdtemp(join(tmpdir(), 'yinyan-workflow-qa-'));
 const dataDirectory = join(workspace, 'student-data');
+const finalTest = join(workspace, 'final-test.csv');
 const profile = join(workspace, 'chrome-profile');
 const browserPath = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const cdpPort = Number(process.env.YINYAN_QA_CDP_PORT || 9241);
@@ -94,9 +95,10 @@ function localRequest(url) {
 
 try {
   await mkdir(output, {recursive: true});
+  await writeFile(finalTest, 'text,intent\n');
   server = spawn(process.execPath, [resolve(root, 'scripts/serve.mjs')], {
     cwd: root, windowsHide: true, stdio: 'pipe',
-    env: {...process.env, PORT: String(serverPort), YINYAN_DATA_DIR: dataDirectory},
+    env: {...process.env, PORT: String(serverPort), YINYAN_DATA_DIR: dataDirectory, YINYAN_FINAL_TEST_FILE: finalTest, YINYAN_ENABLE_OPENAI: '0'},
   });
   server.stdout.on('data', data => {serverLog += data;});
   server.stderr.on('data', data => {serverLog += data;});
@@ -159,10 +161,13 @@ try {
     await waitUntil(()=>evaluate(`document.getElementById('train-button').disabled === false`));
     return training;
   }
-  await check('La interfaz muestra avance, cuatro responsables y cinco secciones',async()=>{
+  await check('La interfaz muestra los datos académicos, cuatro responsables y cinco secciones',async()=>{
     assert.equal(await evaluate(`document.querySelectorAll('[data-view]').length`),5);
     assert.equal(await evaluate(`document.querySelectorAll('#active-author option').length`),4);
-    assert.match(await evaluate(`document.querySelector('.prototype-heading').textContent`),/18 DE NOVIEMBRE DE 2026/);
+    const team = await readApi('/api/team');
+    const heading = await evaluate(`document.querySelector('.prototype-heading').textContent`);
+    assert.ok(heading.toLocaleLowerCase('es-MX').includes(team.institucion.toLocaleLowerCase('es-MX')));
+    assert.ok(heading.includes(team.grupo));
     assert.equal(await evaluate(`document.getElementById('message-input').disabled`),false);
     assert.equal(await evaluate(`Boolean(document.querySelector('#export-examples,#import-file'))`),false);
   });
@@ -241,7 +246,8 @@ try {
     });
     await click('#refresh-progress');
     await waitUntil(()=>evaluate(`[...document.querySelectorAll('#progress-intents tr')].some(row => row.cells[0].textContent === 'Fuera de contexto')`));
-    assert.equal(progress.missing_examples_total,79); assert.equal(progress.final_test_size,0);
+    assert.equal(progress.missing_examples_total,progress.per_intent.length*20-progress.counts.approved);
+    assert.equal(progress.final_test_size,0);
     assert.ok(progress.rubric.some(row=>row.status==='Pendiente de datos'));
     assert.equal(await evaluate(`document.querySelectorAll('#rubric-status .rubric-row').length > 0`),true);
   });

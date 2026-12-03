@@ -74,11 +74,13 @@ def clean_intent(value):
     return value
 
 
-def clean_example(row):
+def clean_example(row, *, stored=False):
     if not isinstance(row, dict):
         raise ApiError('Cada ejemplo debe ser un objeto.')
+    author = row.get('author')
+    author = 'system' if stored and author == 'system' and row.get('source') == 'synthetic' else clean_author(author)
     return {'text': clean_text(row.get('text')), 'intent': clean_intent(row.get('intent')),
-            'author': clean_author(row.get('author'))}
+            'author': author}
 
 
 class TeamStore:
@@ -140,7 +142,8 @@ class TeamStore:
 
     def records(self, kind):
         rows = []
-        for author in sorted(AUTHORS):
+        authors = AUTHORS | {'system'} if kind in ('examples', 'events') else AUTHORS
+        for author in sorted(authors):
             folder = self.folder / author / kind
             if not folder.exists():
                 continue
@@ -198,7 +201,7 @@ class TeamStore:
 
     @staticmethod
     def materialize(original, events):
-        cleaned = clean_example(original)
+        cleaned = clean_example(original, stored=True)
         row = {'id': original['id'], **cleaned, 'created_at': original.get('created_at'),
                'timezone': TIMEZONE, 'timestamp_kind': original.get('timestamp_kind') or 'unknown',
                'source': original.get('source') or 'manual'}

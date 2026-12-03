@@ -123,11 +123,13 @@ for (const day of ['08', '15']) {
     assert.doesNotMatch(normalized(response.text), /te recomiendo comprar/);
   });
 
-  test(`Día ${day}: una opción ofrecida tras un rechazo durante diagnóstico se puede seleccionar`, () => {
+  test(`Día ${day}: un rechazo vuelve a la pregunta pendiente y permite señalar otra falla`, () => {
     const chat = chatFor(day);
     chat.reply('Mi celular no carga');
     const unknown = chat.reply('zarbuk nodal');
-    assert.ok(unknown.suggestions.includes('Falla la pantalla'));
+    assert.match(unknown.text, /celular.*indicador de carga/);
+    assert.deepEqual(unknown.suggestions, ['Sí', 'No', 'No estoy seguro']);
+    assert.equal(unknown.context.stage, 'pregunta_1');
     const choice = chat.reply('Falla la pantalla');
     assert.equal(choice.context.device, 'celular');
     assert.equal(choice.context.issue, 'pantalla');
@@ -177,6 +179,50 @@ test('Dos rechazos consecutivos ofrecen una salida útil sin atribuir una falla 
   assert.ok(second.suggestions.length >= 2);
   assert.ok(hasContact(second));
   assert.equal(second.context.issue, null);
+});
+
+test('El caso de pantalla del celular se conserva después de la orientación y de mensajes ajenos a la falla', () => {
+  const read = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'));
+  const {active_id} = read('../data/training/active.json');
+  const classifier = createClassifier(read(`../data/training/runs/${active_id}/model.json`));
+  const chat = createConversation(classifier, {concise: true});
+  const history = ['la pantalla de mi celular se apago', 'esta negra', 'despues de un golpe'];
+  for (const message of history) chat.reply(message);
+  const details = {...chat.state.details};
+  const followups = ['No parece que sea el brillo', 'no', 'no'];
+  for (const message of [...followups, 'papaya', 'papaya}', '¿Cómo preparo una pizza?']) {
+    const response = chat.reply(message);
+    assert.deepEqual(response.context, {device:'celular', issue:'pantalla', stage:'orientacion'}, message);
+    assert.match(response.text, /pantalla.*celular.*¿/, message);
+    assert.deepEqual(chat.state.details, details);
+  }
+
+  const user = 'Sigue la pantalla negra';
+  const reply = chat.reply(user, (prediction, thresholds, contextual) => {
+    assert.equal(contextual, true);
+    assert.deepEqual(prediction.tokens, classifier.tokenize([...history, ...followups, user].join('\n')));
+  });
+  assert.equal(reply.intent, 'pantalla');
+  assert.match(chat.getSummary(), /despues de un golpe/);
+});
+
+test('Solo un nuevo síntoma descrito permite que otra clasificación tome el caso', () => {
+  const classifier = {predict(text) {
+    const intent = text.includes('no carga') ? 'carga' : text.includes('no enciende') ? 'encendido' : text.includes('pantalla') ? 'pantalla' : 'sonido';
+    return {intent, accepted:true};
+  }};
+  const chat = createConversation(classifier, {concise:true});
+  chat.reply('La pantalla de mi celular está negra');
+  const unclear = chat.reply('Tengo otra duda');
+  assert.equal(unclear.intent, 'aclaracion');
+  assert.equal(unclear.context.issue, 'pantalla');
+  assert.match(unclear.text, /pantalla.*celular/);
+  const newSymptom = chat.reply('Ahora mi celular no carga');
+  assert.deepEqual(newSymptom.context, {device:'celular', issue:'carga', stage:'pregunta_1'});
+  chat.reply('No');
+  const newDevice = chat.reply('Mi laptop no enciende');
+  assert.deepEqual(newDevice.context, {device:'computadora', issue:'encendido', stage:'pregunta_1'});
+  assert.deepEqual(chat.state.details, {descripcion:'Mi laptop no enciende'});
 });
 
 test('Nueva conversación borra los intentos de recuperación anteriores', () => {

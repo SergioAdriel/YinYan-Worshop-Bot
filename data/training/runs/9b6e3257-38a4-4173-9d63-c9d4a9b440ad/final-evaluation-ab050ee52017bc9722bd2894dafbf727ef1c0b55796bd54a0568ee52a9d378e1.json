@@ -1,0 +1,797 @@
+{
+  "run_id": "9b6e3257-38a4-4173-9d63-c9d4a9b440ad",
+  "dataset_sha256": "71ee97fdc880f29b51d34d0797a2c94bd838c529ed05c8b256430b4e83be1593",
+  "dataset_canonical_sha256": "ab050ee52017bc9722bd2894dafbf727ef1c0b55796bd54a0568ee52a9d378e1",
+  "evaluated_at": "2026-12-03T22:30:54.872Z",
+  "author": "system",
+  "scope": "Evaluación final explícita; no usada en selección ni entrenamiento.",
+  "metrics": {
+    "accuracy": 0.7450980392156863,
+    "precision_macro": 0.7921568627450981,
+    "recall_macro": 0.7450980392156863,
+    "f1_macro": 0.7345004668534081,
+    "confusion_matrix": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    ],
+    "per_class": {
+      "almacenamiento": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "ayuda": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1-score": 0.75,
+        "support": 3.0
+      },
+      "carga": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1-score": 0.75,
+        "support": 3.0
+      },
+      "conexion": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 3.0
+      },
+      "contacto": {
+        "precision": 0.16666666666666666,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.2222222222222222,
+        "support": 3.0
+      },
+      "controles": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1-score": 0.8571428571428571,
+        "support": 3.0
+      },
+      "despedida": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 3.0
+      },
+      "encendido": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 3.0
+      },
+      "fuera_contexto": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "liquidos": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "pantalla": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1-score": 0.75,
+        "support": 3.0
+      },
+      "presupuesto": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.5,
+        "support": 3.0
+      },
+      "rendimiento": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "saludo": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 3.0
+      },
+      "software": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 3.0
+      },
+      "sonido": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 3.0
+      },
+      "temperatura": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1-score": 0.8571428571428571,
+        "support": 3.0
+      },
+      "accuracy": 0.7450980392156863,
+      "macro avg": {
+        "precision": 0.7921568627450981,
+        "recall": 0.7450980392156863,
+        "f1-score": 0.7345004668534081,
+        "support": 51.0
+      },
+      "weighted avg": {
+        "precision": 0.792156862745098,
+        "recall": 0.7450980392156863,
+        "f1-score": 0.734500466853408,
+        "support": 51.0
+      }
+    }
+  },
+  "total": 51,
+  "sources": {
+    "sintetica_codex": 51
+  },
+  "predictions": [
+    {
+      "text": "Buenos días, qué gusto encontrarles por aquí.",
+      "expected": "saludo",
+      "predicted": "contacto"
+    },
+    {
+      "text": "Hola, buen día al equipo de YinYan.",
+      "expected": "saludo",
+      "predicted": "saludo"
+    },
+    {
+      "text": "Qué onda, paso primero a saludarlos.",
+      "expected": "saludo",
+      "predicted": "saludo"
+    },
+    {
+      "text": "Me despido por ahora, que les vaya muy bien.",
+      "expected": "despedida",
+      "predicted": "contacto"
+    },
+    {
+      "text": "Ya me retiro, gracias por el rato y hasta luego.",
+      "expected": "despedida",
+      "predicted": "despedida"
+    },
+    {
+      "text": "Eso es todo de mi parte, nos vemos mañana.",
+      "expected": "despedida",
+      "predicted": "despedida"
+    },
+    {
+      "text": "¿Me explicas qué fallas sabe atender este chat?",
+      "expected": "ayuda",
+      "predicted": "ayuda"
+    },
+    {
+      "text": "Es mi primera vez aquí, ¿cómo uso el asistente?",
+      "expected": "ayuda",
+      "predicted": "ayuda"
+    },
+    {
+      "text": "¿Qué clase de orientación puedo pedirle al bot?",
+      "expected": "ayuda",
+      "predicted": "ayuda"
+    },
+    {
+      "text": "Pulso encendido en la portátil y no reacciona ni el indicador.",
+      "expected": "encendido",
+      "predicted": "encendido"
+    },
+    {
+      "text": "La consola se quedó apagada y el botón ya no logra arrancarla.",
+      "expected": "encendido",
+      "predicted": "controles"
+    },
+    {
+      "text": "Mi teléfono no prende ni vibra cuando mantengo presionado el botón.",
+      "expected": "encendido",
+      "predicted": "encendido"
+    },
+    {
+      "text": "La tableta marca que está conectada, pero el porcentaje de batería no sube.",
+      "expected": "carga",
+      "predicted": "carga"
+    },
+    {
+      "text": "El teléfono solo carga si dejo el cable inclinado hacia arriba.",
+      "expected": "carga",
+      "predicted": "carga"
+    },
+    {
+      "text": "Cada vez que conecto la laptop aparece el icono de carga y se quita al instante.",
+      "expected": "carga",
+      "predicted": "carga"
+    },
+    {
+      "text": "Aunque no esté jugando, la consola se calienta tanto que la carcasa quema al tocarla.",
+      "expected": "temperatura",
+      "predicted": "temperatura"
+    },
+    {
+      "text": "A los quince minutos de videollamada la laptop está hirviendo por las rejillas.",
+      "expected": "temperatura",
+      "predicted": "temperatura"
+    },
+    {
+      "text": "Mi celular empieza a calentarse mucho cuando uso la cámara y sale un aviso térmico.",
+      "expected": "temperatura",
+      "predicted": "temperatura"
+    },
+    {
+      "text": "En mi computadora pasan varios segundos entre pulsar una tecla y ver la letra.",
+      "expected": "rendimiento",
+      "predicted": "rendimiento"
+    },
+    {
+      "text": "Abrir el explorador de archivos en la portátil tarda muchísimo, aunque al final sí abre.",
+      "expected": "rendimiento",
+      "predicted": "rendimiento"
+    },
+    {
+      "text": "La consola responde muy lento hasta para moverme por los menús.",
+      "expected": "rendimiento",
+      "predicted": "rendimiento"
+    },
+    {
+      "text": "El teléfono encuentra la red de casa, pero el Wi-Fi se desconecta a cada rato.",
+      "expected": "conexion",
+      "predicted": "conexion"
+    },
+    {
+      "text": "En la laptop se queda cargando cualquier página; los demás equipos sí tienen internet.",
+      "expected": "conexion",
+      "predicted": "carga"
+    },
+    {
+      "text": "La consola dice que no hay acceso a internet aunque reconoce el cable de red.",
+      "expected": "conexion",
+      "predicted": "conexion"
+    },
+    {
+      "text": "El celular sigue vibrando, pero después de la caída no se ve nada en la pantalla.",
+      "expected": "pantalla",
+      "predicted": "pantalla"
+    },
+    {
+      "text": "Al prender la computadora aparecen franjas verdes sobre toda la imagen.",
+      "expected": "pantalla",
+      "predicted": "pantalla"
+    },
+    {
+      "text": "La pantalla de la tableta muestra imagen normal, pero el lado derecho ya no detecta el toque.",
+      "expected": "pantalla",
+      "predicted": "pantalla"
+    },
+    {
+      "text": "En el teléfono el video sí avanza, pero no sale audio por la bocina.",
+      "expected": "sonido",
+      "predicted": "sonido"
+    },
+    {
+      "text": "Las bocinas de la laptop empezaron a crujir con cualquier canción.",
+      "expected": "sonido",
+      "predicted": "sonido"
+    },
+    {
+      "text": "Tengo imagen por HDMI en la consola; el volumen está al máximo y no se oye nada.",
+      "expected": "sonido",
+      "predicted": "pantalla"
+    },
+    {
+      "text": "La computadora avisa que el disco está lleno y no me deja guardar archivos nuevos.",
+      "expected": "almacenamiento",
+      "predicted": "almacenamiento"
+    },
+    {
+      "text": "La laptop dejó de mostrar mi disco externo en la lista de unidades.",
+      "expected": "almacenamiento",
+      "predicted": "almacenamiento"
+    },
+    {
+      "text": "La tableta ya no reconoce la tarjeta microSD donde guardaba mis archivos.",
+      "expected": "almacenamiento",
+      "predicted": "almacenamiento"
+    },
+    {
+      "text": "Desde la actualización, la aplicación de notas se cierra cada vez que la abro.",
+      "expected": "software",
+      "predicted": "software"
+    },
+    {
+      "text": "La computadora muestra un error de Windows al instalar la actualización del sistema.",
+      "expected": "software",
+      "predicted": "software"
+    },
+    {
+      "text": "El juego de la consola se queda congelado en el mismo aviso y vuelve al menú.",
+      "expected": "software",
+      "predicted": "temperatura"
+    },
+    {
+      "text": "El personaje camina solo aunque no toque la palanca del mando de la consola.",
+      "expected": "controles",
+      "predicted": "controles"
+    },
+    {
+      "text": "El control se enlaza con el Xbox, pero el botón de salto no responde.",
+      "expected": "controles",
+      "predicted": "controles"
+    },
+    {
+      "text": "El gatillo izquierdo de mi control se atora y tengo que soltarlo dos veces.",
+      "expected": "controles",
+      "predicted": "controles"
+    },
+    {
+      "text": "Se me volcó una taza de té encima del teclado de la laptop.",
+      "expected": "liquidos",
+      "predicted": "liquidos"
+    },
+    {
+      "text": "Mi celular se cayó en una cubeta y le entró agua por el puerto.",
+      "expected": "liquidos",
+      "predicted": "liquidos"
+    },
+    {
+      "text": "Cayó jugo por las rejillas de la consola mientras estaba en la mesa.",
+      "expected": "liquidos",
+      "predicted": "liquidos"
+    },
+    {
+      "text": "¿En cuánto sale la revisión inicial de una consola como la mía?",
+      "expected": "presupuesto",
+      "predicted": "presupuesto"
+    },
+    {
+      "text": "Quisiera una cotización aproximada para cambiar la pantalla de la tableta.",
+      "expected": "presupuesto",
+      "predicted": "pantalla"
+    },
+    {
+      "text": "¿Me pueden decir cuánto cobrarían por revisar el puerto de carga?",
+      "expected": "presupuesto",
+      "predicted": "carga"
+    },
+    {
+      "text": "¿Por dónde puedo escribirle a alguien del taller para hablar de mi reparación?",
+      "expected": "contacto",
+      "predicted": "ayuda"
+    },
+    {
+      "text": "¿Me indican la sucursal donde reciben equipos y hasta qué hora puedo pasar?",
+      "expected": "contacto",
+      "predicted": "ayuda"
+    },
+    {
+      "text": "Quiero mandarles fotos por mensaje directo, ¿cómo encuentro su perfil?",
+      "expected": "contacto",
+      "predicted": "contacto"
+    },
+    {
+      "text": "¿Cómo preparo una sopa de tortilla con los ingredientes de mi alacena?",
+      "expected": "fuera_contexto",
+      "predicted": "contacto"
+    },
+    {
+      "text": "¿Qué fechas recomiendan para viajar a la playa sin tanta gente?",
+      "expected": "fuera_contexto",
+      "predicted": "contacto"
+    },
+    {
+      "text": "¿Me explicas la diferencia entre un eclipse solar y uno lunar?",
+      "expected": "fuera_contexto",
+      "predicted": "contacto"
+    }
+  ],
+  "errors": [
+    {
+      "text": "Buenos días, qué gusto encontrarles por aquí.",
+      "expected": "saludo",
+      "predicted": "contacto",
+      "interpretation": "Una fórmula de saludo coloquial no siempre comparte los términos más frecuentes del entrenamiento. Resultado observado: contacto; etiqueta esperada: saludo."
+    },
+    {
+      "text": "Me despido por ahora, que les vaya muy bien.",
+      "expected": "despedida",
+      "predicted": "contacto",
+      "interpretation": "Un cierre indirecto sin fórmulas habituales puede carecer de las señales léxicas aprendidas. Resultado observado: contacto; etiqueta esperada: despedida."
+    },
+    {
+      "text": "La consola se quedó apagada y el botón ya no logra arrancarla.",
+      "expected": "encendido",
+      "predicted": "controles",
+      "interpretation": "Una paráfrasis de falta de arranque puede confundirse con síntomas de carga o pantalla. Resultado observado: controles; etiqueta esperada: encendido."
+    },
+    {
+      "text": "En la laptop se queda cargando cualquier página; los demás equipos sí tienen internet.",
+      "expected": "conexion",
+      "predicted": "carga",
+      "interpretation": "Una comparación entre dispositivos requiere interpretar que navegar se refiere a acceso a red. Resultado observado: carga; etiqueta esperada: conexion."
+    },
+    {
+      "text": "Tengo imagen por HDMI en la consola; el volumen está al máximo y no se oye nada.",
+      "expected": "sonido",
+      "predicted": "pantalla",
+      "interpretation": "Expresiones de oír o hablar pueden quedar fuera del vocabulario de entrenamiento. Resultado observado: pantalla; etiqueta esperada: sonido."
+    },
+    {
+      "text": "El juego de la consola se queda congelado en el mismo aviso y vuelve al menú.",
+      "expected": "software",
+      "predicted": "temperatura",
+      "interpretation": "Los bloqueos y errores de aplicaciones comparten palabras con rendimiento y arranque. Resultado observado: temperatura; etiqueta esperada: software."
+    },
+    {
+      "text": "Quisiera una cotización aproximada para cambiar la pantalla de la tableta.",
+      "expected": "presupuesto",
+      "predicted": "pantalla",
+      "interpretation": "Una solicitud de precio puede incluir el síntoma técnico; la acción comercial debe dominar la etiqueta. Resultado observado: pantalla; etiqueta esperada: presupuesto."
+    },
+    {
+      "text": "¿Me pueden decir cuánto cobrarían por revisar el puerto de carga?",
+      "expected": "presupuesto",
+      "predicted": "carga",
+      "interpretation": "Una solicitud de precio puede incluir el síntoma técnico; la acción comercial debe dominar la etiqueta. Resultado observado: carga; etiqueta esperada: presupuesto."
+    },
+    {
+      "text": "¿Por dónde puedo escribirle a alguien del taller para hablar de mi reparación?",
+      "expected": "contacto",
+      "predicted": "ayuda",
+      "interpretation": "Los canales, citas y horarios tienen vocabulario heterogéneo y pueden compartir una petición de presupuesto. Resultado observado: ayuda; etiqueta esperada: contacto."
+    },
+    {
+      "text": "¿Me indican la sucursal donde reciben equipos y hasta qué hora puedo pasar?",
+      "expected": "contacto",
+      "predicted": "ayuda",
+      "interpretation": "Los canales, citas y horarios tienen vocabulario heterogéneo y pueden compartir una petición de presupuesto. Resultado observado: ayuda; etiqueta esperada: contacto."
+    },
+    {
+      "text": "¿Cómo preparo una sopa de tortilla con los ingredientes de mi alacena?",
+      "expected": "fuera_contexto",
+      "predicted": "contacto",
+      "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: contacto; etiqueta esperada: fuera_contexto."
+    },
+    {
+      "text": "¿Qué fechas recomiendan para viajar a la playa sin tanta gente?",
+      "expected": "fuera_contexto",
+      "predicted": "contacto",
+      "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: contacto; etiqueta esperada: fuera_contexto."
+    },
+    {
+      "text": "¿Me explicas la diferencia entre un eclipse solar y uno lunar?",
+      "expected": "fuera_contexto",
+      "predicted": "contacto",
+      "interpretation": "La representación léxica no entiende causalidad ni resuelve por sí sola mensajes ambiguos. Resultado observado: contacto; etiqueta esperada: fuera_contexto."
+    }
+  ]
+}

@@ -20,3 +20,4 @@ dist/
 *.log
 *.tmp
 data/local/
+data/training/*.lock

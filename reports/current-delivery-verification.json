@@ -1,20 +1,21 @@
 {
-  "checked_at": "2026-12-01T22:28:00.586Z",
+  "checked_at": "2026-12-03T22:44:46.925Z",
   "passed": true,
-  "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57",
-  "dataset_version": "2d0e246885a4b9d30988ad556735fe3ad6d6b40c818e3f8be99b9603f2fcf986",
-  "notebook_code_cells": 12,
+  "version_id": "931b1de9-37c9-4424-85aa-46d22c7ec09a",
+  "dataset_version": "3d12700e5eeb8070af5fb7c8124671355981e660d0e4b7a22a78aeb41655e81c",
+  "notebook_code_cells": 13,
   "notebook_errors": 0,
   "pdf_pages": 9,
   "main_content_pages": 7,
   "active_model": "random_forest",
-  "active_accuracy": 0.6375,
+  "active_accuracy": 0.6,
+  "final_accuracy": 0.7843137254901961,
   "four_members_present": true,
   "active_artifacts_verified": true,
   "artifact_hashes": {
-    "notebooks/experimentacion.ipynb": "05afe87d912ec39406860a53363ffb40e0c921af5773be814e2236d7ffba276f",
-    "docs/reporte-tecnico.pdf": "3dc68040293a4aec27ff1200f0010502db913c3238b093582ba8af52e769aeca",
-    "docs/pdf-verification.json": "80a19983a640090faa0aef43fc50b7c292d4753398b3cd25eed113bd7c75a683",
-    "reports/current-experiment.json": "bd58d03e2e46713357af6d61d26112a3623fa5ceb73788f57300486231391d1d"
+    "notebooks/experimentacion.ipynb": "30e4e8fa392103553dabcdaf5d256540e2fbb775eed126d07be64c0742633066",
+    "docs/reporte-tecnico.pdf": "53af0357ced75a81031e5cbc11590cae240c0e36264cc556e6221eb97be83094",
+    "docs/pdf-verification.json": "2b832cc8a0fc4b9075d0e6230ea64187c1dd8502716cf6eb9f25fa9bc1053a3d",
+    "reports/current-experiment.json": "2584e255ff63c95aeb8e3cefdd60c55065357ec27795a6afa0135df34f80bb61"
   }
 }

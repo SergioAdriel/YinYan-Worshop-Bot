@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-01T22:01:32.757Z",
-  "model_path": "D:\\Victor\\YinYan-Worshop-Bot\\data\\training\\runs\\894e714b-0d55-40cc-bf00-60efdd08bf57\\model.json",
-  "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57",
-  "model_sha256": "69af578896f5560e6795018059ec866ceb8025272f1ab50587c182fc72cca1bf",
+  "generated_at": "2026-12-03T22:38:20.724Z",
+  "model_path": "C:\\Users\\13mem\\VictorIA\\YinYan-Worshop-Bot\\data\\training\\runs\\931b1de9-37c9-4424-85aa-46d22c7ec09a\\model.json",
+  "version_id": "931b1de9-37c9-4424-85aa-46d22c7ec09a",
+  "model_sha256": "bf9f736df184d925dc59537f9848e55bfb6c45a189c16840374037e953a5bc4d",
   "configuration": {
     "concise": true
   },
   "scope": "Pruebas funcionales de la versión documentada con el modo de la página; no son sesiones de alumnos ni una prueba final inédita.",
-  "total": 7,
-  "passed": 7,
+  "total": 8,
+  "passed": 8,
   "failed": 0,
   "cases": [
     {
@@ -25,6 +25,10 @@
     },
     {
       "name": "Una receta fuera del dominio no se contesta como soporte",
+      "passed": true
+    },
+    {
+      "name": "El caso de pantalla continúa después de la orientación y de mensajes no relacionados",
       "passed": true
     },
     {
@@ -49,7 +53,7 @@
           "response": {
             "text": "Al intentar encenderlo, ¿hay alguna luz, vibración o sonido?",
             "intent": "encendido",
-            "confidence": 0.8125,
+            "confidence": 0.8333333333333334,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -161,7 +165,7 @@
           "response": {
             "text": "Prueba un enchufe seguro y un cargador compatible. Si no cambia, requiere revisión física; no abras fuentes ni baterías.",
             "intent": "encendido",
-            "confidence": 0.75,
+            "confidence": 0.7916666666666666,
             "accepted": true,
             "actions": [
               {
@@ -289,7 +293,7 @@
           "response": {
             "text": "¿El cable o el conector tienen daño visible, suciedad o se desconectan al moverlos?",
             "intent": "carga",
-            "confidence": 0.8333333333333334,
+            "confidence": 0.7916666666666666,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -427,7 +431,7 @@
           "response": {
             "text": "Dime qué equipo tienes y qué ocurre exactamente: por ejemplo, si no enciende, no carga o falla la pantalla.",
             "intent": "aclaracion",
-            "confidence": 0.2708333333333333,
+            "confidence": 0.25,
             "accepted": false,
             "actions": [],
             "suggestions": [
@@ -477,10 +481,10 @@
         {
           "user": "Escríbeme una receta de pastel de chocolate",
           "response": {
-            "text": "Solo puedo orientar sobre fallas de computadoras, celulares y consolas. ?Qu? problema presenta tu equipo?",
-            "intent": "desconocida",
-            "confidence": 0.3958333333333333,
-            "accepted": false,
+            "text": "Puedo ayudarte con fallas de computadoras, celulares y consolas. Cuéntame qué le pasa a tu equipo.",
+            "intent": "fuera_contexto",
+            "confidence": 0.25,
+            "accepted": true,
             "actions": [],
             "suggestions": [],
             "context": {
@@ -496,21 +500,565 @@
             "stage": "inicio",
             "turnCount": 1,
             "details": {},
-            "lastIntent": "desconocida",
+            "lastIntent": "fuera_contexto",
             "history": [
               {
                 "role": "user",
                 "text": "Escríbeme una receta de pastel de chocolate",
-                "turn": 1
+                "turn": 1,
+                "excludeFromCase": true
               },
               {
                 "role": "assistant",
-                "text": "Solo puedo orientar sobre fallas de computadoras, celulares y consolas. ?Qu? problema presenta tu equipo?"
+                "text": "Puedo ayudarte con fallas de computadoras, celulares y consolas. Cuéntame qué le pasa a tu equipo."
               }
             ],
             "pending": null,
             "recovery": {
               "attempts": 0,
+              "description": null,
+              "referred": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "El caso de pantalla continúa después de la orientación y de mensajes no relacionados",
+      "transcript": [
+        {
+          "user": "la pantalla de mi celular se apago",
+          "response": {
+            "text": "¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?",
+            "intent": "pantalla",
+            "confidence": 0.625,
+            "accepted": true,
+            "actions": [],
+            "suggestions": [
+              "Sí",
+              "No",
+              "No estoy seguro"
+            ],
+            "context": {
+              "device": "celular",
+              "issue": "pantalla",
+              "stage": "pregunta_1"
+            },
+            "safety": false
+          },
+          "state": {
+            "device": "celular",
+            "issue": "pantalla",
+            "stage": "pregunta_1",
+            "turnCount": 1,
+            "details": {
+              "descripcion": "la pantalla de mi celular se apago"
+            },
+            "lastIntent": "pantalla",
+            "history": [
+              {
+                "role": "user",
+                "text": "la pantalla de mi celular se apago",
+                "turn": 1
+              },
+              {
+                "role": "assistant",
+                "text": "¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?"
+              }
+            ],
+            "pending": {
+              "kind": "diagnostico",
+              "index": 1
+            },
+            "recovery": {
+              "attempts": 0,
+              "description": null,
+              "referred": false
+            }
+          }
+        },
+        {
+          "user": "esta negra",
+          "response": {
+            "text": "¿El equipo da luz, sonido o vibración y el problema comenzó después de un golpe?",
+            "intent": "pantalla",
+            "confidence": 0.625,
+            "accepted": true,
+            "actions": [],
+            "suggestions": [
+              "Sí",
+              "No",
+              "No estoy seguro"
+            ],
+            "context": {
+              "device": "celular",
+              "issue": "pantalla",
+              "stage": "pregunta_2"
+            },
+            "safety": false
+          },
+          "state": {
+            "device": "celular",
+            "issue": "pantalla",
+            "stage": "pregunta_2",
+            "turnCount": 2,
+            "details": {
+              "descripcion": "la pantalla de mi celular se apago",
+              "respuesta_1": "esta negra"
+            },
+            "lastIntent": "pantalla",
+            "history": [
+              {
+                "role": "user",
+                "text": "la pantalla de mi celular se apago",
+                "turn": 1
+              },
+              {
+                "role": "assistant",
+                "text": "¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?"
+              },
+              {
+                "role": "user",
+                "text": "esta negra",
+                "turn": 2
+              },
+              {
+                "role": "assistant",
+                "text": "¿El equipo da luz, sonido o vibración y el problema comenzó después de un golpe?"
+              }
+            ],
+            "pending": {
+              "kind": "diagnostico",
+              "index": 2
+            },
+            "recovery": {
+              "attempts": 0,
+              "description": null,
+              "referred": false
+            }
+          }
+        },
+        {
+          "user": "despues de un golpe",
+          "response": {
+            "text": "Si hay luz o sonido pero no imagen, anótalo para el taller. Revisa solo cables externos y brillo, sin desmontar el panel.",
+            "intent": "pantalla",
+            "confidence": 0.4791666666666667,
+            "accepted": true,
+            "actions": [
+              {
+                "label": "Contactar por Instagram",
+                "url": "https://www.instagram.com/yinyan_workshop/"
+              }
+            ],
+            "suggestions": [
+              "¿Cuánto costaría la revisión?",
+              "Nueva conversación"
+            ],
+            "context": {
+              "device": "celular",
+              "issue": "pantalla",
+              "stage": "orientacion"
+            },
+            "safety": false
+          },
+          "state": {
+            "device": "celular",
+            "issue": "pantalla",
+            "stage": "orientacion",
+            "turnCount": 3,
+            "details": {
+              "descripcion": "la pantalla de mi celular se apago",
+              "respuesta_1": "esta negra",
+              "respuesta_2": "despues de un golpe"
+            },
+            "lastIntent": "pantalla",
+            "history": [
+              {
+                "role": "user",
+                "text": "la pantalla de mi celular se apago",
+                "turn": 1
+              },
+              {
+                "role": "assistant",
+                "text": "¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?"
+              },
+              {
+                "role": "user",
+                "text": "esta negra",
+                "turn": 2
+              },
+              {
+                "role": "assistant",
+                "text": "¿El equipo da luz, sonido o vibración y el problema comenzó después de un golpe?"
+              },
+              {
+                "role": "user",
+                "text": "despues de un golpe",
+                "turn": 3
+              },
+              {
+                "role": "assistant",
+                "text": "Si hay luz o sonido pero no imagen, anótalo para el taller. Revisa solo cables externos y brillo, sin desmontar el panel."
+              }
+            ],
+            "pending": null,
+            "recovery": {
+              "attempts": 0,
+              "description": null,
+              "referred": false
+            }
+          }
+        },
+        {
+          "user": "No parece que sea el brillo",
+          "response": {
+            "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?",
+            "intent": "pantalla",
+            "confidence": 0.3125,
+            "accepted": true,
+            "actions": [],
+            "suggestions": [],
+            "context": {
+              "device": "celular",
+              "issue": "pantalla",
+              "stage": "orientacion"
+            },
+            "safety": false
+          },
+          "state": {
+            "device": "celular",
+            "issue": "pantalla",
+            "stage": "orientacion",
+            "turnCount": 4,
+            "details": {
+              "descripcion": "la pantalla de mi celular se apago",
+              "respuesta_1": "esta negra",
+              "respuesta_2": "despues de un golpe"
+            },
+            "lastIntent": "pantalla",
+            "history": [
+              {
+                "role": "user",
+                "text": "la pantalla de mi celular se apago",
+                "turn": 1
+              },
+              {
+                "role": "assistant",
+                "text": "¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?"
+              },
+              {
+                "role": "user",
+                "text": "esta negra",
+                "turn": 2
+              },
+              {
+                "role": "assistant",
+                "text": "¿El equipo da luz, sonido o vibración y el problema comenzó después de un golpe?"
+              },
+              {
+                "role": "user",
+                "text": "despues de un golpe",
+                "turn": 3
+              },
+              {
+                "role": "assistant",
+                "text": "Si hay luz o sonido pero no imagen, anótalo para el taller. Revisa solo cables externos y brillo, sin desmontar el panel."
+              },
+              {
+                "role": "user",
+                "text": "No parece que sea el brillo",
+                "turn": 4
+              },
+              {
+                "role": "assistant",
+                "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?"
+              }
+            ],
+            "pending": null,
+            "recovery": {
+              "attempts": 0,
+              "description": null,
+              "referred": false
+            }
+          }
+        },
+        {
+          "user": "no",
+          "response": {
+            "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?",
+            "intent": "pantalla",
+            "confidence": 0.2708333333333333,
+            "accepted": false,
+            "actions": [],
+            "suggestions": [],
+            "context": {
+              "device": "celular",
+              "issue": "pantalla",
+              "stage": "orientacion"
+            },
+            "safety": false
+          },
+          "state": {
+            "device": "celular",
+            "issue": "pantalla",
+            "stage": "orientacion",
+            "turnCount": 5,
+            "details": {
+              "descripcion": "la pantalla de mi celular se apago",
+              "respuesta_1": "esta negra",
+              "respuesta_2": "despues de un golpe"
+            },
+            "lastIntent": "pantalla",
+            "history": [
+              {
+                "role": "user",
+                "text": "la pantalla de mi celular se apago",
+                "turn": 1
+              },
+              {
+                "role": "assistant",
+                "text": "¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?"
+              },
+              {
+                "role": "user",
+                "text": "esta negra",
+                "turn": 2
+              },
+              {
+                "role": "assistant",
+                "text": "¿El equipo da luz, sonido o vibración y el problema comenzó después de un golpe?"
+              },
+              {
+                "role": "user",
+                "text": "despues de un golpe",
+                "turn": 3
+              },
+              {
+                "role": "assistant",
+                "text": "Si hay luz o sonido pero no imagen, anótalo para el taller. Revisa solo cables externos y brillo, sin desmontar el panel."
+              },
+              {
+                "role": "user",
+                "text": "No parece que sea el brillo",
+                "turn": 4
+              },
+              {
+                "role": "assistant",
+                "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?"
+              },
+              {
+                "role": "user",
+                "text": "no",
+                "turn": 5
+              },
+              {
+                "role": "assistant",
+                "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?"
+              }
+            ],
+            "pending": null,
+            "recovery": {
+              "attempts": 0,
+              "description": null,
+              "referred": false
+            }
+          }
+        },
+        {
+          "user": "papaya",
+          "response": {
+            "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?",
+            "intent": "desconocida",
+            "confidence": 0.3125,
+            "accepted": false,
+            "actions": [],
+            "suggestions": [],
+            "context": {
+              "device": "celular",
+              "issue": "pantalla",
+              "stage": "orientacion"
+            },
+            "safety": false
+          },
+          "state": {
+            "device": "celular",
+            "issue": "pantalla",
+            "stage": "orientacion",
+            "turnCount": 6,
+            "details": {
+              "descripcion": "la pantalla de mi celular se apago",
+              "respuesta_1": "esta negra",
+              "respuesta_2": "despues de un golpe"
+            },
+            "lastIntent": "desconocida",
+            "history": [
+              {
+                "role": "user",
+                "text": "la pantalla de mi celular se apago",
+                "turn": 1
+              },
+              {
+                "role": "assistant",
+                "text": "¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?"
+              },
+              {
+                "role": "user",
+                "text": "esta negra",
+                "turn": 2
+              },
+              {
+                "role": "assistant",
+                "text": "¿El equipo da luz, sonido o vibración y el problema comenzó después de un golpe?"
+              },
+              {
+                "role": "user",
+                "text": "despues de un golpe",
+                "turn": 3
+              },
+              {
+                "role": "assistant",
+                "text": "Si hay luz o sonido pero no imagen, anótalo para el taller. Revisa solo cables externos y brillo, sin desmontar el panel."
+              },
+              {
+                "role": "user",
+                "text": "No parece que sea el brillo",
+                "turn": 4
+              },
+              {
+                "role": "assistant",
+                "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?"
+              },
+              {
+                "role": "user",
+                "text": "no",
+                "turn": 5
+              },
+              {
+                "role": "assistant",
+                "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?"
+              },
+              {
+                "role": "user",
+                "text": "papaya",
+                "turn": 6,
+                "excludeFromCase": true
+              },
+              {
+                "role": "assistant",
+                "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?"
+              }
+            ],
+            "pending": null,
+            "recovery": {
+              "attempts": 1,
+              "description": null,
+              "referred": false
+            }
+          }
+        },
+        {
+          "user": "papaya}",
+          "response": {
+            "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?",
+            "intent": "desconocida",
+            "confidence": 0.3125,
+            "accepted": false,
+            "actions": [
+              {
+                "label": "Contactar por Instagram",
+                "url": "https://www.instagram.com/yinyan_workshop/"
+              }
+            ],
+            "suggestions": [],
+            "context": {
+              "device": "celular",
+              "issue": "pantalla",
+              "stage": "orientacion"
+            },
+            "safety": false
+          },
+          "state": {
+            "device": "celular",
+            "issue": "pantalla",
+            "stage": "orientacion",
+            "turnCount": 7,
+            "details": {
+              "descripcion": "la pantalla de mi celular se apago",
+              "respuesta_1": "esta negra",
+              "respuesta_2": "despues de un golpe"
+            },
+            "lastIntent": "desconocida",
+            "history": [
+              {
+                "role": "user",
+                "text": "la pantalla de mi celular se apago",
+                "turn": 1
+              },
+              {
+                "role": "assistant",
+                "text": "¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?"
+              },
+              {
+                "role": "user",
+                "text": "esta negra",
+                "turn": 2
+              },
+              {
+                "role": "assistant",
+                "text": "¿El equipo da luz, sonido o vibración y el problema comenzó después de un golpe?"
+              },
+              {
+                "role": "user",
+                "text": "despues de un golpe",
+                "turn": 3
+              },
+              {
+                "role": "assistant",
+                "text": "Si hay luz o sonido pero no imagen, anótalo para el taller. Revisa solo cables externos y brillo, sin desmontar el panel."
+              },
+              {
+                "role": "user",
+                "text": "No parece que sea el brillo",
+                "turn": 4
+              },
+              {
+                "role": "assistant",
+                "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?"
+              },
+              {
+                "role": "user",
+                "text": "no",
+                "turn": 5
+              },
+              {
+                "role": "assistant",
+                "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?"
+              },
+              {
+                "role": "user",
+                "text": "papaya",
+                "turn": 6,
+                "excludeFromCase": true
+              },
+              {
+                "role": "assistant",
+                "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?"
+              },
+              {
+                "role": "user",
+                "text": "papaya}",
+                "turn": 7,
+                "excludeFromCase": true
+              },
+              {
+                "role": "assistant",
+                "text": "Sigamos con la pantalla de tu celular. Aunque la pantalla falle, ¿el equipo vibra, suena o da alguna otra señal cuando intentas encenderlo?"
+              }
+            ],
+            "pending": null,
+            "recovery": {
+              "attempts": 2,
               "description": null,
               "referred": false
             }
@@ -526,8 +1074,8 @@
           "response": {
             "text": "Para entenderlo mejor: ¿se reinicia todo el celular y vuelve a salir el logo, o solo parpadea la pantalla?",
             "intent": "aclaracion",
-            "confidence": 0.3541666666666667,
-            "accepted": true,
+            "confidence": 0.16666666666666666,
+            "accepted": false,
             "actions": [],
             "suggestions": [
               "Se reinicia y sale el logo",
@@ -574,7 +1122,7 @@
           "response": {
             "text": "¿La pantalla parpadea también sin abrir ninguna aplicación?",
             "intent": "pantalla",
-            "confidence": 0.7083333333333334,
+            "confidence": 0.8125,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -636,7 +1184,7 @@
           "response": {
             "text": "¿La pantalla recibió algún golpe antes de empezar a parpadear?",
             "intent": "pantalla",
-            "confidence": 0.6875,
+            "confidence": 0.7708333333333334,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -763,7 +1311,7 @@
           "response": {
             "text": "¿El cable o el conector tienen daño visible, suciedad o se desconectan al moverlos?",
             "intent": "carga",
-            "confidence": 0.8333333333333334,
+            "confidence": 0.7916666666666666,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -865,7 +1413,7 @@
           "response": {
             "text": "Necesito una consulta completa para interpretar esa respuesta. Dime qué equipo tienes y qué falla presenta.",
             "intent": "aclaracion",
-            "confidence": 0.2916666666666667,
+            "confidence": 0.2708333333333333,
             "accepted": false,
             "actions": [],
             "suggestions": [
@@ -970,7 +1518,7 @@
           "response": {
             "text": "Un equipo mojado no debe volver a encenderse ni cargarse para probarlo. Desconecta solo lo que puedas hacer con seguridad, evita calor y arroz, y solicita revisión. No puedo evaluar corrosión o daño interno desde el chat.",
             "intent": "liquidos",
-            "confidence": 0.375,
+            "confidence": 0.3958333333333333,
             "accepted": true,
             "actions": [
               {
@@ -1028,7 +1576,7 @@
           "response": {
             "text": "Abre el perfil de Instagram de YinYan Workshop para coordinar la revisión. Comparte el tipo de equipo, modelo y resumen del síntoma; el taller confirmará los siguientes pasos.",
             "intent": "contacto",
-            "confidence": 0.75,
+            "confidence": 0.7083333333333334,
             "accepted": true,
             "actions": [
               {
@@ -1075,7 +1623,8 @@
               {
                 "role": "user",
                 "text": "¿Cómo contacto al taller?",
-                "turn": 3
+                "turn": 3,
+                "excludeFromCase": true
               },
               {
                 "role": "assistant",
@@ -1099,41 +1648,42 @@
       "absent_from_training_after_tokenization": true,
       "prediction": {
         "intent": "carga",
-        "confidence": 0.5208333333333334,
-        "margin": 0.3125,
+        "confidence": 0.5416666666666666,
+        "margin": 0.39583333333333326,
         "knownRatio": 1,
         "accepted": true,
         "alternatives": [
           {
             "intent": "carga",
-            "confidence": 0.5208333333333334
+            "confidence": 0.5416666666666666
           },
           {
             "intent": "conexion",
-            "confidence": 0.20833333333333334
+            "confidence": 0.14583333333333334
           },
           {
-            "intent": "sonido",
-            "confidence": 0.125
+            "intent": "pantalla",
+            "confidence": 0.0625
           }
         ],
         "probabilities": [
+          0.041666666666666664,
           0,
-          0.020833333333333332,
-          0.5208333333333334,
-          0.20833333333333334,
-          0.020833333333333332,
-          0.020833333333333332,
-          0.020833333333333332,
-          0,
-          0.020833333333333332,
-          0.020833333333333332,
-          0,
-          0.020833333333333332,
+          0.5416666666666666,
+          0.14583333333333334,
           0,
           0,
-          0.125,
-          0
+          0,
+          0.041666666666666664,
+          0,
+          0.020833333333333332,
+          0.0625,
+          0.020833333333333332,
+          0.020833333333333332,
+          0,
+          0,
+          0.041666666666666664,
+          0.0625
         ],
         "tokens": [
           "bateria",
@@ -1149,7 +1699,7 @@
       "response": {
         "text": "¿Aparece el indicador de carga al conectar un cable y cargador compatibles?",
         "intent": "carga",
-        "confidence": 0.5208333333333334,
+        "confidence": 0.5416666666666666,
         "accepted": true,
         "actions": [],
         "suggestions": [
@@ -1170,39 +1720,40 @@
       "absent_from_training_after_tokenization": true,
       "prediction": {
         "intent": "rendimiento",
-        "confidence": 0.6458333333333334,
-        "margin": 0.3541666666666667,
+        "confidence": 0.625,
+        "margin": 0.5416666666666666,
         "knownRatio": 1,
         "accepted": true,
         "alternatives": [
           {
             "intent": "rendimiento",
-            "confidence": 0.6458333333333334
-          },
-          {
-            "intent": "software",
-            "confidence": 0.2916666666666667
+            "confidence": 0.625
           },
           {
             "intent": "contacto",
-            "confidence": 0.020833333333333332
+            "confidence": 0.08333333333333333
+          },
+          {
+            "intent": "liquidos",
+            "confidence": 0.08333333333333333
           }
         ],
         "probabilities": [
           0,
           0,
-          0,
-          0,
-          0.020833333333333332,
           0.020833333333333332,
           0,
+          0.08333333333333333,
           0,
           0.020833333333333332,
           0,
           0,
-          0.6458333333333334,
+          0.08333333333333333,
           0,
-          0.2916666666666667,
+          0.08333333333333333,
+          0.625,
+          0,
+          0.08333333333333333,
           0,
           0
         ],
@@ -1219,7 +1770,7 @@
       "response": {
         "text": "¿La lentitud afecta a todo el equipo o solo a un programa, juego o página?",
         "intent": "rendimiento",
-        "confidence": 0.6458333333333334,
+        "confidence": 0.625,
         "accepted": true,
         "actions": [],
         "suggestions": [
@@ -1240,40 +1791,41 @@
       "absent_from_training_after_tokenization": true,
       "prediction": {
         "intent": "pantalla",
-        "confidence": 0.5833333333333334,
-        "margin": 0.27083333333333337,
+        "confidence": 0.3958333333333333,
+        "margin": 0.020833333333333315,
         "knownRatio": 1,
-        "accepted": true,
+        "accepted": false,
         "alternatives": [
           {
             "intent": "pantalla",
-            "confidence": 0.5833333333333334
+            "confidence": 0.3958333333333333
           },
           {
             "intent": "sonido",
-            "confidence": 0.3125
+            "confidence": 0.375
           },
           {
-            "intent": "almacenamiento",
-            "confidence": 0.0625
+            "intent": "encendido",
+            "confidence": 0.10416666666666667
           }
         ],
         "probabilities": [
+          0.020833333333333332,
+          0.020833333333333332,
+          0,
           0.0625,
           0,
-          0,
           0.020833333333333332,
           0,
-          0.020833333333333332,
+          0.10416666666666667,
+          0,
+          0,
+          0.3958333333333333,
           0,
           0,
           0,
-          0.5833333333333334,
           0,
-          0,
-          0,
-          0,
-          0.3125,
+          0.375,
           0
         ],
         "tokens": [
@@ -1286,20 +1838,21 @@
         "model": "random_forest"
       },
       "response": {
-        "text": "¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?",
-        "intent": "pantalla",
-        "confidence": 0.5833333333333334,
-        "accepted": true,
+        "text": "No entendí bien esa consulta. Dime qué le pasa a tu computadora, celular o consola, o elige una de las opciones.",
+        "intent": "desconocida",
+        "confidence": 0.3958333333333333,
+        "accepted": false,
         "actions": [],
         "suggestions": [
-          "Sí",
-          "No",
-          "No estoy seguro"
+          "No enciende",
+          "No carga",
+          "Falla la pantalla",
+          "Se reinicia y sale el logo"
         ],
         "context": {
-          "device": "consola",
-          "issue": "pantalla",
-          "stage": "pregunta_1"
+          "device": null,
+          "issue": null,
+          "stage": "inicio"
         },
         "safety": false
       }
@@ -1309,41 +1862,42 @@
       "absent_from_training_after_tokenization": true,
       "prediction": {
         "intent": "conexion",
-        "confidence": 0.4791666666666667,
-        "margin": 0.25,
+        "confidence": 0.4375,
+        "margin": 0.3125,
         "knownRatio": 1,
         "accepted": true,
         "alternatives": [
           {
             "intent": "conexion",
-            "confidence": 0.4791666666666667
+            "confidence": 0.4375
           },
           {
             "intent": "encendido",
-            "confidence": 0.22916666666666666
+            "confidence": 0.125
           },
           {
-            "intent": "almacenamiento",
-            "confidence": 0.14583333333333334
+            "intent": "controles",
+            "confidence": 0.08333333333333333
           }
         ],
         "probabilities": [
-          0.14583333333333334,
+          0.041666666666666664,
+          0.041666666666666664,
+          0.020833333333333332,
+          0.4375,
+          0.020833333333333332,
+          0.08333333333333333,
+          0,
+          0.125,
           0,
           0,
-          0.4791666666666667,
           0,
+          0.041666666666666664,
           0.020833333333333332,
           0,
-          0.22916666666666666,
-          0,
-          0,
-          0,
-          0.020833333333333332,
-          0,
-          0,
-          0.10416666666666667,
-          0
+          0.0625,
+          0.08333333333333333,
+          0.020833333333333332
         ],
         "tokens": [
           "computadora",
@@ -1358,7 +1912,7 @@
       "response": {
         "text": "¿Otros dispositivos pueden navegar usando la misma red?",
         "intent": "conexion",
-        "confidence": 0.4791666666666667,
+        "confidence": 0.4375,
         "accepted": true,
         "actions": [],
         "suggestions": [
@@ -1379,41 +1933,42 @@
       "absent_from_training_after_tokenization": true,
       "prediction": {
         "intent": "temperatura",
-        "confidence": 0.7916666666666666,
-        "margin": 0.7083333333333333,
+        "confidence": 0.75,
+        "margin": 0.7083333333333334,
         "knownRatio": 1,
         "accepted": true,
         "alternatives": [
           {
             "intent": "temperatura",
-            "confidence": 0.7916666666666666
+            "confidence": 0.75
+          },
+          {
+            "intent": "almacenamiento",
+            "confidence": 0.041666666666666664
           },
           {
             "intent": "carga",
-            "confidence": 0.08333333333333333
-          },
-          {
-            "intent": "liquidos",
             "confidence": 0.041666666666666664
           }
         ],
         "probabilities": [
+          0.041666666666666664,
+          0,
+          0.041666666666666664,
           0.020833333333333332,
-          0,
-          0.08333333333333333,
-          0,
+          0.020833333333333332,
           0,
           0,
           0,
           0,
           0.041666666666666664,
           0,
-          0.020833333333333332,
-          0.020833333333333332,
+          0.041666666666666664,
+          0.041666666666666664,
           0,
-          0.020833333333333332,
           0,
-          0.7916666666666666
+          0,
+          0.75
         ],
         "tokens": [
           "celular",
@@ -1428,7 +1983,7 @@
       "response": {
         "text": "¿Se calienta incluso en reposo o principalmente al jugar o usar aplicaciones exigentes?",
         "intent": "temperatura",
-        "confidence": 0.7916666666666666,
+        "confidence": 0.75,
         "accepted": true,
         "actions": [],
         "suggestions": [
@@ -1449,39 +2004,40 @@
       "absent_from_training_after_tokenization": true,
       "prediction": {
         "intent": "rendimiento",
-        "confidence": 0.6875,
-        "margin": 0.5833333333333334,
+        "confidence": 0.6458333333333334,
+        "margin": 0.5625,
         "knownRatio": 0.8,
         "accepted": true,
         "alternatives": [
           {
             "intent": "rendimiento",
-            "confidence": 0.6875
+            "confidence": 0.6458333333333334
           },
           {
             "intent": "software",
-            "confidence": 0.10416666666666667
+            "confidence": 0.08333333333333333
           },
           {
-            "intent": "carga",
+            "intent": "liquidos",
             "confidence": 0.0625
           }
         ],
         "probabilities": [
+          0.020833333333333332,
+          0,
           0.041666666666666664,
+          0,
+          0.041666666666666664,
+          0,
+          0,
+          0,
           0,
           0.0625,
           0,
-          0.041666666666666664,
-          0,
-          0,
-          0,
+          0.0625,
+          0.6458333333333334,
           0.020833333333333332,
-          0,
-          0.020833333333333332,
-          0.6875,
-          0,
-          0.10416666666666667,
+          0.08333333333333333,
           0,
           0.020833333333333332
         ],
@@ -1497,7 +2053,7 @@
       "response": {
         "text": "¿La lentitud afecta a todo el equipo o solo a un programa, juego o página?",
         "intent": "rendimiento",
-        "confidence": 0.6875,
+        "confidence": 0.6458333333333334,
         "accepted": true,
         "actions": [],
         "suggestions": [

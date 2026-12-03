@@ -2,11 +2,13 @@
 # consistently, including when core.autocrlf is false or the clone is on Linux.
 /data/simulation.json text eol=crlf
 /data/test.csv text eol=crlf
+/data/final-test.csv text eol=lf
 /web/simulation/*.json text eol=crlf
 
 # Training artifacts are immutable and their hashes describe their exact bytes.
 # Preserve the original line endings of new imported references and future runs.
 /data/training/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/data/training/**/final-test.csv text eol=lf
 
 # The first real run was committed before this policy: its existing Git blobs
 # contain LF, while its recorded artifact hashes describe the original CRLF.

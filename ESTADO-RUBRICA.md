@@ -1,19 +1,19 @@
-# Prototipo funcional — Estado al 1 de diciembre de 2026
+# Estado de la rúbrica al 3 de diciembre de 2026
 
-Entrega final prevista: **4 de diciembre de 2026**. Esta matriz distingue infraestructura comprobada, datos pendientes y verificaciones de entrega; no declara terminado el proyecto.
+**FES Aragón · Grupo 1959 · Inteligencia Artificial**. Entrega prevista para el **4 de diciembre de 2026**.
 
 Estados: **Cumplido**, **Pendiente de datos**, **Pendiente de verificación**, **No cumplido**.
 
 | Requisito | Estado | Evidencia |
 | --- | --- | --- |
 | Dominio único y delimitado, opción B | Cumplido | docs/dominio-e-intenciones.md: soporte de computadoras, celulares y consolas. |
-| Diez intenciones con significado y acciones | Cumplido | 16 intenciones en data/simulation.json y docs/dominio-e-intenciones.md. |
-| Doscientos ejemplos de entrenamiento | Cumplido | 448 muestras de base y aportaciones aprobadas. |
-| Veinte ejemplos por intención | Pendiente de datos | Ejemplos aprobados que faltan: 1; tabla por intención más abajo. |
+| Diez intenciones con significado y acciones | Cumplido | 17 intenciones en data/intenciones.json y docs/dominio-e-intenciones.md. |
+| Doscientos ejemplos de entrenamiento | Cumplido | 469 muestras de base y aportaciones aprobadas. |
+| Veinte ejemplos por intención | Cumplido | Ejemplos aprobados que faltan: 0; tabla por intención más abajo. |
 | Procedencia y datos estructurados | Cumplido | JSON/CSV; base sintética identificada y eventos reales nuevos en data/team/. |
-| Diversidad y revisión humana de los ejemplos nuevos | Pendiente de datos | Flujo de revisión implementado; completar y revisar las expresiones que faltan. |
+| Diversidad y revisión humana de los ejemplos nuevos | Pendiente de verificación | Queda por confirmar la revisión humana de los datos sintéticos. Ejemplos aprobados por el sistema: 1. |
 | Ausencia de duplicados y etiquetas contradictorias | Cumplido | Tokenización compartida y rechazo de coincidencias con base, benchmark y prueba final; tests/example-review.test.mjs. |
-| Prueba final independiente de al menos 50 consultas | Pendiente de datos | data/final-test.csv: 0 consultas; benchmark conocido separado de 80 mensajes. |
+| Prueba final independiente de al menos 50 consultas | Cumplido | data/final-test.csv contiene 51 consultas reservadas. 40/51 aciertos (78.43 %). F1 macro 76.51 %. [Resultado de la jornada](data/training/runs/931b1de9-37c9-4424-85aa-46d22c7ec09a/final-evaluation-dfd1990c91b881d484b376ed7e52ecfdbb589bc2efbe1286221a32839c4b2e81.json). |
 | Normalización, limpieza y caracteres especiales | Cumplido | src/preprocessing.py; web/ml.js; pruebas de paridad. |
 | Tokenización y lematización ligera | Cumplido | Diccionario explícito, negación conservada y mismo proceso en entrenamiento e inferencia. |
 | TF-IDF ajustado dentro de cada partición | Cumplido | Pipeline unigramas/bigramas, frecuencia sublineal y normalización L2. |
@@ -62,36 +62,37 @@ Estados: **Cumplido**, **Pendiente de datos**, **Pendiente de verificación**, *
 | controles | 15 | 23 | 0 | 0 | 0 |
 | liquidos | 15 | 23 | 0 | 0 | 0 |
 | presupuesto | 15 | 22 | 0 | 0 | 0 |
-| contacto | 15 | 19 | 0 | 0 | 1 |
+| contacto | 15 | 20 | 0 | 0 | 0 |
+| fuera_contexto | 0 | 20 | 0 | 0 | 0 |
 
-Ejemplos aprobados de entrenamiento que faltan: **1**. Consultas de prueba final pendientes: **50**. No se agregaron muestras para aparentar cumplimiento.
+Ejemplos aprobados de entrenamiento que faltan: **0**. Consultas reservadas: **51** (mínimo 50).
 
 ## Verificación del avance
 
-Suite de pruebas: 118/118 aprobadas, 0 fallidas, 0 omitidas.
+Suite de pruebas: 124/124 aprobadas, 0 fallidas, 0 omitidas.
 Navegador: 12 comprobaciones aprobadas y 0 fallidas; jornadas de QA aisladas en Temp.
 
-Modelo activo: **random_forest**, jornada **11**, UUID `894e714b-0d55-40cc-bf00-60efdd08bf57`.
-Ejecución real: `2026-11-25T20:38:46.469Z` a `2026-11-25T20:39:36.318Z`; responsable `system`.
-Benchmark conocido: 51/80 aciertos (63.75 %), F1 macro 67.56 %. Random Forest se conserva para inspeccionar árboles; el ganador de validación se informa por separado.
+Modelo activo: **random_forest**, jornada **13**, UUID `931b1de9-37c9-4424-85aa-46d22c7ec09a`.
+Ejecución real: `2026-12-03T22:36:12.860Z` a `2026-12-03T22:36:21.734Z`; responsable `system`.
+Benchmark conocido: 51/85 aciertos (60.00 %), F1 macro 63.08 %. Random Forest se conserva para inspeccionar árboles; el ganador de validación se informa por separado.
 
-Las pruebas del sistema verifican componentes y flujos; no sustituyen la revisión lingüística, la nueva prueba reservada ni la demostración con preguntas del docente.
+El entrenamiento, las pruebas y los documentos se ejecutaron en local. La revisión de diversidad, la entrega al docente y la defensa se registran por separado.
 
 ## Estado de las cinco áreas evaluadas
 
 | Área | Estado actual | Pendiente o limitación |
 | --- | --- | --- |
-| Dataset y PLN | 448 ejemplos; 16 intenciones; PLN implementado | Faltan 1 ejemplos aprobados para completar veinte por intención y cerrar la revisión de diversidad. |
+| Dataset y PLN | 469 ejemplos, 17 intenciones y PLN implementado | 0 ejemplos faltantes para el mínimo. Queda por confirmar la revisión humana de los datos sintéticos. |
 | Entrenamiento y comparación | Tres clasificadores y cinco pliegues comparables | Random Forest se conserva para inspeccionar árboles; la regresión logística tiene mejor F1 en la jornada activa. |
 | Diseño conversacional | Cumplido | Mantener las comprobaciones de tres turnos, ambigüedad, temas ajenos y reinicio. |
-| Evaluación experimental | Métricas y matrices de desarrollo disponibles | Prueba final independiente: 0/50 consultas. No está completada. |
-| Integración y documentación | Documentos: Cumplido | Completar institución y grupo; presentar la demostración y defensa del equipo. |
+| Evaluación experimental | Métricas y matrices de desarrollo disponibles. 40/51 aciertos (78.43 %). F1 macro 76.51 %. [Resultado de la jornada](data/training/runs/931b1de9-37c9-4424-85aa-46d22c7ec09a/final-evaluation-dfd1990c91b881d484b376ed7e52ecfdbb589bc2efbe1286221a32839c4b2e81.json). | Las consultas finales sintéticas requieren revisión humana si se presentan como evidencia de diversidad lingüística. |
+| Integración y documentación | Documentos: Cumplido | Confirmar la entrega de la URL y presentar la demostración y defensa del equipo. |
 
 Esta revisión describe evidencias y pendientes; no asigna una calificación oficial.
 
 ## Comparación adicional de Random Forest
 
-Se compararon 6 configuraciones con cinco pliegues del entrenamiento, semilla 42 y 448 ejemplos. F1 macro medio de la configuración original: 0.5915; mejor resultado de la búsqueda: 0.5915.
+Se compararon 6 configuraciones con cinco pliegues del entrenamiento, semilla 42 y 469 ejemplos. F1 macro medio de la configuración original: 0.5532; mejor resultado de la búsqueda: 0.5532.
 
 Se conserva el modelo activo. La búsqueda no utiliza la prueba final ni el benchmark para elegir parámetros. Repetir un entrenamiento idéntico no aporta datos nuevos ni garantiza mejoras.
 

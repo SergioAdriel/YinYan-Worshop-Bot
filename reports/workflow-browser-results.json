@@ -1,7 +1,7 @@
 {
-  "browser": "Chrome headless/CDP",
-  "origin": "http://127.0.0.1:4191",
-  "generated_at": "2026-12-01T22:20:37.662Z",
+  "browser": "Microsoft Edge headless/CDP",
+  "origin": "http://127.0.0.1:4295",
+  "generated_at": "2026-12-03T22:37:27.783Z",
   "trainRequested": true,
   "isolatedData": true,
   "modelDays": 15,
@@ -9,7 +9,7 @@
   "failed": 0,
   "results": [
     {
-      "name": "La interfaz muestra avance, cuatro responsables y cinco secciones",
+      "name": "La interfaz muestra los datos académicos, cuatro responsables y cinco secciones",
       "passed": true
     },
     {
@@ -60,29 +60,36 @@
   "errors": [],
   "consoleErrors": [],
   "externalRequests": [],
-  "requestCount": 141,
+  "requestCount": 142,
   "customTraining": {
     "status": "succeeded",
     "message": "Tres clasificadores evaluados. Random Forest listo para revisar y activar.",
-    "revision": "c5e8759c4fe60353cc139ad3d600668541cb911364d9f93763009152a01ed531",
+    "revision": "7f32dc62714d69198991ccaefbb6920dfdaa116c1d8b36776216847fafccf7a8",
     "active_id": null,
     "runs": [
       {
         "format_version": 2,
-        "id": "418d84aa-ddef-46f3-b566-e902c43c53f1",
+        "id": "f129bef5-17bf-4254-990d-e59343a88f16",
         "journey": 1,
-        "created_at": "2026-12-01T22:20:07.478Z",
-        "started_at": "2026-12-01T22:20:07.478Z",
-        "finished_at": "2026-12-01T22:20:18.763Z",
+        "created_at": "2026-12-03T22:37:05.384Z",
+        "started_at": "2026-12-03T22:37:05.384Z",
+        "finished_at": "2026-12-03T22:37:13.691Z",
         "author": "sergio",
         "initiated_by": "selected_responsible",
         "timezone": "America/Mexico_City",
         "timestamp_kind": "recorded",
         "status": "succeeded",
         "approval_status": "provisional",
-        "dataset_version": "ad84e1280ef228f164bb4fc907579e6400e36392dc997539f6056950a2249525",
-        "approved_revision": "c5e8759c4fe60353cc139ad3d600668541cb911364d9f93763009152a01ed531",
+        "dataset_version": "f0180fdbe2ad800197244abbf9501450016ecdd6a96aeb4b3734a7721f15d423",
+        "approved_revision": "7f32dc62714d69198991ccaefbb6920dfdaa116c1d8b36776216847fafccf7a8",
         "message": "Tres clasificadores evaluados. Random Forest listo para revisar y activar.",
+        "training_config": {
+          "random_forest": {
+            "n_estimators": 48,
+            "random_state": 42,
+            "n_jobs": 1
+          }
+        },
         "counts": {
           "base": 240,
           "additional": 1,
@@ -127,7 +134,7 @@
           "temperatura"
         ],
         "process_id": null,
-        "storage_path": "runs/418d84aa-ddef-46f3-b566-e902c43c53f1",
+        "storage_path": "runs/f129bef5-17bf-4254-990d-e59343a88f16",
         "selected_model": "random_forest",
         "cv_winner": "logistic_regression",
         "active_model": "random_forest",
@@ -1477,7 +1484,7 @@
         "hashes": {
           "base_file_sha256": "7af90b4134f51e9fa01c144f11f981078029a177df1001493b85818404c64e08",
           "evaluation_file_sha256": "946a397dd8acc1ec3f1b8c0aeda90008567235ae41389030033ed831e0673271",
-          "training_snapshot_sha256": "67f88edb963686f1efe4617965fe469775b64130aea22b719168ad48fcc8f4e5",
+          "training_snapshot_sha256": "07aebe3a710988dfb4eee2f50be015c7064394181936d822223f84643039e948",
           "preprocessing_sha256": "630ff5a8afca484d7eb5566740f94c3bbca8c0cd6883ac494d47313ce931cf6a"
         },
         "curve": [
@@ -1619,12 +1626,12 @@
         ],
         "curve_verified": true,
         "kind": "provisional",
-        "model_url": "./api/versions/418d84aa-ddef-46f3-b566-e902c43c53f1/model.json"
+        "model_url": "./api/versions/f129bef5-17bf-4254-990d-e59343a88f16/model.json"
       }
     ],
-    "run_id": "418d84aa-ddef-46f3-b566-e902c43c53f1",
-    "trained_revision": "c5e8759c4fe60353cc139ad3d600668541cb911364d9f93763009152a01ed531",
-    "trained_at": "2026-12-01T22:20:18.763Z",
+    "run_id": "f129bef5-17bf-4254-990d-e59343a88f16",
+    "trained_revision": "7f32dc62714d69198991ccaefbb6920dfdaa116c1d8b36776216847fafccf7a8",
+    "trained_at": "2026-12-03T22:37:13.691Z",
     "journey": 1,
     "stale": false,
     "result": {
@@ -2035,14 +2042,14 @@
       },
       "correct": 43,
       "total": 80,
-      "trained_at": "2026-12-01T22:20:18.763Z",
+      "trained_at": "2026-12-03T22:37:13.691Z",
       "total_examples": 241,
       "additional_examples": 1,
       "selected_model": "random_forest",
-      "model_url": "./api/versions/418d84aa-ddef-46f3-b566-e902c43c53f1/model.json",
-      "run_id": "418d84aa-ddef-46f3-b566-e902c43c53f1",
+      "model_url": "./api/versions/f129bef5-17bf-4254-990d-e59343a88f16/model.json",
+      "run_id": "f129bef5-17bf-4254-990d-e59343a88f16",
       "journey": 1,
-      "dataset_version": "ad84e1280ef228f164bb4fc907579e6400e36392dc997539f6056950a2249525",
+      "dataset_version": "f0180fdbe2ad800197244abbf9501450016ecdd6a96aeb4b3734a7721f15d423",
       "approval_status": "provisional"
     }
   },

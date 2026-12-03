@@ -17,16 +17,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def build(version_id=None):
     notebook = new_notebook(cells=[
-        md("""# Prototipo funcional — Revisión al 1 de diciembre de 2026
+        md("""# YinYan Workshop — Entrega local
 
 **Proyecto Final I — Chatbot Inteligente mediante Aprendizaje Automático.**
 Opción B: soporte técnico informático limitado a computadoras, celulares y
 consolas. **Desarrollador principal: Sergio Adriel Muñoz Camarena.**
-Corte de documentación: **1 de diciembre de 2026**; cada ejecución imprime su
-propia fecha y la instantánea de datos utilizada.
+La primera celda muestra los datos académicos y la versión del entorno.
 
-**Entrega final prevista: 4 de diciembre de 2026.** Este documento presenta un
-avance funcional que permite continuar incorporando datos y entrenamientos.
+**Entrega final prevista: 4 de diciembre de 2026.** Este documento reproduce
+la jornada del clasificador y sus evaluaciones en local.
 
 El equipo está integrado por Erick Mendoza Mendoza y Daniel Gibran Luciano
 Tellez (construcción y revisión del dataset), Sergio Adriel Muñoz Camarena
@@ -43,12 +42,9 @@ ejemplos por intención **no se cumple con la base sola**: faltan al menos 80
 ejemplos pertinentes y diversos, cinco por categoría. No se completa esa
 diferencia mediante duplicados.
 
-Se evalúan **Naive Bayes** y **regresión logística**, con los mismos datos y
-validación cruzada. Se documenta la versión seleccionada y se identifica su
-estado provisional, aprobado o histórico. Las 80 consultas de referencia ya se han usado durante el
-desarrollo: esta evaluación es reproducible, **no una nueva prueba final ciega**.
-Se requiere otra prueba reservada para afirmar mejoras generalizables después
-de los ajustes.
+Se evalúan **Naive Bayes**, **regresión logística** y **Random Forest** con los
+mismos datos y validación cruzada. El benchmark de desarrollo y la prueba
+reservada se informan por separado.
 
 ## Ejecutar
 
@@ -83,21 +79,21 @@ from src.preprocessing import normalize, tokenize
 from src.current_experiment import build_current_experiment
 get_ipython().run_line_magic('matplotlib', 'inline')
 DOCUMENT_VERSION = None
-protected = ['data/simulation.json', 'data/test.csv', 'data/train.csv', 'web/model.json',
+protected = ['data/simulation.json', 'data/test.csv', 'data/final-test.csv', 'data/train.csv', 'web/model.json',
              'web/simulation/day-15.json', 'data/reference/metrics.json']
 before_hashes = {name: sha256((ROOT/name).read_bytes()).hexdigest() for name in protected}
 team = json.loads((ROOT/'docs/equipo.json').read_text(encoding='utf-8-sig'))
 print('Python', platform.python_version(), '| scikit-learn', sklearn.__version__)
 print('Proyecto:', ROOT.name)
+print('Institución:', team['institucion'], '| Grupo:', team['grupo'])
+print('Fecha de corte:', team['fecha'])
 display(pd.DataFrame(team['roles'])[['nombre', 'funcion', 'alcance']])
 """),
         md("""## 1. Instantánea y protocolo actual
 
-La función siguiente **entrena y calcula** el experimento; no se limita a leer
-métricas guardadas. Congela una instantánea de la base y las aportaciones
-revisadas, compara clasificadores con cinco pliegues y los evalúa en las
-80 consultas de referencia. Las celdas posteriores muestran las operaciones y
-verifican su reproducción.
+Esta celda carga la instantánea congelada y sus métricas. Las celdas siguientes
+reproducen el entrenamiento, la validación cruzada de cinco pliegues y el
+benchmark con el tamaño correspondiente al catálogo de la jornada.
 
 Cada vectorizador se ajusta solo con el entrenamiento del pliegue. Las etiquetas
 de referencia no eligen el ganador de CV ni sustituyen silenciosamente el
@@ -212,7 +208,7 @@ winner = max(cv_results, key=lambda name: (cv_results[name]['f1_macro_mean'], na
 assert winner == experiment['cv_winner']
 print('Ganador por CV:', winner, '| activo en la plataforma:', experiment['active_model'])
 """),
-        md("""## 6. Referencia de 80 consultas y matrices de confusión
+        md("""## 6. Benchmark de desarrollo y matrices de confusión
 
 Se ajustan los clasificadores con todo el entrenamiento. Accuracy es la
 fracción de etiquetas correctas; precision, recall y F1 macro promedian por
@@ -332,18 +328,46 @@ if evidence_path.is_file():
 else:
     print('No hay evidencia actual de diálogo adjunta; ejecutar las pruebas Node por separado.')
 """),
-        md("""## 10. Comprobaciones y conclusiones
+        md("""## 10. Evaluación final reservada
+
+La prueba contiene frases nuevas, separadas del entrenamiento y del benchmark.
+La evaluación oficial se registra una vez por jornada. Esta celda reproduce
+sus métricas después de ajustar el modelo con la instantánea congelada. Los
+casos sintéticos no representan conversaciones de clientes ni una tasa de
+éxito de reparación.
+"""),
+        code("""final = experiment.get('final_evaluation')
+if final:
+    holdout_path = ROOT/final['dataset_path']
+    assert sha256(holdout_path.read_bytes()).hexdigest() == final['dataset_sha256']
+    holdout = pd.read_csv(holdout_path)
+    final_predictions = pipelines[active_model].predict(holdout.text)
+    matched = sum(holdout.intent.to_numpy() == final_predictions)
+    assert len(holdout) == final['total'] and matched == final['correct']
+    precision, recall, f1, _ = precision_recall_fscore_support(holdout.intent, final_predictions,
+                                                               labels=labels, average='macro', zero_division=0)
+    measured = dict(zip(metric_names, (accuracy_score(holdout.intent, final_predictions), precision, recall, f1)))
+    assert all(abs(value - final['metrics'][metric]) < 1e-10 for metric, value in measured.items())
+    print(f\"Evaluación local: {matched}/{final['total']} aciertos.\")
+    print('Origen de consultas:', final['sources'])
+    print('Artefacto:', final['result_path'])
+    display(pd.DataFrame([measured], index=[active_model]))
+    report_matrix = pd.DataFrame(final['metrics']['confusion_matrix'], index=labels, columns=labels)
+    display(report_matrix)
+else:
+    print('No hay un recibo de evaluación final para esta jornada.')
+"""),
+        md("""## 11. Comprobaciones y conclusiones
 
 Los hashes verifican que el experimento no reemplazó datos ni modelos
 protegidos. Sin aportaciones adicionales, el Naive Bayes reproducido debe
 coincidir con el modelo de etapa 15 y su exactitud publicada. Con ejemplos
 nuevos, las métricas corresponden a la instantánea identificada.
 
-**Pendientes de datos y evaluación final:** ampliar las 15 muestras por intención
-de la base hasta al menos 20, revisar su diversidad y aportar una prueba final
-reservada con al menos 50 expresiones nuevas. La referencia de 80 ya conocida
-sigue siendo un benchmark de desarrollo. La baja CV respecto a esa referencia y
-las probabilidades sin calibración limitan la interpretación de sus resultados.
+La sección de distribución verifica el mínimo por intención. Los resultados del
+benchmark y de la evaluación reservada describen conjuntos con composiciones
+distintas. La revisión humana de los datos sintéticos queda por confirmar.
+Las probabilidades sin calibración limitan la interpretación de los resultados.
 Las frases indirectas y las fallas múltiples pueden producir rechazo o error.
 El gestor conserva tres variantes también en el modo breve, mantiene el contexto
 y solicita aclaración cuando no hay evidencia suficiente.

@@ -31,12 +31,22 @@ def verify_delivery():
     full_text = ' '.join(full_text.split())
     for name in experiment['team']['integrantes']:
         assert name in full_text, 'Falta un integrante en el PDF: ' + name
+    notebook_output = '\n'.join(output.get('text', '') for cell in cells for output in cell.outputs if output.output_type == 'stream')
+    for field in ('institucion', 'grupo'):
+        value = experiment['team'].get(field, '')
+        if value and value != 'Por completar':
+            assert value in full_text and value in notebook_output
     for name in experiment['models']:
         value = experiment['models'][name]
         assert f"{100 * value['accuracy']:.2f}%" in full_text
         assert sum(map(sum, value['confusion_matrix'])) == value['total']
     assert len(experiment['team']['roles']) == 4
     assert '4 de diciembre de 2026' in full_text
+    final = experiment.get('final_evaluation')
+    if final:
+        assert final == document.get('final_evaluation')
+        score = f"{final['correct']}/{final['total']} aciertos"
+        assert score in full_text and score in notebook_output
     version_id = experiment.get('version_id')
     if version_id:
         registry = Registry()
@@ -50,6 +60,7 @@ def verify_delivery():
         'pdf_pages': len(pdf.pages), 'main_content_pages': document['main_content_pages'],
         'active_model': experiment['active_model'],
         'active_accuracy': experiment['models'][experiment['active_model']]['accuracy'],
+        'final_accuracy': final['metrics']['accuracy'] if final else None,
         'four_members_present': True, 'active_artifacts_verified': bool(version_id),
         'artifact_hashes': {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in artifacts},
     }

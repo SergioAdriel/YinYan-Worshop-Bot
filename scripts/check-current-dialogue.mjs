@@ -56,8 +56,17 @@ run('Una expresión ambigua solicita aclaración', ['No funciona'], (c, t) => {
 });
 run('Una receta fuera del dominio no se contesta como soporte',
   ['Escríbeme una receta de pastel de chocolate'], (c, t) => {
-    assert.ok(['aclaracion', 'desconocida'].includes(t[0].response.intent));
+    assert.equal(t[0].response.intent, 'fuera_contexto');
     assert.equal(c.state.issue, null);
+  });
+run('El caso de pantalla continúa después de la orientación y de mensajes no relacionados',
+  ['la pantalla de mi celular se apago', 'esta negra', 'despues de un golpe', 'No parece que sea el brillo', 'no', 'papaya', 'papaya}'], (c, t) => {
+    assert.equal(t[2].response.context.stage, 'orientacion');
+    for (const {response} of t.slice(3)) {
+      assert.equal(response.context.device, 'celular');
+      assert.equal(response.context.issue, 'pantalla');
+      assert.match(response.text, /pantalla.*celular.*¿/);
+    }
   });
 run('El parpadeo se aclara y conserva el celular durante tres turnos',
   ['mi telefono parpadia', 'Solo parpadea la pantalla', 'Sí'], (c, t) => {

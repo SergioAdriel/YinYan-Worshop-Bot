@@ -88,7 +88,10 @@ export function createWorkflowRegistry(project,runtime){
         const normalized=text=>(text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[]).filter(word=>!stop.has(word)).map(word=>lemmas[word]||word).join(' ');
         const pairs=records.map(row=>[normalized(row[index]),row[intentIndex]]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]<b[1]?-1:a[1]>b[1]?1:0);
         const hash=createHash('sha256').update(JSON.stringify(pairs)).digest('hex'),receipt=await read(resolve(folder,'final-receipts',`${hash}.json`),{});
-        finalVerified=receipt.status==='completed'&&receipt.run_id===await activeId();
+        if (receipt.status==='completed'&&receipt.run_id===await activeId()) {
+          const result=await read(resolve(runFolder(receipt.run_id),`final-evaluation-${hash}.json`),{});
+          finalVerified=result.run_id===receipt.run_id&&result.dataset_canonical_sha256===hash;
+        }
       }
     }catch(error){if(error.code!=='ENOENT')throw error;}
     const verified=await evidence();
@@ -96,7 +99,7 @@ export function createWorkflowRegistry(project,runtime){
       {id:'dataset',title:'20 ejemplos por intención',status:missing?'Pendiente de datos':'Cumplido',evidence:`Faltan ${missing} ejemplos aprobados.`},
       {id:'pln',title:'PLN e inferencia consistente',status:'Cumplido',evidence:'Tokenizador compartido, TF-IDF y comprobación de exportación en cada jornada.'},
       {id:'models',title:'Dos clasificadores y selección',status:history.versions.some(row=>row.status==='succeeded'&&Object.keys(row.models||{}).length>=2&&row.cv?.naive_bayes&&row.cv?.logistic_regression)?'Cumplido':'Pendiente de verificación',evidence:'CV estratificada de cinco pliegues; selección por F1 macro. Las referencias con un solo algoritmo no acreditan esta comparación.'},
-      {id:'final',title:'Prueba final independiente',status:final_size<50?'Pendiente de datos':finalVerified?'Cumplido':'Pendiente de verificación',evidence:`${final_size}/50 consultas; evaluación explícita por versión y recibo de apertura.`},
+      {id:'final',title:'Prueba final independiente',status:final_size<50?'Pendiente de datos':finalVerified?'Cumplido':'Pendiente de verificación',evidence:`${final_size} consultas reservadas. Mínimo: 50. La evaluación queda ligada a su jornada.`},
       {id:'context',title:'Contexto, variantes y reinicio',status:verified.context?'Cumplido':'Pendiente de verificación',evidence:'Pruebas funcionales de la versión y hashes de código en reports/.'},
       {id:'documents',title:'Notebook y PDF de la versión',status:verified.documents?'Cumplido':'Pendiente de verificación',evidence:'Notebook ejecutado, PDF verificado y hashes de la versión activa.'}]};
   }

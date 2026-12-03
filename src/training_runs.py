@@ -516,6 +516,7 @@ class Registry:
             result = {'run_id': run_id, 'dataset_sha256': file_hash, 'dataset_canonical_sha256': semantic_hash, 'evaluated_at': now(), 'author': author,
                       'scope': 'Evaluación final explícita; no usada en selección ni entrenamiento.',
                       'metrics': metric_bundle([row['intent'] for row in rows], predicted, run['labels']), 'total': len(rows),
+                      'sources': dict(Counter(row.get('source') or 'sin especificar' for row in rows)),
                       'predictions': [{'text': row['text'], 'expected': row['intent'], 'predicted': value} for row, value in zip(rows, predicted)]}
             result['errors'] = [{'text': row['text'], 'expected': row['intent'], 'predicted': value,
                                  'interpretation': explain_error(row['text'], row['intent'], value)} for row, value in zip(rows, predicted) if row['intent'] != value]
@@ -619,16 +620,30 @@ def verified_evidence(registry):
             'documents': documents}
 
 
-def final_evidence(registry):
+def final_evaluation_for_version(registry, run_id, *, archived=False):
+    if not run_id:
+        return None
     path = final_test_path()
-    if not path.is_file() or not registry.active_id():
-        return False
+    archived_path = registry.run_folder(run_id) / 'final-test.csv'
+    if archived and archived_path.is_file():
+        path = archived_path
+    if not path.is_file():
+        return None
     from src.preprocessing import tokenize
     with path.open(encoding='utf-8-sig', newline='') as stream:
         pairs = [[' '.join(tokenize(row.get('text', ''))), row.get('intent', '')] for row in csv.DictReader(stream) if row.get('text', '').strip()]
     semantic_hash = sha256(canonical(sorted(pairs)).encode()).hexdigest()
     receipt = read_json(registry.folder / 'final-receipts' / f'{semantic_hash}.json', {})
-    return receipt.get('status') == 'completed' and receipt.get('run_id') == registry.active_id()
+    if receipt.get('status') != 'completed' or receipt.get('run_id') != run_id:
+        return None
+    result_path = registry.run_folder(run_id) / f'final-evaluation-{semantic_hash}.json'
+    result = read_json(result_path, {})
+    if result.get('run_id') != run_id or result.get('dataset_canonical_sha256') != semantic_hash:
+        return None
+    return {'total': result['total'], 'correct': sum(row['expected'] == row['predicted'] for row in result['predictions']),
+            'metrics': result['metrics'], 'sources': result.get('sources', {}), 'evaluated_at': result['evaluated_at'],
+            'dataset_sha256': result['dataset_sha256'], 'dataset_path': os.path.relpath(path, ROOT).replace('\\', '/'),
+            'result_path': result_path.relative_to(registry.folder).as_posix()}
 
 
 def progress(snapshot, runtime=None):
@@ -650,17 +665,17 @@ def progress(snapshot, runtime=None):
     final_size = final_test_size()
     active = registry.active()
     verified = verified_evidence(registry)
-    final_verified = final_evidence(registry)
+    final = final_evaluation_for_version(registry, registry.active_id())
     return {'counts': {'base': len(base), 'total': len(base) + len(extra), 'approved': len(base) + states['approved'],
                        'approved_additional': states['approved'], 'pending': states['pending'], 'rejected': states['rejected']},
             'per_intent': per_intent, 'intents': labels, 'missing_examples_total': missing,
             'dataset_version': snapshot.get('approved_revision', snapshot.get('revision')),
-            'active': active, 'last_training': versions[0] if versions else None, 'final_test_size': final_size,
+            'active': active, 'last_training': versions[0] if versions else None, 'final_test_size': final_size, 'final_evaluation': final,
             'rubric': [
                 {'id': 'dataset', 'title': '20 ejemplos por intención', 'status': 'Pendiente de datos' if missing else 'Cumplido', 'evidence': f'Faltan {missing} ejemplos aprobados.'},
                 {'id': 'pln', 'title': 'PLN e inferencia consistente', 'status': 'Cumplido', 'evidence': 'Tokenizador compartido, TF-IDF y comprobación de exportación en cada jornada.'},
                 {'id': 'models', 'title': 'Dos clasificadores y selección', 'status': 'Cumplido' if any(row['status'] == 'succeeded' for row in versions) else 'Pendiente de verificación', 'evidence': 'CV estratificada de cinco pliegues; selección por F1 macro.'},
-                {'id': 'final', 'title': 'Prueba final independiente', 'status': 'Pendiente de datos' if final_size < 50 else 'Cumplido' if final_verified else 'Pendiente de verificación', 'evidence': f'{final_size}/50 consultas; evaluación explícita por versión y recibo de apertura.'},
+                {'id': 'final', 'title': 'Prueba final independiente', 'status': 'Pendiente de datos' if final_size < 50 else 'Cumplido' if final else 'Pendiente de verificación', 'evidence': f'{final_size} consultas reservadas; evaluación explícita por versión y recibo de apertura.'},
                 {'id': 'context', 'title': 'Contexto, variantes y reinicio', 'status': 'Cumplido' if verified['context'] else 'Pendiente de verificación', 'evidence': 'Pruebas funcionales de la versión y hashes de código en reports/.'},
                 {'id': 'documents', 'title': 'Notebook y PDF de la versión', 'status': 'Cumplido' if verified['documents'] else 'Pendiente de verificación', 'evidence': 'Notebook ejecutado, PDF verificado y hashes de la versión activa.'},
             ]}
@@ -681,6 +696,7 @@ def load_run_for_documents(version_id=None, runtime=None):
     snapshot = read_json(registry.run_folder(version_id) / 'snapshot.json')
     run.update(generated_at=run['finished_at'], active_model=run['selected_model'], active_matches_cv_winner=run['selected_model'] == run['cv_winner'],
                version_id=run['id'], registry_active_id=registry.active_id(), model_path=str(registry.run_folder(version_id) / 'model.json'),
+               final_evaluation=final_evaluation_for_version(registry, version_id, archived=True),
                snapshot_data={**snapshot, 'evaluation': read_json(registry.run_folder(version_id) / 'benchmark.json')},
                team=read_json(ROOT / 'docs/equipo.json'),
                provenance={'base': 'Base sintética conservada, con sus fechas originales.', 'additional': 'Solo aportaciones aprobadas presentes en la instantánea de esta jornada.',

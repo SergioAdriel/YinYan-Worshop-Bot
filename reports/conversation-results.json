@@ -1,7 +1,7 @@
 {
   "scope": "20 pruebas deterministas aíslan el gestor con clasificación inyectada; 9 pruebas de integración utilizan el modelo supervisado realmente entrenado. source distingue cada caso. realConversations conserva evidencia de respuestas reales.",
-  "total": 29,
-  "passed": 29,
+  "total": 30,
+  "passed": 30,
   "failed": 0,
   "cases": [
     {
@@ -140,8 +140,13 @@
       "passed": true
     },
     {
-      "name": "Modelo real: una receta recibe rechazo o redirección explícita al soporte",
+      "name": "Modelo real: Fuera de contexto permite retomar el diagnóstico",
       "source": "real_model",
+      "passed": true
+    },
+    {
+      "name": "La predicción fuera de contexto respeta síntomas y respuestas breves",
+      "source": "deterministic",
       "passed": true
     },
     {
@@ -159,7 +164,7 @@
           "response": {
             "text": "Vamos a revisar las señales de encendido. Al intentar encenderlo, ¿hay alguna luz, vibración o sonido?",
             "intent": "encendido",
-            "confidence": 0.6875,
+            "confidence": 0.7916666666666666,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -180,7 +185,7 @@
           "response": {
             "text": "Gracias. Seguimos con tu computadora: ¿Ya probaste otro enchufe y un cargador compatible en buen estado?",
             "intent": "encendido",
-            "confidence": 0.6875,
+            "confidence": 0.7708333333333334,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -201,7 +206,7 @@
           "response": {
             "text": "Para tu computadora, con el problema de no enciende: Una falla de encendido puede venir del cargador, batería o circuitos internos. Limita las pruebas a conexiones externas compatibles; si no cambia, hace falta diagnóstico en taller antes de reemplazar piezas.\n\nEsto es orientación inicial, no un diagnóstico confirmado. Puedes copiar el resumen de esta conversación y compartirlo con el taller por Instagram.",
             "intent": "encendido",
-            "confidence": 0.6458333333333334,
+            "confidence": 0.7708333333333334,
             "accepted": true,
             "actions": [
               {
@@ -226,7 +231,7 @@
           "response": {
             "text": "Si tu computadora sigue con el problema de no enciende después de las comprobaciones, solicita revisión física. Si no hay ninguna señal, revisa solo el enchufe y un cable o cargador compatible en buen estado. Si hay luz o sonido pero no imagen, la revisión debe concentrarse en la pantalla o salida de video. No abras la fuente ni hagas puentes eléctricos.",
             "intent": "encendido",
-            "confidence": 0.6041666666666666,
+            "confidence": 0.75,
             "accepted": true,
             "actions": [
               {
@@ -253,18 +258,18 @@
           "expected": "rendimiento",
           "prediction": {
             "intent": "rendimiento",
-            "confidence": 0.3958333333333333,
-            "margin": 0.24999999999999997,
+            "confidence": 0.3125,
+            "margin": 0.125,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "rendimiento",
-                "confidence": 0.3958333333333333
+                "confidence": 0.3125
               },
               {
                 "intent": "software",
-                "confidence": 0.14583333333333334
+                "confidence": 0.1875
               },
               {
                 "intent": "temperatura",
@@ -273,19 +278,20 @@
             ],
             "probabilities": [
               0.041666666666666664,
-              0.020833333333333332,
-              0.0625,
               0,
-              0.10416666666666667,
               0.041666666666666664,
               0,
+              0.041666666666666664,
               0,
               0.020833333333333332,
-              0.020833333333333332,
               0,
-              0.3958333333333333,
               0.020833333333333332,
-              0.14583333333333334,
+              0.08333333333333333,
+              0,
+              0.10416666666666667,
+              0.3125,
+              0.020833333333333332,
+              0.1875,
               0,
               0.125
             ],
@@ -300,7 +306,7 @@
           "response": {
             "text": "Vamos a ubicar cuándo se vuelve lento. ¿La lentitud afecta a todo el equipo o solo a un programa, juego o página?",
             "intent": "rendimiento",
-            "confidence": 0.3958333333333333,
+            "confidence": 0.3125,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -321,41 +327,42 @@
           "expected": "carga",
           "prediction": {
             "intent": "carga",
-            "confidence": 0.5208333333333334,
-            "margin": 0.4166666666666667,
+            "confidence": 0.4375,
+            "margin": 0.3125,
             "knownRatio": 0.75,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "carga",
-                "confidence": 0.5208333333333334
+                "confidence": 0.4375
               },
               {
-                "intent": "contacto",
-                "confidence": 0.10416666666666667
+                "intent": "liquidos",
+                "confidence": 0.125
               },
               {
-                "intent": "pantalla",
-                "confidence": 0.10416666666666667
+                "intent": "software",
+                "confidence": 0.125
               }
             ],
             "probabilities": [
-              0.020833333333333332,
-              0.041666666666666664,
-              0.5208333333333334,
-              0,
-              0.10416666666666667,
               0,
               0.041666666666666664,
+              0.4375,
               0,
               0.08333333333333333,
-              0.10416666666666667,
               0,
               0.041666666666666664,
+              0,
+              0,
+              0.125,
+              0.0625,
               0.020833333333333332,
+              0.041666666666666664,
+              0.020833333333333332,
+              0.125,
               0,
-              0,
-              0.020833333333333332
+              0
             ],
             "tokens": [
               "telefono",
@@ -368,7 +375,7 @@
           "response": {
             "text": "Revisemos la carga sin abrir el equipo. ¿Aparece el indicador de carga al conectar un cable y cargador compatibles?",
             "intent": "carga",
-            "confidence": 0.5208333333333334,
+            "confidence": 0.4375,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -390,7 +397,7 @@
           "prediction": {
             "intent": "conexion",
             "confidence": 0.5,
-            "margin": 0.3958333333333333,
+            "margin": 0.33333333333333337,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
@@ -400,30 +407,31 @@
               },
               {
                 "intent": "encendido",
-                "confidence": 0.10416666666666667
+                "confidence": 0.16666666666666666
               },
               {
-                "intent": "rendimiento",
+                "intent": "ayuda",
                 "confidence": 0.08333333333333333
               }
             ],
             "probabilities": [
-              0.020833333333333332,
-              0,
-              0.0625,
-              0.5,
-              0.0625,
-              0,
-              0,
-              0.10416666666666667,
-              0,
-              0.020833333333333332,
               0,
               0.08333333333333333,
-              0,
               0.020833333333333332,
+              0.5,
+              0.020833333333333332,
+              0,
+              0,
+              0.16666666666666666,
+              0.020833333333333332,
+              0,
+              0,
+              0,
               0.041666666666666664,
-              0.08333333333333333
+              0,
+              0.08333333333333333,
+              0.020833333333333332,
+              0.041666666666666664
             ],
             "tokens": [
               "no",
@@ -459,39 +467,40 @@
           "expected": "pantalla",
           "prediction": {
             "intent": "pantalla",
-            "confidence": 0.5,
-            "margin": 0.375,
+            "confidence": 0.625,
+            "margin": 0.5416666666666666,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "pantalla",
-                "confidence": 0.5
+                "confidence": 0.625
               },
               {
-                "intent": "liquidos",
-                "confidence": 0.125
+                "intent": "almacenamiento",
+                "confidence": 0.08333333333333333
               },
               {
-                "intent": "conexion",
-                "confidence": 0.10416666666666667
+                "intent": "presupuesto",
+                "confidence": 0.08333333333333333
               }
             ],
             "probabilities": [
+              0.08333333333333333,
               0,
               0,
-              0.020833333333333332,
-              0.10416666666666667,
-              0.020833333333333332,
-              0,
-              0.020833333333333332,
-              0,
-              0.125,
-              0.5,
-              0.10416666666666667,
-              0.020833333333333332,
-              0.020833333333333332,
               0.0625,
+              0,
+              0,
+              0.020833333333333332,
+              0,
+              0,
+              0.041666666666666664,
+              0.625,
+              0.08333333333333333,
+              0.041666666666666664,
+              0,
+              0.041666666666666664,
               0,
               0
             ],
@@ -505,7 +514,7 @@
           "response": {
             "text": "Vamos a revisar las señales de imagen sin desmontar nada. ¿La pantalla está negra, tiene líneas o muestra imagen pero no responde al tacto?",
             "intent": "pantalla",
-            "confidence": 0.5,
+            "confidence": 0.625,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -531,7 +540,7 @@
           "response": {
             "text": "Dime qué equipo tienes y qué ocurre exactamente: por ejemplo, si no enciende, no carga o falla la pantalla.",
             "intent": "aclaracion",
-            "confidence": 0.2708333333333333,
+            "confidence": 0.25,
             "accepted": false,
             "actions": [],
             "suggestions": [
@@ -551,10 +560,10 @@
         {
           "user": "¿Quién ganó el partido de fútbol?",
           "response": {
-            "text": "Solo puedo orientar sobre fallas de computadoras, celulares y consolas. ¿Qué problema presenta tu equipo?",
-            "intent": "desconocida",
-            "confidence": 0.3958333333333333,
-            "accepted": false,
+            "text": "Puedo ayudarte con fallas de computadoras, celulares y consolas. Cuéntame qué le pasa a tu equipo.",
+            "intent": "fuera_contexto",
+            "confidence": 0.3125,
+            "accepted": true,
             "actions": [],
             "suggestions": [],
             "context": {
@@ -575,7 +584,7 @@
           "response": {
             "text": "El costo depende del equipo, el diagnóstico y las piezas necesarias. No tengo una tarifa confirmada ni puedo emitir una cotización. Contacta a YinYan Workshop por Instagram y comparte el modelo y el resumen de la falla.",
             "intent": "presupuesto",
-            "confidence": 0.8125,
+            "confidence": 0.8541666666666666,
             "accepted": true,
             "actions": [
               {
@@ -600,7 +609,7 @@
           "response": {
             "text": "Contacta a @yinyan_workshop en Instagram para confirmar ubicación y horario. No tengo esos datos verificados.",
             "intent": "contacto",
-            "confidence": 0.3541666666666667,
+            "confidence": 0.2916666666666667,
             "accepted": false,
             "actions": [
               {
@@ -648,7 +657,7 @@
           "response": {
             "text": "Necesito una consulta completa para interpretar esa respuesta. Dime qué equipo tienes y qué falla presenta.",
             "intent": "aclaracion",
-            "confidence": 0.3125,
+            "confidence": 0.22916666666666666,
             "accepted": false,
             "actions": [],
             "suggestions": [
@@ -673,41 +682,42 @@
           "expected": "rendimiento",
           "prediction": {
             "intent": "rendimiento",
-            "confidence": 0.5416666666666666,
-            "margin": 0.41666666666666663,
+            "confidence": 0.5625,
+            "margin": 0.4583333333333333,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "rendimiento",
-                "confidence": 0.5416666666666666
+                "confidence": 0.5625
+              },
+              {
+                "intent": "presupuesto",
+                "confidence": 0.10416666666666667
               },
               {
                 "intent": "contacto",
-                "confidence": 0.125
-              },
-              {
-                "intent": "ayuda",
                 "confidence": 0.08333333333333333
               }
             ],
             "probabilities": [
-              0.020833333333333332,
+              0,
+              0.0625,
+              0,
+              0,
               0.08333333333333333,
-              0.020833333333333332,
-              0,
-              0.125,
-              0,
-              0,
-              0.020833333333333332,
-              0.020833333333333332,
-              0.020833333333333332,
-              0.041666666666666664,
-              0.5416666666666666,
-              0,
               0,
               0.041666666666666664,
-              0.0625
+              0,
+              0,
+              0.0625,
+              0,
+              0.10416666666666667,
+              0.5625,
+              0.020833333333333332,
+              0.020833333333333332,
+              0,
+              0.041666666666666664
             ],
             "tokens": [
               "computadora",
@@ -718,7 +728,7 @@
           "response": {
             "text": "Vamos a ubicar cuándo se vuelve lento. ¿La lentitud afecta a todo el equipo o solo a un programa, juego o página?",
             "intent": "rendimiento",
-            "confidence": 0.5416666666666666,
+            "confidence": 0.5625,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -740,7 +750,7 @@
           "prediction": {
             "intent": "carga",
             "confidence": 0.7708333333333334,
-            "margin": 0.6666666666666667,
+            "margin": 0.6875,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
@@ -750,29 +760,30 @@
               },
               {
                 "intent": "almacenamiento",
-                "confidence": 0.10416666666666667
+                "confidence": 0.08333333333333333
               },
               {
-                "intent": "conexion",
-                "confidence": 0.08333333333333333
+                "intent": "presupuesto",
+                "confidence": 0.0625
               }
             ],
             "probabilities": [
-              0.10416666666666667,
-              0,
-              0.7708333333333334,
               0.08333333333333333,
               0,
+              0.7708333333333334,
               0,
+              0,
+              0,
+              0,
+              0.041666666666666664,
+              0,
+              0.020833333333333332,
+              0,
+              0.0625,
               0,
               0,
               0,
               0.020833333333333332,
-              0,
-              0.020833333333333332,
-              0,
-              0,
-              0,
               0
             ],
             "tokens": [
@@ -831,9 +842,10 @@
               0,
               0,
               0,
-              0,
-              0,
               0.020833333333333332,
+              0,
+              0,
+              0,
               0,
               0,
               0,
@@ -873,40 +885,41 @@
           "expected": "encendido",
           "prediction": {
             "intent": "encendido",
-            "confidence": 0.6875,
-            "margin": 0.5833333333333334,
+            "confidence": 0.7916666666666666,
+            "margin": 0.7291666666666666,
             "knownRatio": 1,
             "accepted": true,
             "alternatives": [
               {
                 "intent": "encendido",
-                "confidence": 0.6875
+                "confidence": 0.7916666666666666
               },
               {
-                "intent": "sonido",
-                "confidence": 0.10416666666666667
+                "intent": "pantalla",
+                "confidence": 0.0625
               },
               {
                 "intent": "almacenamiento",
-                "confidence": 0.0625
+                "confidence": 0.041666666666666664
               }
             ],
             "probabilities": [
-              0.0625,
+              0.041666666666666664,
+              0.020833333333333332,
               0,
               0.020833333333333332,
+              0,
+              0,
+              0,
+              0.7916666666666666,
+              0,
+              0,
+              0.0625,
               0.041666666666666664,
               0,
               0,
               0,
-              0.6875,
-              0,
-              0.0625,
-              0,
               0.020833333333333332,
-              0,
-              0,
-              0.10416666666666667,
               0
             ],
             "tokens": [
@@ -919,7 +932,7 @@
           "response": {
             "text": "Vamos a revisar las señales de encendido. Al intentar encenderlo, ¿hay alguna luz, vibración o sonido?",
             "intent": "encendido",
-            "confidence": 0.6875,
+            "confidence": 0.7916666666666666,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -939,42 +952,43 @@
           "text": "El control de mi consola no responde",
           "expected": "controles",
           "prediction": {
-            "intent": "encendido",
-            "confidence": 0.2708333333333333,
-            "margin": 0.020833333333333315,
+            "intent": "controles",
+            "confidence": 0.3541666666666667,
+            "margin": 0.10416666666666669,
             "knownRatio": 1,
-            "accepted": false,
+            "accepted": true,
             "alternatives": [
               {
-                "intent": "encendido",
-                "confidence": 0.2708333333333333
+                "intent": "controles",
+                "confidence": 0.3541666666666667
               },
               {
-                "intent": "controles",
+                "intent": "encendido",
                 "confidence": 0.25
               },
               {
                 "intent": "sonido",
-                "confidence": 0.16666666666666666
+                "confidence": 0.10416666666666667
               }
             ],
             "probabilities": [
-              0.10416666666666667,
+              0.08333333333333333,
               0.020833333333333332,
               0,
-              0.10416666666666667,
+              0.08333333333333333,
+              0,
+              0.3541666666666667,
               0,
               0.25,
               0,
-              0.2708333333333333,
               0.020833333333333332,
-              0.0625,
+              0.020833333333333332,
               0,
+              0.020833333333333332,
               0,
-              0,
-              0,
-              0.16666666666666666,
-              0
+              0.020833333333333332,
+              0.10416666666666667,
+              0.020833333333333332
             ],
             "tokens": [
               "control",
@@ -985,21 +999,20 @@
             "model": "random_forest"
           },
           "response": {
-            "text": "No entendí bien esa consulta. Dime qué le pasa a tu computadora, celular o consola, o elige una de las opciones.",
-            "intent": "desconocida",
-            "confidence": 0.2708333333333333,
-            "accepted": false,
+            "text": "Vamos a revisar la conexión y respuesta del control. ¿El control no se conecta o se conecta y fallan botones o palancas?",
+            "intent": "controles",
+            "confidence": 0.3541666666666667,
+            "accepted": true,
             "actions": [],
             "suggestions": [
-              "No enciende",
-              "No carga",
-              "Falla la pantalla",
-              "Se reinicia y sale el logo"
+              "Sí",
+              "No",
+              "No estoy seguro"
             ],
             "context": {
-              "device": null,
-              "issue": null,
-              "stage": "inicio"
+              "device": "consola",
+              "issue": "controles",
+              "stage": "pregunta_1"
             },
             "safety": false
           }
@@ -1035,7 +1048,7 @@
           "response": {
             "text": "Gracias. Seguimos con tu celular: ¿El cable o el conector tienen daño visible, suciedad o se desconectan al moverlos?",
             "intent": "carga",
-            "confidence": 0.7291666666666666,
+            "confidence": 0.6666666666666666,
             "accepted": true,
             "actions": [],
             "suggestions": [
@@ -1056,7 +1069,7 @@
           "response": {
             "text": "Para tu celular, con el problema de carga o batería: Comprueba únicamente conexiones externas y accesorios compatibles. Si el porcentaje no sube, se apaga al desconectarlo o el puerto está flojo, requiere revisión física; no se puede determinar la pieza solo por chat.\n\nEsto es orientación inicial, no un diagnóstico confirmado. Puedes copiar el resumen de esta conversación y compartirlo con el taller por Instagram.",
             "intent": "carga",
-            "confidence": 0.7291666666666666,
+            "confidence": 0.6666666666666666,
             "accepted": true,
             "actions": [
               {
@@ -1084,12 +1097,16 @@
         {
           "user": "Dame una receta de pastel",
           "response": {
-            "text": "Solo puedo orientar sobre fallas de computadoras, celulares y consolas. ¿Qué problema presenta tu equipo?",
-            "intent": "desconocida",
-            "confidence": 0.3125,
-            "accepted": false,
+            "text": "Sigamos con la falla de carga o batería de tu celular. ¿Aparece el indicador de carga al conectar un cable y cargador compatibles?",
+            "intent": "fuera_contexto",
+            "confidence": 0.2916666666666667,
+            "accepted": true,
             "actions": [],
-            "suggestions": [],
+            "suggestions": [
+              "Sí",
+              "No",
+              "No estoy seguro"
+            ],
             "context": {
               "device": "celular",
               "issue": "carga",
@@ -1097,9 +1114,113 @@
             },
             "safety": false
           }
+        },
+        {
+          "user": "¿Cuál es la capital de Argentina?",
+          "response": {
+            "text": "Sigamos con la falla de carga o batería de tu celular. ¿Aparece el indicador de carga al conectar un cable y cargador compatibles?",
+            "intent": "fuera_contexto",
+            "confidence": 0.3125,
+            "accepted": true,
+            "actions": [],
+            "suggestions": [
+              "Sí",
+              "No",
+              "No estoy seguro"
+            ],
+            "context": {
+              "device": "celular",
+              "issue": "carga",
+              "stage": "pregunta_1"
+            },
+            "safety": false
+          }
+        },
+        {
+          "user": "¿Qué significa la fotosíntesis?",
+          "response": {
+            "text": "Sigamos con la falla de carga o batería de tu celular. ¿Aparece el indicador de carga al conectar un cable y cargador compatibles?",
+            "intent": "fuera_contexto",
+            "confidence": 0.2708333333333333,
+            "accepted": true,
+            "actions": [],
+            "suggestions": [
+              "Sí",
+              "No",
+              "No estoy seguro"
+            ],
+            "context": {
+              "device": "celular",
+              "issue": "carga",
+              "stage": "pregunta_1"
+            },
+            "safety": false
+          }
+        },
+        {
+          "user": "¿Qué películas de terror recomiendas?",
+          "response": {
+            "text": "Sigamos con la falla de carga o batería de tu celular. ¿Aparece el indicador de carga al conectar un cable y cargador compatibles?",
+            "intent": "fuera_contexto",
+            "confidence": 0.3125,
+            "accepted": true,
+            "actions": [],
+            "suggestions": [
+              "Sí",
+              "No",
+              "No estoy seguro"
+            ],
+            "context": {
+              "device": "celular",
+              "issue": "carga",
+              "stage": "pregunta_1"
+            },
+            "safety": false
+          }
+        },
+        {
+          "user": "Mi lavadora no enciende",
+          "response": {
+            "text": "Sigamos con la falla de carga o batería de tu celular. ¿Aparece el indicador de carga al conectar un cable y cargador compatibles?",
+            "intent": "fuera_contexto",
+            "confidence": 0.6875,
+            "accepted": true,
+            "actions": [],
+            "suggestions": [
+              "Sí",
+              "No",
+              "No estoy seguro"
+            ],
+            "context": {
+              "device": "celular",
+              "issue": "carga",
+              "stage": "pregunta_1"
+            },
+            "safety": false
+          }
+        },
+        {
+          "user": "No aparece el indicador de carga",
+          "response": {
+            "text": "Gracias. Seguimos con tu celular: ¿El cable o el conector tienen daño visible, suciedad o se desconectan al moverlos?",
+            "intent": "carga",
+            "confidence": 0.6666666666666666,
+            "accepted": true,
+            "actions": [],
+            "suggestions": [
+              "Sí",
+              "No",
+              "No estoy seguro"
+            ],
+            "context": {
+              "device": "celular",
+              "issue": "carga",
+              "stage": "pregunta_2"
+            },
+            "safety": false
+          }
         }
-      ],
-      "note": "El clasificador puede asignar ayuda a peticiones genéricas; el gestor redirige al soporte sin inventar una respuesta fuera del dominio."
+      ]
     },
     {
       "scenario": "liquidos_contexto_seguro",
@@ -1109,7 +1230,7 @@
           "response": {
             "text": "Si cayó líquido, deja de usarlo, apágalo si es posible sin riesgo y desconecta la alimentación externa. No lo cargues, no uses secadora y no lo metas en arroz. No intentes encenderlo para comprobar si funciona. Necesita revisión física cuanto antes.",
             "intent": "liquidos",
-            "confidence": 0.875,
+            "confidence": 0.8541666666666666,
             "accepted": true,
             "actions": [
               {
@@ -1131,7 +1252,7 @@
           "response": {
             "text": "Un equipo mojado no debe volver a encenderse ni cargarse para probarlo. Desconecta solo lo que puedas hacer con seguridad, evita calor y arroz, y solicita revisión. No puedo evaluar corrosión o daño interno desde el chat.",
             "intent": "liquidos",
-            "confidence": 0.375,
+            "confidence": 0.3958333333333333,
             "accepted": true,
             "actions": [
               {
@@ -1153,7 +1274,7 @@
           "response": {
             "text": "Abre el perfil de Instagram de YinYan Workshop para coordinar la revisión. Comparte el tipo de equipo, modelo y resumen del síntoma; el taller confirmará los siguientes pasos.",
             "intent": "contacto",
-            "confidence": 0.75,
+            "confidence": 0.7083333333333334,
             "accepted": true,
             "actions": [
               {

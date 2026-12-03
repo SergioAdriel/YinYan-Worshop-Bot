@@ -1,9 +1,12 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+set "YINYAN_ENABLE_OPENAI="
+if /i "%~1"=="--openai" set "YINYAN_ENABLE_OPENAI=1"
 title YinYan Workshop - Chatbot local
 echo.
-echo YinYan Workshop - Ejecucion local, sin internet
+echo YinYan Workshop - Ejecucion local
+if not defined YINYAN_ENABLE_OPENAI echo Modo sin internet.
 echo El navegador se abrira cuando el servidor este listo.
 echo Manten esta ventana abierta mientras usas el chatbot.
 echo.

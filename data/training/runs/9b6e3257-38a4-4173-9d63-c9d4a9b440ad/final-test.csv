@@ -1,0 +1,52 @@
+text,intent,source
+"Buenos días, qué gusto encontrarles por aquí.",saludo,sintetica_codex
+"Hola, buen día al equipo de YinYan.",saludo,sintetica_codex
+"Qué onda, paso primero a saludarlos.",saludo,sintetica_codex
+"Me despido por ahora, que les vaya muy bien.",despedida,sintetica_codex
+"Ya me retiro, gracias por el rato y hasta luego.",despedida,sintetica_codex
+"Eso es todo de mi parte, nos vemos mañana.",despedida,sintetica_codex
+"¿Me explicas qué fallas sabe atender este chat?",ayuda,sintetica_codex
+"Es mi primera vez aquí, ¿cómo uso el asistente?",ayuda,sintetica_codex
+"¿Qué clase de orientación puedo pedirle al bot?",ayuda,sintetica_codex
+"Pulso encendido en la portátil y no reacciona ni el indicador.",encendido,sintetica_codex
+"La consola se quedó apagada y el botón ya no logra arrancarla.",encendido,sintetica_codex
+"Mi teléfono no prende ni vibra cuando mantengo presionado el botón.",encendido,sintetica_codex
+"La tableta marca que está conectada, pero el porcentaje de batería no sube.",carga,sintetica_codex
+"El teléfono solo carga si dejo el cable inclinado hacia arriba.",carga,sintetica_codex
+"Cada vez que conecto la laptop aparece el icono de carga y se quita al instante.",carga,sintetica_codex
+"Aunque no esté jugando, la consola se calienta tanto que la carcasa quema al tocarla.",temperatura,sintetica_codex
+"A los quince minutos de videollamada la laptop está hirviendo por las rejillas.",temperatura,sintetica_codex
+"Mi celular empieza a calentarse mucho cuando uso la cámara y sale un aviso térmico.",temperatura,sintetica_codex
+"En mi computadora pasan varios segundos entre pulsar una tecla y ver la letra.",rendimiento,sintetica_codex
+"Abrir el explorador de archivos en la portátil tarda muchísimo, aunque al final sí abre.",rendimiento,sintetica_codex
+"La consola responde muy lento hasta para moverme por los menús.",rendimiento,sintetica_codex
+"El teléfono encuentra la red de casa, pero el Wi-Fi se desconecta a cada rato.",conexion,sintetica_codex
+"En la laptop se queda cargando cualquier página; los demás equipos sí tienen internet.",conexion,sintetica_codex
+"La consola dice que no hay acceso a internet aunque reconoce el cable de red.",conexion,sintetica_codex
+"El celular sigue vibrando, pero después de la caída no se ve nada en la pantalla.",pantalla,sintetica_codex
+"Al prender la computadora aparecen franjas verdes sobre toda la imagen.",pantalla,sintetica_codex
+"La pantalla de la tableta muestra imagen normal, pero el lado derecho ya no detecta el toque.",pantalla,sintetica_codex
+"En el teléfono el video sí avanza, pero no sale audio por la bocina.",sonido,sintetica_codex
+"Las bocinas de la laptop empezaron a crujir con cualquier canción.",sonido,sintetica_codex
+"Tengo imagen por HDMI en la consola; el volumen está al máximo y no se oye nada.",sonido,sintetica_codex
+"La computadora avisa que el disco está lleno y no me deja guardar archivos nuevos.",almacenamiento,sintetica_codex
+"La laptop dejó de mostrar mi disco externo en la lista de unidades.",almacenamiento,sintetica_codex
+"La tableta ya no reconoce la tarjeta microSD donde guardaba mis archivos.",almacenamiento,sintetica_codex
+"Desde la actualización, la aplicación de notas se cierra cada vez que la abro.",software,sintetica_codex
+"La computadora muestra un error de Windows al instalar la actualización del sistema.",software,sintetica_codex
+"El juego de la consola se queda congelado en el mismo aviso y vuelve al menú.",software,sintetica_codex
+"El personaje camina solo aunque no toque la palanca del mando de la consola.",controles,sintetica_codex
+"El control se enlaza con el Xbox, pero el botón de salto no responde.",controles,sintetica_codex
+"El gatillo izquierdo de mi control se atora y tengo que soltarlo dos veces.",controles,sintetica_codex
+"Se me volcó una taza de té encima del teclado de la laptop.",liquidos,sintetica_codex
+"Mi celular se cayó en una cubeta y le entró agua por el puerto.",liquidos,sintetica_codex
+"Cayó jugo por las rejillas de la consola mientras estaba en la mesa.",liquidos,sintetica_codex
+"¿En cuánto sale la revisión inicial de una consola como la mía?",presupuesto,sintetica_codex
+"Quisiera una cotización aproximada para cambiar la pantalla de la tableta.",presupuesto,sintetica_codex
+"¿Me pueden decir cuánto cobrarían por revisar el puerto de carga?",presupuesto,sintetica_codex
+"¿Por dónde puedo escribirle a alguien del taller para hablar de mi reparación?",contacto,sintetica_codex
+"¿Me indican la sucursal donde reciben equipos y hasta qué hora puedo pasar?",contacto,sintetica_codex
+"Quiero mandarles fotos por mensaje directo, ¿cómo encuentro su perfil?",contacto,sintetica_codex
+"¿Cómo preparo una sopa de tortilla con los ingredientes de mi alacena?",fuera_contexto,sintetica_codex
+"¿Qué fechas recomiendan para viajar a la playa sin tanta gente?",fuera_contexto,sintetica_codex
+"¿Me explicas la diferencia entre un eclipse solar y uno lunar?",fuera_contexto,sintetica_codex

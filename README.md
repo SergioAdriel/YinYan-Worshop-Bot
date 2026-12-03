@@ -2,25 +2,38 @@
 
 <img src="web/assets/logo-yinyan.jpeg" alt="Logo de YinYan Workshop" width="120">
 
-Chatbot de soporte técnico para computadoras, celulares y consolas. Proyecto Final I: TF-IDF, clasificación supervisada propia y contexto conversacional. Revisión: **1 de diciembre de 2026**. Entrega: **4 de diciembre de 2026**.
+Chatbot de soporte técnico para computadoras, celulares y consolas. Proyecto Final I de **FES Aragón, grupo 1959 · Inteligencia Artificial**. Corte al **3 de diciembre de 2026**. Entrega prevista el **4 de diciembre de 2026**.
+
+## Integrantes
+
+- Erick Mendoza Mendoza
+- Daniel Gibran Luciano Tellez
+- Sergio Adriel Muñoz Camarena
+- Raynier Jetsahe Torres Flores
 
 ## Ejecutar y trabajar en equipo
 
-Abre `iniciar.cmd` y conserva abierta la consola. Dirección habitual: `http://127.0.0.1:4173`. Consulta [instalación](docs/EJECUTAR-EN-LOCAL.md) y [flujo del equipo](docs/FLUJO-DE-TRABAJO.md). Para verificar: `node scripts/run-tests.mjs`.
+Abre `iniciar.cmd` y conserva abierta la consola. Usa `http://127.0.0.1:4173`. El chat, el registro de consultas, el entrenamiento y la evaluación de entrega funcionan en local. [Instalación](docs/EJECUTAR-EN-LOCAL.md) · [Flujo del equipo](docs/FLUJO-DE-TRABAJO.md).
 
 ## Datos conservados
 
-`data/team/` conserva consultas, ejemplos y eventos con sus autores y fechas originales. Erick corresponde a `alumno-a`; Daniel, a `alumno-b`. El modelo activo incorpora **105 ejemplos aprobados de Erick, 102 de Daniel y uno de Sergio**, más 240 ejemplos base: **448 ejemplos y 16 intenciones**.
+El modelo de entrega utiliza **469 ejemplos y 17 intenciones**, con un mínimo de **20 ejemplos por intención**. Son 240 ejemplos sintéticos de base y 229 adicionales. Los registros adicionales corresponden a 125 de Erick, 102 de Daniel, uno de Sergio y un ejemplo sintético de `contacto` atribuido a `system`. Las consultas y sus fechas se conservan en `data/team/`. [Procedencia y particiones](data/README.md).
 
-`data/training/` conserva todas las jornadas, instantáneas, modelos, métricas y activaciones. La jornada activa es la **11**, UUID `894e714b-0d55-40cc-bf00-60efdd08bf57`. Las referencias sintéticas necesarias se conservan en `data/reference/`, `data/simulation.json`, `web/simulation/` y las versiones importadas del catálogo. No representan sesiones reales de estudiantes.
+`data/training/` conserva las jornadas, instantáneas, métricas y activaciones. La entrega usa la **jornada 13**, UUID `931b1de9-37c9-4424-85aa-46d22c7ec09a`. Las quince etapas prácticas y sus referencias sintéticas se conservan por separado. [Versión activa](data/training/active.json) · [Etapas simuladas](docs/SIMULACION.md).
 
 ## Random Forest y evaluación
 
-Se comparan Naive Bayes, regresión logística y Random Forest usando el mismo TF-IDF, cinco pliegues estratificados y semilla 42. Se conserva **Random Forest** para inspeccionar las condiciones y probabilidades de los árboles. Esta elección educativa requiere justificación académica y no equivale a seleccionar el mayor rendimiento.
+Se comparan Naive Bayes, regresión logística y Random Forest usando el mismo TF-IDF, cinco pliegues estratificados y semilla 42. **Random Forest** se usa en el chat para inspeccionar las condiciones y probabilidades de sus 48 árboles. La regresión logística obtuvo el mayor F1 macro de validación cruzada.
 
-Random Forest acierta **51/80 (63.75 %)**; regresión logística acierta **69/80 (86.25 %)** y gana por F1 macro de validación cruzada. Las ochenta consultas son un benchmark conocido de desarrollo, no una prueba final inédita.
+En el **benchmark de desarrollo**, Random Forest acertó **51/85 (60.00 %)** y regresión logística acertó **71/85 (83.53 %)**. En la **prueba final reservada**, Random Forest acertó **40/51 (78.43 %)**, con **F1 macro de 76.51 %**. Las consultas finales son sintéticas, tres por intención, y se evaluaron en local después de congelar la jornada y sus parámetros. [Estado de la rúbrica](ESTADO-RUBRICA.md) · [Reporte técnico](docs/reporte-tecnico.md).
 
 En Chat abre **Ver mapa de decisiones**: términos, probabilidades, árboles seleccionables, condiciones TF-IDF, hoja alcanzada, filtros y estado del diálogo. El bosque promedia probabilidades; el gestor utiliza contexto, aclaraciones y reglas explícitas de seguridad.
+
+## Ejecución local y preparación opcional con OpenAI
+
+**Texto → preparación local → TF‑IDF → Random Forest → respuesta → siguiente turno.** El bot conserva la falla y el equipo cuando el usuario cambia de frase o envía un mensaje ambiguo. En **Ver mapa de decisiones** puedes revisar el texto que llegó al clasificador.
+
+GPT‑6.1 Terra es una preparación opcional que requiere internet y un arranque explícito con `iniciar.cmd --openai`. La demostración, el entrenamiento y la evaluación de entrega usan el modo local. [Configuración de ejecución](docs/EJECUTAR-EN-LOCAL.md).
 
 ## Publicar
 
@@ -28,9 +41,9 @@ Ejecuta `node scripts/build.mjs` o `.\runtime\node.exe scripts/build.mjs`. `dist
 
 ## Entregables
 
-Para comparar seis configuraciones de Random Forest con los ejemplos aprobados de la versión activa, ejecuta `python scripts/compare-forest.py`. La selección utiliza solo validación cruzada del entrenamiento. Guarda sus resultados en `reports/forest-validation.json`; una mejora puede generar una candidata provisional, con parámetros congelados y sin sustituir automáticamente el modelo activo. La prueba final reservada no participa en esta selección.
+`python scripts/compare-forest.py --version UUID` compara seis configuraciones en local con los cinco pliegues del entrenamiento. `reports/forest-validation.json` conserva parámetros y resultados. Una mejora puede generar una candidata provisional. La prueba reservada se abre una vez elegida la jornada de entrega.
 
-La documentación describe la jornada activa 11 y su exportación pública: 448 ejemplos, 16 intenciones y tres clasificadores comparados. El notebook y el PDF conservan el mismo UUID y sus comprobantes de integridad.
+El notebook ejecutado, el PDF y la evidencia de entrega corresponden al UUID activo y guardan sus comprobantes de integridad.
 
 - [Dominio e intenciones](docs/dominio-e-intenciones.md).
 - [Estado de la consigna](ESTADO-RUBRICA.md), generado desde datos y evidencia vigente.
@@ -39,4 +52,4 @@ La documentación describe la jornada activa 11 y su exportación pública: 448 
 
 `reproducir-notebook.cmd` y `generar-reporte.cmd` regeneran documentos; admiten `--version UUID`. `reports/` contiene los resultados vigentes. El historial de experimentos permanece en `data/training/`.
 
-Pendientes: un ejemplo diverso aprobado de `contacto`; al menos cincuenta consultas nuevas reservadas en `data/final-test.csv` y su evaluación final; institución y grupo; defensa del equipo. El logo oficial se conserva en `web/assets/logo-yinyan.jpeg` y se incluye en la herramienta local y en la exportación pública.
+Queda por confirmar la revisión humana de los datos sintéticos, la entrega de la URL al docente y la defensa del equipo.

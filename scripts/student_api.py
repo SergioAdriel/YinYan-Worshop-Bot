@@ -8,6 +8,7 @@ import subprocess
 import sys
 import threading
 from urllib.parse import urlsplit, unquote
+from scripts.chat_preparation import chat_preparation_enabled, prepare_chat_text
 from scripts.team_store import ApiError, TeamStore
 from src.training_runs import Registry, WorkflowError, atomic_json, read_json, progress
 
@@ -129,9 +130,27 @@ class StudentApi:
             except OSError:
                 pass
 
+    def handle_chat(self, handler, path):
+        try:
+            if not self.same_origin(handler):
+                raise ApiError('Esta operación solo está disponible desde la página local.', 403)
+            if path == '/chat-config.json':
+                if handler.command not in ('GET', 'HEAD'):
+                    raise ApiError('Método no permitido.', 405)
+                self.send(handler, 200, {'openai': chat_preparation_enabled()})
+            else:
+                if handler.command != 'POST':
+                    raise ApiError('Método no permitido.', 405)
+                self.send(handler, 200, prepare_chat_text(self.body(handler)))
+        except ApiError as error:
+            self.send(handler, error.status, {'error': str(error)})
+        return True
+
     # Este servidor expone las mismas rutas que el servidor Node.
     def handle(self, handler):
         path = unquote(urlsplit(handler.path).path)
+        if path in ('/chat-config.json', '/api/chat/prepare'):
+            return self.handle_chat(handler, path)
         if path != '/simulation/custom-model.json' and not path.startswith('/api/'):
             return False
         with self.lock:

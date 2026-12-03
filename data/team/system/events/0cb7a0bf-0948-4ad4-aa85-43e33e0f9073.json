@@ -1,0 +1,14 @@
+{
+  "id": "0cb7a0bf-0948-4ad4-aa85-43e33e0f9073",
+  "example_id": "743ea838-6245-4bb7-a7ad-2d24ab8a4e21",
+  "author": "system",
+  "action": "edit",
+  "parent_version": "409623f1f6147020855dd53e35c11af0a08f0f50e20acab0a7f384681bfb73fa",
+  "sequence": 2,
+  "created_at": "2026-12-03T22:36:12.626Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "dataset_version_before": "a556643111973d377c509926bee1613773a266067eb232826f3e106bb113098a",
+  "text": "Si alguien más entrega mi laptop, ¿con quién debe identificarse al llegar al taller?",
+  "intent": "contacto"
+}

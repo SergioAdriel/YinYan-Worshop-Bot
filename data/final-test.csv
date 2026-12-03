@@ -1,1 +1,52 @@
-text,intent
+text,intent,source
+"Muy buenas tardes, un gusto visitar su chat.",saludo,sintetica_codex
+"Buenas, por aquí les mando un saludo cordial.",saludo,sintetica_codex
+Hola a quienes andan atendiendo hoy.,saludo,sintetica_codex
+"Con eso termino, hasta la próxima y buen turno.",despedida,sintetica_codex
+Cierro el chat por hoy. Cuídense mucho.,despedida,sintetica_codex
+"Ya me voy, gracias por orientarme. Hasta luego.",despedida,sintetica_codex
+¿Qué problemas puedo consultar aquí y cómo empiezo?,ayuda,sintetica_codex
+Quisiera saber para qué sirve el asistente del taller.,ayuda,sintetica_codex
+"Antes de escribir mi consulta, ¿qué equipos atiende este bot?",ayuda,sintetica_codex
+Después de apagar mi PC quedó muerta; al apretar el botón ni gira el ventilador.,encendido,sintetica_codex
+La portátil no inicia: oprimo el botón y ni siquiera prende el LED de energía.,encendido,sintetica_codex
+Desperté y el teléfono no logra encender; no aparece el logotipo ni vibra.,encendido,sintetica_codex
+"Cuando conecto el adaptador, la batería del portátil sigue clavada en 23 por ciento.",carga,sintetica_codex
+"Mi teléfono muestra que recibe corriente, pero se descarga mientras está enchufado.",carga,sintetica_codex
+Para que la tableta detecte el cargador tengo que moverle al conector varias veces.,carga,sintetica_codex
+"Al exportar un video, mi computadora se calienta muchísimo y se apaga por temperatura.",temperatura,sintetica_codex
+Después de jugar un rato la parte de atrás de la consola se pone demasiado caliente.,temperatura,sintetica_codex
+El teléfono se siente ardiendo aunque solo esté leyendo y no lo esté cargando.,temperatura,sintetica_codex
+"Mi PC termina mostrando el escritorio, pero ahora tarda minutos en dejarme abrir algo.",rendimiento,sintetica_codex
+La tableta va a tirones cada que paso de una aplicación a otra.,rendimiento,sintetica_codex
+"Todo en la laptop se vuelve lento cuando abro varios archivos, incluso mover el puntero.",rendimiento,sintetica_codex
+"La portátil dice conectado a Wi-Fi, pero da error al intentar abrir cualquier página.",conexion,sintetica_codex
+La consola se sale de la red inalámbrica y tengo que volver a poner la contraseña.,conexion,sintetica_codex
+Mi teléfono no detecta ninguna red inalámbrica aunque estoy junto al módem.,conexion,sintetica_codex
+De un día para otro al teléfono le salió una mancha morada que tapa media pantalla.,pantalla,sintetica_codex
+"La portátil hace el sonido de arranque, pero la imagen aparece y desaparece.",pantalla,sintetica_codex
+La imagen de la computadora tiene media pantalla en negro; la otra mitad sí muestra el escritorio.,pantalla,sintetica_codex
+"Mi micrófono se oye entrecortado en las llamadas, pero nadie más tiene ese problema.",sonido,sintetica_codex
+No sale ningún sonido de la computadora ni con audífonos ni por sus bocinas.,sonido,sintetica_codex
+En la consola se escucha un zumbido encima del audio de los juegos.,sonido,sintetica_codex
+El teléfono dice que no tiene espacio suficiente ni para tomar una foto más.,almacenamiento,sintetica_codex
+El equipo no detecta la memoria USB donde tengo guardada la tarea.,almacenamiento,sintetica_codex
+Al intentar guardar una partida me salió un aviso de almacenamiento saturado.,almacenamiento,sintetica_codex
+Actualicé el programa y desde ese momento avisa que hay un archivo de configuración inválido al iniciarlo.,software,sintetica_codex
+La aplicación de mensajes se cierra sola justo al tocar la opción de abrir un chat.,software,sintetica_codex
+"El sistema entra con normalidad, pero falla al instalar cualquier programa y muestra el mismo código.",software,sintetica_codex
+No puedo seleccionar nada con el mando; el cursor se va hacia la izquierda sin mover la palanca.,controles,sintetica_codex
+El botón A del mando dejó de marcar aunque la consola sigue detectando el control.,controles,sintetica_codex
+El control de la consola dejó de emparejarse por Bluetooth; parpadea sin conectarse.,controles,sintetica_codex
+Se derramó una bebida en el puerto de mi celular y quedó mojado.,liquidos,sintetica_codex
+A la consola le cayó refresco por encima mientras estaba conectada.,liquidos,sintetica_codex
+Abrí la mochila y vi que una botella goteó directo sobre el teclado de mi computadora.,liquidos,sintetica_codex
+¿Tienen alguna tarifa para diagnosticar fallas de encendido antes de autorizar el arreglo?,presupuesto,sintetica_codex
+¿Me darían un estimado de precio para sustituir el puerto de mi celular?,presupuesto,sintetica_codex
+¿Cuánto tendría que pagar por una limpieza interna y revisión de la consola?,presupuesto,sintetica_codex
+¿Hay algún correo del taller donde pueda preguntar cómo les hago llegar mi equipo?,contacto,sintetica_codex
+¿Me comparten una referencia para ubicar la entrada cuando vaya a dejárselo?,contacto,sintetica_codex
+¿Hasta qué hora puedo pasar por mi equipo y con quién debo avisar al llegar?,contacto,sintetica_codex
+¿En qué época conviene sembrar albahaca en el jardín?,fuera_contexto,sintetica_codex
+¿Me cuentas de qué trata la novela Cien años de soledad?,fuera_contexto,sintetica_codex
+¿Cómo puedo organizar un torneo de ajedrez entre vecinos?,fuera_contexto,sintetica_codex

@@ -1,0 +1,14 @@
+{
+  "id": "0c382544-c9fe-4f3e-a590-1d87d8179531",
+  "example_id": "743ea838-6245-4bb7-a7ad-2d24ab8a4e21",
+  "author": "system",
+  "action": "review",
+  "parent_version": "0ec4fc48509cef9f7f72f6455bbec4f4ed94af64834f978564460fe901b3934e",
+  "sequence": 3,
+  "created_at": "2026-12-03T22:36:12.709Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded",
+  "dataset_version_before": "0d8938a5efc787125d8c4a408bc869a601451f475cf9cba8895ef96156acf0e0",
+  "review_status": "approved",
+  "note": "Ejemplo sintético redactado y comprobado por Codex. Etiqueta adecuada para la recepción de un equipo. Pendiente de revisión humana."
+}
