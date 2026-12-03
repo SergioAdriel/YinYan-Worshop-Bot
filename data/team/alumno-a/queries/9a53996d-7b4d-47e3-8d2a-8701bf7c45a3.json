@@ -1,0 +1,17 @@
+{
+  "id": "9a53996d-7b4d-47e3-8d2a-8701bf7c45a3",
+  "session_id": "d356d977-122a-4c2c-9e85-08ffcb594afc",
+  "author": "alumno-a",
+  "text": "se apaga a los pocos minutos de jugar",
+  "response": "Mantén las salidas de aire libres y reduce las tareas exigentes. Si muestra alertas o se apaga por calor, apágalo y busca revisión.",
+  "intent": "temperatura",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T21:45:33.674Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

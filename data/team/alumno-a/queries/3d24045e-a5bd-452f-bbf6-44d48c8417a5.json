@@ -1,0 +1,17 @@
+{
+  "id": "3d24045e-a5bd-452f-bbf6-44d48c8417a5",
+  "session_id": "d356d977-122a-4c2c-9e85-08ffcb594afc",
+  "author": "alumno-a",
+  "text": "Mi consola se calienta",
+  "response": "¿Se calienta incluso en reposo o principalmente al jugar o usar aplicaciones exigentes?",
+  "intent": "temperatura",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T21:45:09.558Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

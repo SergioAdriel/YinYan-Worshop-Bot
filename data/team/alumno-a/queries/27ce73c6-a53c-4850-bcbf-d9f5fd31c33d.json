@@ -1,0 +1,17 @@
+{
+  "id": "27ce73c6-a53c-4850-bcbf-d9f5fd31c33d",
+  "session_id": "21c5cf3a-b009-42de-ad16-ab367bcfd63f",
+  "author": "alumno-a",
+  "text": "Hola",
+  "response": "¡Hola! Soy el asistente de YinYan Workshop. ¿Qué le pasa a tu computadora, celular o consola?",
+  "intent": "saludo",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T20:36:41.275Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "783953a3-01e7-45a3-ac7d-f54d5554ad18",
+  "session_id": "d356d977-122a-4c2c-9e85-08ffcb594afc",
+  "author": "alumno-a",
+  "text": "quiero una receta de albondigas",
+  "response": "Puedo ayudarte con fallas de computadoras, celulares y consolas. Cuéntame qué le pasa a tu equipo.",
+  "intent": "fuera_contexto",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T21:46:00.790Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

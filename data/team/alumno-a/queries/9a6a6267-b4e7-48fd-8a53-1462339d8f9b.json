@@ -1,0 +1,17 @@
+{
+  "id": "9a6a6267-b4e7-48fd-8a53-1462339d8f9b",
+  "session_id": "21c5cf3a-b009-42de-ad16-ab367bcfd63f",
+  "author": "alumno-a",
+  "text": "Quiero solicitar una revisión",
+  "response": "Abre el perfil de Instagram de YinYan Workshop para coordinar la revisión. Comparte el tipo de equipo, modelo y resumen del síntoma; el taller confirmará los siguientes pasos.",
+  "intent": "contacto",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T20:30:11.777Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

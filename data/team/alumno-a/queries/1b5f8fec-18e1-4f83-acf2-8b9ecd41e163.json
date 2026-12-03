@@ -1,0 +1,17 @@
+{
+  "id": "1b5f8fec-18e1-4f83-acf2-8b9ecd41e163",
+  "session_id": "21c5cf3a-b009-42de-ad16-ab367bcfd63f",
+  "author": "alumno-a",
+  "text": "No estoy seguro",
+  "response": "Está bien. Podemos dejar esa comprobación para el taller. ¿Tienes otro detalle de la falla?",
+  "intent": "rendimiento",
+  "accepted": false,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T20:30:05.808Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

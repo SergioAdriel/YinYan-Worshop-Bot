@@ -1,0 +1,17 @@
+{
+  "id": "2595b60e-1a3a-4cce-8740-844d90733ab5",
+  "session_id": "9a518662-e926-48f7-baf9-e169573e4a42",
+  "author": "alumno-a",
+  "text": "no",
+  "response": "¿Está conectado a audífonos, HDMI o algún dispositivo Bluetooth?",
+  "intent": "sonido",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T22:11:58.849Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

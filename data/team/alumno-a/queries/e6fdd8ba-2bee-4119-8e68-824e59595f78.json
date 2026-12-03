@@ -1,0 +1,17 @@
+{
+  "id": "e6fdd8ba-2bee-4119-8e68-824e59595f78",
+  "session_id": "9a518662-e926-48f7-baf9-e169573e4a42",
+  "author": "alumno-a",
+  "text": "No parece que sea el brillo",
+  "response": "¿El sonido falla en todas las aplicaciones o solo en una?",
+  "intent": "sonido",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T22:11:49.284Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

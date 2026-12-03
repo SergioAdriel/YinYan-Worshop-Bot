@@ -1,0 +1,17 @@
+{
+  "id": "51c58cac-1122-4e99-abd4-43e31f677b25",
+  "session_id": "21c5cf3a-b009-42de-ad16-ab367bcfd63f",
+  "author": "alumno-a",
+  "text": "mi compu esta bien lenta",
+  "response": "¿La lentitud afecta a todo el equipo o solo a un programa, juego o página?",
+  "intent": "rendimiento",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T20:30:00.646Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

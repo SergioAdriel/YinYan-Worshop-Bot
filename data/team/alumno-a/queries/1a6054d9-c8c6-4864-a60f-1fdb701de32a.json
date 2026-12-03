@@ -1,0 +1,17 @@
+{
+  "id": "1a6054d9-c8c6-4864-a60f-1fdb701de32a",
+  "session_id": "9a518662-e926-48f7-baf9-e169573e4a42",
+  "author": "alumno-a",
+  "text": "esta negra",
+  "response": "¿El equipo da luz, sonido o vibración y el problema comenzó después de un golpe?",
+  "intent": "pantalla",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T22:11:29.964Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

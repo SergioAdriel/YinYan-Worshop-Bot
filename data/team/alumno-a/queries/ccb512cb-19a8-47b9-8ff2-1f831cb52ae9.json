@@ -1,0 +1,17 @@
+{
+  "id": "ccb512cb-19a8-47b9-8ff2-1f831cb52ae9",
+  "session_id": "e64e69eb-3bb2-4d7b-bc43-5c2a07a2a63f",
+  "author": "alumno-a",
+  "text": "La pantalla ya comenxo",
+  "response": "¿Te pasa en una computadora, un celular o una consola?",
+  "intent": "pantalla",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T22:10:10.617Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

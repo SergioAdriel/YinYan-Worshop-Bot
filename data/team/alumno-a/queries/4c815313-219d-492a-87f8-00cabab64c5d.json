@@ -1,0 +1,17 @@
+{
+  "id": "4c815313-219d-492a-87f8-00cabab64c5d",
+  "session_id": "9a518662-e926-48f7-baf9-e169573e4a42",
+  "author": "alumno-a",
+  "text": "papaya}",
+  "response": "Todavía no logro reconocerlo. Elige una opción parecida a tu problema; si no coincide, puedes contactar al taller.",
+  "intent": "desconocida",
+  "accepted": false,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T22:13:04.444Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

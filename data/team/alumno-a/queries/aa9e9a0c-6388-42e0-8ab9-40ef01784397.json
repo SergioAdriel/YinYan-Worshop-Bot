@@ -1,0 +1,17 @@
+{
+  "id": "aa9e9a0c-6388-42e0-8ab9-40ef01784397",
+  "session_id": "0920efa1-f49b-486e-908a-24b7a1e90e7d",
+  "author": "alumno-a",
+  "text": "entonces cual es la falla",
+  "response": "Puedes contactar a YinYan Workshop en Instagram: @yinyan_workshop. El taller te confirmará ubicación, horario, disponibilidad y recepción del equipo. No tengo esos datos verificados.",
+  "intent": "contacto",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T21:44:55.349Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

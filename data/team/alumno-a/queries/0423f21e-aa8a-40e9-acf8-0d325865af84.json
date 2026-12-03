@@ -1,0 +1,17 @@
+{
+  "id": "0423f21e-aa8a-40e9-acf8-0d325865af84",
+  "session_id": "d356d977-122a-4c2c-9e85-08ffcb594afc",
+  "author": "alumno-a",
+  "text": "entonces no sabes recetas ?",
+  "response": "¿Te pasa en una computadora, un celular o una consola?",
+  "intent": "sonido",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T21:47:42.732Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

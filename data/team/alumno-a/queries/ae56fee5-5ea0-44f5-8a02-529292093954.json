@@ -1,0 +1,17 @@
+{
+  "id": "ae56fee5-5ea0-44f5-8a02-529292093954",
+  "session_id": "21c5cf3a-b009-42de-ad16-ab367bcfd63f",
+  "author": "alumno-a",
+  "text": "Me gusta el maiz con queso",
+  "response": "No entendí bien esa consulta. Dime qué le pasa a tu computadora, celular o consola, o elige una de las opciones.",
+  "intent": "desconocida",
+  "accepted": false,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T20:41:35.046Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

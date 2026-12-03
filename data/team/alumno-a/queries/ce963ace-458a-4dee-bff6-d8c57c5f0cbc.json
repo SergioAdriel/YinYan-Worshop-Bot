@@ -1,0 +1,17 @@
+{
+  "id": "ce963ace-458a-4dee-bff6-d8c57c5f0cbc",
+  "session_id": "0920efa1-f49b-486e-908a-24b7a1e90e7d",
+  "author": "alumno-a",
+  "text": "Mi computadora no enciende",
+  "response": "Al intentar encenderlo, ¿hay alguna luz, vibración o sonido?",
+  "intent": "encendido",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T21:33:53.663Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

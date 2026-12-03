@@ -1,0 +1,17 @@
+{
+  "id": "3100f491-0bc5-4cab-9a73-111d4eccedb7",
+  "session_id": "d356d977-122a-4c2c-9e85-08ffcb594afc",
+  "author": "alumno-a",
+  "text": "Tienes gorditas de chicharon?",
+  "response": "Puedes contactar a YinYan Workshop en Instagram: @yinyan_workshop. El taller te confirmará ubicación, horario, disponibilidad y recepción del equipo. No tengo esos datos verificados.",
+  "intent": "contacto",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T22:08:16.216Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}

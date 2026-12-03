@@ -1,0 +1,17 @@
+{
+  "id": "1e9824e0-c158-4434-bea6-407b150a04d7",
+  "session_id": "d356d977-122a-4c2c-9e85-08ffcb594afc",
+  "author": "alumno-a",
+  "text": "Mi computadora se apaga luego luego.",
+  "response": "¡Hasta luego! Conserva el resumen de la falla para compartirlo con el taller si lo necesitas.",
+  "intent": "despedida",
+  "accepted": true,
+  "model": {
+    "kind": "version",
+    "version_id": "894e714b-0d55-40cc-bf00-60efdd08bf57"
+  },
+  "resolution": null,
+  "created_at": "2026-12-03T22:08:32.539Z",
+  "timezone": "America/Mexico_City",
+  "timestamp_kind": "recorded"
+}
