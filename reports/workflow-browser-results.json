@@ -1,7 +1,7 @@
 {
   "browser": "Microsoft Edge headless/CDP",
   "origin": "http://127.0.0.1:4295",
-  "generated_at": "2026-12-03T22:37:27.783Z",
+  "generated_at": "2026-12-03T23:00:37.988Z",
   "trainRequested": true,
   "isolatedData": true,
   "modelDays": 15,
@@ -60,28 +60,28 @@
   "errors": [],
   "consoleErrors": [],
   "externalRequests": [],
-  "requestCount": 142,
+  "requestCount": 140,
   "customTraining": {
     "status": "succeeded",
     "message": "Tres clasificadores evaluados. Random Forest listo para revisar y activar.",
-    "revision": "7f32dc62714d69198991ccaefbb6920dfdaa116c1d8b36776216847fafccf7a8",
+    "revision": "786080866061701af9ea4e19e8be9373c1606aa8dce9c1fc49928559f7316031",
     "active_id": null,
     "runs": [
       {
         "format_version": 2,
-        "id": "f129bef5-17bf-4254-990d-e59343a88f16",
+        "id": "a506edbc-859a-4735-adfc-d56b8afdcc5a",
         "journey": 1,
-        "created_at": "2026-12-03T22:37:05.384Z",
-        "started_at": "2026-12-03T22:37:05.384Z",
-        "finished_at": "2026-12-03T22:37:13.691Z",
+        "created_at": "2026-12-03T23:00:14.970Z",
+        "started_at": "2026-12-03T23:00:14.970Z",
+        "finished_at": "2026-12-03T23:00:23.749Z",
         "author": "sergio",
         "initiated_by": "selected_responsible",
         "timezone": "America/Mexico_City",
         "timestamp_kind": "recorded",
         "status": "succeeded",
         "approval_status": "provisional",
-        "dataset_version": "f0180fdbe2ad800197244abbf9501450016ecdd6a96aeb4b3734a7721f15d423",
-        "approved_revision": "7f32dc62714d69198991ccaefbb6920dfdaa116c1d8b36776216847fafccf7a8",
+        "dataset_version": "fb0f369361cb3bb7e4a53b180a043c3a79c918199c0074296f59179396b25450",
+        "approved_revision": "786080866061701af9ea4e19e8be9373c1606aa8dce9c1fc49928559f7316031",
         "message": "Tres clasificadores evaluados. Random Forest listo para revisar y activar.",
         "training_config": {
           "random_forest": {
@@ -134,7 +134,7 @@
           "temperatura"
         ],
         "process_id": null,
-        "storage_path": "runs/f129bef5-17bf-4254-990d-e59343a88f16",
+        "storage_path": "runs/a506edbc-859a-4735-adfc-d56b8afdcc5a",
         "selected_model": "random_forest",
         "cv_winner": "logistic_regression",
         "active_model": "random_forest",
@@ -1484,7 +1484,7 @@
         "hashes": {
           "base_file_sha256": "7af90b4134f51e9fa01c144f11f981078029a177df1001493b85818404c64e08",
           "evaluation_file_sha256": "946a397dd8acc1ec3f1b8c0aeda90008567235ae41389030033ed831e0673271",
-          "training_snapshot_sha256": "07aebe3a710988dfb4eee2f50be015c7064394181936d822223f84643039e948",
+          "training_snapshot_sha256": "5ac378bb1ded125e10a390421fbc70cbfc952aab6a0a78b0122aabbccc2a0075",
           "preprocessing_sha256": "630ff5a8afca484d7eb5566740f94c3bbca8c0cd6883ac494d47313ce931cf6a"
         },
         "curve": [
@@ -1626,12 +1626,12 @@
         ],
         "curve_verified": true,
         "kind": "provisional",
-        "model_url": "./api/versions/f129bef5-17bf-4254-990d-e59343a88f16/model.json"
+        "model_url": "./api/versions/a506edbc-859a-4735-adfc-d56b8afdcc5a/model.json"
       }
     ],
-    "run_id": "f129bef5-17bf-4254-990d-e59343a88f16",
-    "trained_revision": "7f32dc62714d69198991ccaefbb6920dfdaa116c1d8b36776216847fafccf7a8",
-    "trained_at": "2026-12-03T22:37:13.691Z",
+    "run_id": "a506edbc-859a-4735-adfc-d56b8afdcc5a",
+    "trained_revision": "786080866061701af9ea4e19e8be9373c1606aa8dce9c1fc49928559f7316031",
+    "trained_at": "2026-12-03T23:00:23.749Z",
     "journey": 1,
     "stale": false,
     "result": {
@@ -2042,14 +2042,14 @@
       },
       "correct": 43,
       "total": 80,
-      "trained_at": "2026-12-03T22:37:13.691Z",
+      "trained_at": "2026-12-03T23:00:23.749Z",
       "total_examples": 241,
       "additional_examples": 1,
       "selected_model": "random_forest",
-      "model_url": "./api/versions/f129bef5-17bf-4254-990d-e59343a88f16/model.json",
-      "run_id": "f129bef5-17bf-4254-990d-e59343a88f16",
+      "model_url": "./api/versions/a506edbc-859a-4735-adfc-d56b8afdcc5a/model.json",
+      "run_id": "a506edbc-859a-4735-adfc-d56b8afdcc5a",
       "journey": 1,
-      "dataset_version": "f0180fdbe2ad800197244abbf9501450016ecdd6a96aeb4b3734a7721f15d423",
+      "dataset_version": "fb0f369361cb3bb7e4a53b180a043c3a79c918199c0074296f59179396b25450",
       "approval_status": "provisional"
     }
   },

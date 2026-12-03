@@ -159,7 +159,7 @@ record('Contacto no inventa dirección, horario o cita', () => {
   const c = createConversation(scripted({ '¿Dónde están?': 'contacto' }));
   const r = c.reply('¿Dónde están?');
   assert.equal(r.intent, 'contacto');
-  assert.equal(r.actions[0].url, 'https://www.instagram.com/yinyan_workshop/');
+  assert.equal(r.actions[0].copyText, '@yinyan_workshop');
   assert.match(r.text, /confirm|verificad/);
 });
 
@@ -267,7 +267,7 @@ record('Modelo real: precios y contacto no inventan datos del negocio', () => {
   assert.equal(cost.intent, 'presupuesto');
   assert.equal(location.intent, 'contacto');
   assert.doesNotMatch(cost.text, /\$\s*\d/);
-  assert.equal(location.actions[0].url, 'https://www.instagram.com/yinyan_workshop/');
+  assert.equal(location.actions[0].copyText, '@yinyan_workshop');
 }, 'real_model');
 
 record('Modelo real: reinicio no conserva equipo ni interpreta sí/no aislados', () => {
@@ -358,7 +358,7 @@ record('Modelo real: contexto de líquido impide volver a conectar el equipo y p
   assert.equal(transcript[1].response.safety, true);
   assert.match(transcript[1].response.text, /no.*(encender|conect|carg)/i);
   assert.equal(transcript[2].response.intent, 'contacto');
-  assert.equal(transcript[2].response.actions[0].url, 'https://www.instagram.com/yinyan_workshop/');
+  assert.equal(transcript[2].response.actions[0].copyText, '@yinyan_workshop');
 }, 'real_model');
 
 after(() => {

@@ -1,7 +1,7 @@
 import {OUTSIDE_CONTEXT} from './dialogue.js';
 
 /** Representa los valores reales de inferencia sin modificar la predicción. */
-export function renderDecisionMap(response, prediction, thresholds = {}, previousStage = 'inicio', contextual = false, preparation) {
+export function renderDecisionMap(response, prediction, thresholds = {}, previousStage = 'inicio', contextual = false) {
   const el = (tag, cls, text) => {const n = document.createElement(tag); n.className = cls; if (text !== undefined) n.textContent = text; return n;};
   const pct = x => `${(100 * (x || 0)).toFixed(1)} %`;
   const map = el('div', 'decision-map');
@@ -10,7 +10,7 @@ export function renderDecisionMap(response, prediction, thresholds = {}, previou
   if (prediction) {
     const pipeline = el('ol', 'forest-pipeline');
     const model = {random_forest: 'Random Forest', logistic_regression: 'Regresión logística', naive_bayes: 'Naive Bayes'}[prediction.model] || 'Clasificador';
-    const steps = [preparation?.model ? 'Preparación con OpenAI' : 'Texto del usuario', 'Vector TF-IDF', model, 'Respuesta con contexto'];
+    const steps = ['Texto del usuario', 'Vector TF-IDF', model, 'Respuesta con contexto'];
     steps.forEach(text => {
       const step = el('li', '');
       step.append(el('strong', '', text));
@@ -19,9 +19,6 @@ export function renderDecisionMap(response, prediction, thresholds = {}, previou
     map.append(pipeline);
     const input = el('section', 'forest-section');
     input.append(el('h4', '', contextual ? 'Términos del caso actual' : 'Términos de este mensaje'));
-    if (preparation?.text) input.append(el('p', 'forest-caption', `Texto preparado por ${preparation.model} · ${preparation.text}`));
-    else if (preparation?.model) input.append(el('p', 'forest-caption', `Se usó el mensaje original tras consultar a ${preparation.model}.`));
-    else if (preparation?.unavailable) input.append(el('p', 'forest-caption', 'OpenAI no estuvo disponible. Se usó el mensaje original de este turno.'));
     const tokens = el('div', 'forest-tokens'); (prediction.tokens || []).forEach(t => tokens.append(el('span', '', t)));
     input.append(tokens, el('p', 'forest-caption', 'Las palabras y pares de palabras se convierten en valores TF-IDF usando el vocabulario del entrenamiento.')); map.append(input);
     const distribution = el('section', 'forest-section'); distribution.append(el('h4', '', 'Resultado del clasificador'));

@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03T22:44:46.925Z",
+  "checked_at": "2026-12-03T23:02:34.943Z",
   "passed": true,
   "version_id": "931b1de9-37c9-4424-85aa-46d22c7ec09a",
   "dataset_version": "3d12700e5eeb8070af5fb7c8124671355981e660d0e4b7a22a78aeb41655e81c",
@@ -13,9 +13,9 @@
   "four_members_present": true,
   "active_artifacts_verified": true,
   "artifact_hashes": {
-    "notebooks/experimentacion.ipynb": "30e4e8fa392103553dabcdaf5d256540e2fbb775eed126d07be64c0742633066",
-    "docs/reporte-tecnico.pdf": "53af0357ced75a81031e5cbc11590cae240c0e36264cc556e6221eb97be83094",
-    "docs/pdf-verification.json": "2b832cc8a0fc4b9075d0e6230ea64187c1dd8502716cf6eb9f25fa9bc1053a3d",
+    "notebooks/experimentacion.ipynb": "5a9225d8e7f03f070a2f273a2ff04139acd3459ff68e86ebb90d18a9fd5908c6",
+    "docs/reporte-tecnico.pdf": "9f620411311c836c54e9dbd03eaf88f3302d8dd897dc77233c676086bd32a9a3",
+    "docs/pdf-verification.json": "1def0024c1c76a57b932a735ce04e15af1dcde9a1e1eb152c3b23b01b4799ebc",
     "reports/current-experiment.json": "2584e255ff63c95aeb8e3cefdd60c55065357ec27795a6afa0135df34f80bb61"
   }
 }

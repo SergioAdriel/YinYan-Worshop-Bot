@@ -210,8 +210,8 @@
             "accepted": true,
             "actions": [
               {
-                "label": "Contactar por Instagram",
-                "url": "https://www.instagram.com/yinyan_workshop/"
+                "label": "Copiar contacto del taller",
+                "copyText": "@yinyan_workshop"
               }
             ],
             "suggestions": [
@@ -235,8 +235,8 @@
             "accepted": true,
             "actions": [
               {
-                "label": "Contactar por Instagram",
-                "url": "https://www.instagram.com/yinyan_workshop/"
+                "label": "Copiar contacto del taller",
+                "copyText": "@yinyan_workshop"
               }
             ],
             "suggestions": [],
@@ -588,8 +588,8 @@
             "accepted": true,
             "actions": [
               {
-                "label": "Contactar por Instagram",
-                "url": "https://www.instagram.com/yinyan_workshop/"
+                "label": "Copiar contacto del taller",
+                "copyText": "@yinyan_workshop"
               }
             ],
             "suggestions": [
@@ -613,8 +613,8 @@
             "accepted": false,
             "actions": [
               {
-                "label": "Contactar por Instagram",
-                "url": "https://www.instagram.com/yinyan_workshop/"
+                "label": "Copiar contacto del taller",
+                "copyText": "@yinyan_workshop"
               }
             ],
             "suggestions": [],
@@ -1073,8 +1073,8 @@
             "accepted": true,
             "actions": [
               {
-                "label": "Contactar por Instagram",
-                "url": "https://www.instagram.com/yinyan_workshop/"
+                "label": "Copiar contacto del taller",
+                "copyText": "@yinyan_workshop"
               }
             ],
             "suggestions": [
@@ -1234,8 +1234,8 @@
             "accepted": true,
             "actions": [
               {
-                "label": "Contactar por Instagram",
-                "url": "https://www.instagram.com/yinyan_workshop/"
+                "label": "Copiar contacto del taller",
+                "copyText": "@yinyan_workshop"
               }
             ],
             "suggestions": [],
@@ -1256,8 +1256,8 @@
             "accepted": true,
             "actions": [
               {
-                "label": "Contactar por Instagram",
-                "url": "https://www.instagram.com/yinyan_workshop/"
+                "label": "Copiar contacto del taller",
+                "copyText": "@yinyan_workshop"
               }
             ],
             "suggestions": [],
@@ -1272,14 +1272,14 @@
         {
           "user": "¿Cómo contacto al taller?",
           "response": {
-            "text": "Abre el perfil de Instagram de YinYan Workshop para coordinar la revisión. Comparte el tipo de equipo, modelo y resumen del síntoma; el taller confirmará los siguientes pasos.",
+            "text": "El contacto de YinYan Workshop es @yinyan_workshop en Instagram. Comparte el tipo de equipo, modelo y resumen del síntoma para que el taller te indique los siguientes pasos.",
             "intent": "contacto",
             "confidence": 0.7083333333333334,
             "accepted": true,
             "actions": [
               {
-                "label": "Contactar por Instagram",
-                "url": "https://www.instagram.com/yinyan_workshop/"
+                "label": "Copiar contacto del taller",
+                "copyText": "@yinyan_workshop"
               }
             ],
             "suggestions": [],

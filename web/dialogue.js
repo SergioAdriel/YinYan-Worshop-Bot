@@ -5,7 +5,7 @@
  * Ningún dato se envía al taller desde este módulo.
  */
 
-const INSTAGRAM = 'https://www.instagram.com/yinyan_workshop/';
+const CONTACT_HANDLE = '@yinyan_workshop';
 export const OUTSIDE_CONTEXT = 'fuera_contexto';
 const OUTSIDE_TOPICS = [
   /\b(receta|ingredientes|pastel|pizza|enchiladas|hornear|cena familiar|restaurantes?)\b/,
@@ -268,13 +268,12 @@ const vagueMessage = /^(no funciona|no sirve|esta fallando|tengo un problema|alg
 
 export function createConversation(classifier, config = {}) {
   if (!classifier || typeof classifier.predict !== 'function') throw new TypeError('Se necesita un clasificador entrenado con predict(text).');
-  const instagramUrl = config.instagramUrl || INSTAGRAM;
   const freshRecovery = () => ({attempts:0, description:null, referred:false});
   const state = { device: null, issue: null, stage: 'inicio', turnCount: 0, details: {}, lastIntent: null, history: [], pending: null, recovery:freshRecovery() };
   // Cada cambio de falla abre un caso nuevo dentro de la misma conversación.
   let caseStart = 1;
 
-  function contact() { return [{ label: 'Contactar por Instagram', url: instagramUrl }]; }
+  function contact() { return [{ label: 'Copiar contacto del taller', copyText: CONTACT_HANDLE }]; }
   function activeQuestions() { return FOLLOWUP_QUESTIONS[state.details.variant] || QUESTIONS[state.issue]; }
   function pendingQuestion(question) {
     if (state.pending.index === 1) return question.first;
@@ -472,10 +471,9 @@ export function createConversation(classifier, config = {}) {
     });
   }
 
-  function* processTurn(raw, inspectPrediction) {
+  function reply(raw, inspectPrediction) {
     const original = String(raw ?? '').trim();
-    const originalText = normalize(original);
-    let text = originalText;
+    const text = normalize(original);
     if (/^(\/reset|reiniciar|reinicia|reinicia (la )?conversacion|reiniciar (la )?conversacion|nueva conversacion|nueva consulta|empezar de nuevo|borrar (el )?contexto)[.!?]*$/.test(text)) return reset();
     if (!text) return result('Escribe qué le pasa a tu equipo para poder orientarte.', 'aclaracion', { accepted: false });
     if (text.length > 1500) return result('Para poder revisar una consulta a la vez, resume el problema en menos de 1500 caracteres e indica qué equipo usas.', 'aclaracion', { accepted: false });
@@ -484,29 +482,7 @@ export function createConversation(classifier, config = {}) {
     state.history.push(message);
     const activeQuestion = activeQuestions();
     const question = state.pending?.kind === 'diagnostico' ? activeQuestion : null;
-    let signals = messageSignals(text, question);
-    let preparation;
-    if (config.prepareText && !(signals.outsideTopic || signals.severe || signals.liquid)) {
-      const prepared = yield {message: original, question: question ? pendingQuestion(question) : null};
-      const candidate = typeof prepared?.text === 'string' ? normalize(prepared.text) : '';
-      preparation = candidate ? {model: prepared.model} : {unavailable: true};
-      if (candidate && candidate !== text && !isShortAnswer(text) && !isDeviceOnly(text) && !vagueMessage.test(text)) {
-        const revised = messageSignals(candidate, question);
-        const answer = question ? answerKind(text) : 'detalle';
-        const preservesSignals = (!signals.device || signals.device === revised.device)
-          && signals.hints.every(hint => revised.hints.includes(hint))
-          && (!signals.serviceQuery || revised.serviceQuery)
-          && (!signals.changesTopic || revised.changesTopic)
-          && (answer === 'detalle' || answer === answerKind(candidate))
-          && (!signals.technicalRequest || !revised.outsideTopic);
-        if (preservesSignals) {
-          text = candidate;
-          signals = revised;
-          message.preparedText = preparation.text = prepared.text;
-        }
-      }
-    }
-    const {device, severe, liquid, hints, workshopRequest, technicalRequest, outsideTopic, serviceQuery, changesTopic} = signals;
+    const {device, severe, liquid, hints, workshopRequest, technicalRequest, outsideTopic, serviceQuery, changesTopic} = messageSignals(text, question);
     const changedDevice = Boolean(device && state.device && device !== state.device);
 
     // Excepciones de seguridad explícitas, anteriores a la decisión estadística.
@@ -536,17 +512,17 @@ export function createConversation(classifier, config = {}) {
     ) && !differentSymptom);
     const contextual = related && state.turnCount > caseStart;
     if (serviceQuery) message.excludeFromCase = true;
-    // Solo se vectorizan los mensajes del caso. La pregunta pendiente orienta la reformulación.
+    // Solo se vectorizan los mensajes del caso.
     const modelInput = contextual
-      ? state.history.filter(row => row.role === 'user' && row.turn >= caseStart && !row.excludeFromCase).map(row => row.preparedText ?? row.text).join('\n')
-      : message.preparedText ?? original;
+      ? state.history.filter(row => row.role === 'user' && row.turn >= caseStart && !row.excludeFromCase).map(row => row.text).join('\n')
+      : original;
     let prediction;
     try { prediction = classifier.predict(modelInput, Boolean(inspectPrediction)) || {}; }
     catch {
       if (outsideTopic) return outsideResponse();
       return result('No pude clasificar el mensaje. Intenta describir el síntoma y el tipo de equipo de nuevo.', 'desconocida', { accepted: false });
     }
-    inspectPrediction?.(prediction, classifier.thresholds, contextual, preparation);
+    inspectPrediction?.(prediction, classifier.thresholds, contextual);
     if (outsideTopic) return outsideResponse(prediction);
     if (/\b(donde estan|ubicados|ubicacion|direccion|horario)\b/.test(text)) {
       return result('Contacta a @yinyan_workshop en Instagram para confirmar ubicación y horario. No tengo esos datos verificados.', 'contacto', prediction, {actions:contact()});
@@ -580,7 +556,7 @@ export function createConversation(classifier, config = {}) {
       if (['aclarar_sintoma','menu_falla'].includes(state.pending?.kind)) state.pending = null;
       return result('Puedes escribir a @yinyan_workshop en Instagram y compartir el resumen de lo que ocurre.', 'contacto', prediction, {actions:contact()});
     }
-    const chosen = resolveChoice(originalText, prediction) || (originalText !== text && resolveChoice(text, prediction));
+    const chosen = resolveChoice(text, prediction);
     if (chosen) return chosen;
     if (intent === OUTSIDE_CONTEXT && prediction.accepted && !related && !technicalRequest
       && !(serviceQuery && workshopRequest) && !isShortAnswer(text) && !isDeviceOnly(text)) {
@@ -727,19 +703,10 @@ export function createConversation(classifier, config = {}) {
     if (intent === 'contacto') return result(pick([
       'Puedes contactar a YinYan Workshop en Instagram: @yinyan_workshop. El taller te confirmará ubicación, horario, disponibilidad y recepción del equipo. No tengo esos datos verificados.',
       'El canal de contacto disponible es @yinyan_workshop en Instagram. Pregunta directamente por el horario, dirección y cómo llevar tu equipo. Esta conversación no crea una cita ni una orden de servicio.',
-      'Abre el perfil de Instagram de YinYan Workshop para coordinar la revisión. Comparte el tipo de equipo, modelo y resumen del síntoma; el taller confirmará los siguientes pasos.',
+      'El contacto de YinYan Workshop es @yinyan_workshop en Instagram. Comparte el tipo de equipo, modelo y resumen del síntoma para que el taller te indique los siguientes pasos.',
     ], state.turnCount), intent, prediction, { actions: contact() });
 
     return result('No pude determinar una respuesta adecuada. Cuéntame una falla concreta de tu computadora, celular o consola.', 'desconocida', { ...prediction, accepted: false });
-  }
-
-  function reply(raw, inspectPrediction) {
-    const turn = processTurn(raw, inspectPrediction);
-    const next = turn.next();
-    if (next.done) return next.value;
-    return Promise.resolve().then(() => config.prepareText(next.value))
-      .catch(() => null)
-      .then(prepared => turn.next(prepared).value);
   }
 
   function liquidResponse(prediction = {}) {

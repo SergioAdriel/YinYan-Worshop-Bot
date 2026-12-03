@@ -307,10 +307,9 @@ aprobados entran en la siguiente jornada. `subir-aportes.cmd` confirma y envía
 instantáneas con sus responsables y fechas. Las predicciones
 del propio bot no se incorporan automáticamente como etiquetas correctas.
 
-La exportación pública se prepara con `node scripts/build.mjs` en `dist/`.
-Carga el Random Forest activo y mantiene contexto e inspección de árboles
-sin publicar consultas ni ofrecer entrenamiento. Los mensajes públicos
-permanecen en memoria hasta reiniciar o recargar.
+`iniciar.cmd` abre el servidor local en `127.0.0.1`. La interfaz carga el modelo
+activo, mantiene el contexto y permite inspeccionar sus árboles. Las consultas,
+la inferencia y los entrenamientos se procesan en la misma computadora.
 
 La evidencia siguiente corresponde a la versión documentada con la misma configuración
 de la página; no representa sesiones de alumnos. Se regenera con

@@ -69,7 +69,7 @@ Ejemplos aprobados de entrenamiento que faltan: **0**. Consultas reservadas: **5
 
 ## Verificación del avance
 
-Suite de pruebas: 124/124 aprobadas, 0 fallidas, 0 omitidas.
+Suite de pruebas: 121/121 aprobadas, 0 fallidas, 0 omitidas.
 Navegador: 12 comprobaciones aprobadas y 0 fallidas; jornadas de QA aisladas en Temp.
 
 Modelo activo: **random_forest**, jornada **13**, UUID `931b1de9-37c9-4424-85aa-46d22c7ec09a`.

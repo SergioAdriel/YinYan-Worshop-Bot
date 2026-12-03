@@ -10,6 +10,7 @@ import urllib.request
 import webbrowser
 
 ROOT = Path(__file__).resolve().parents[1]
+API_VERSION = 5
 sys.path.insert(0, str(ROOT))
 from scripts.student_api import StudentApi
 STUDENT_API = StudentApi(ROOT)
@@ -49,7 +50,7 @@ class Handler(SimpleHTTPRequestHandler):
         path = unquote(urlsplit(self.path).path)
         if path in ('/health', '/local-info.json'):
             import io
-            content = json.dumps({'app': 'yinyan-workshop', 'mode': 'local', 'api_version': 4, 'offline': True}).encode()
+            content = json.dumps({'app': 'yinyan-workshop', 'mode': 'local', 'api_version': API_VERSION, 'offline': True}).encode()
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.send_header('Content-Length', str(len(content)))
@@ -101,7 +102,7 @@ def main():
         except Exception:
             is_this_app = False
         if is_this_app:
-            if info.get('api_version', 0) < 4:
+            if info.get('api_version', 0) < API_VERSION:
                 print('Hay una versión anterior de YinYan abierta. Cierra su consola y vuelve a abrir iniciar.cmd.', file=sys.stderr)
                 raise SystemExit(1)
             print(f'YinYan Workshop ya está abierto en {origin}')

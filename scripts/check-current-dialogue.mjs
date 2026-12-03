@@ -87,7 +87,7 @@ run('El contexto de líquido conserva la precaución',
   ['Le cayó agua a mi celular', '¿Lo puedo conectar para ver si funciona?', '¿Cómo contacto al taller?'], (c, t) => {
     assert.equal(t[0].response.safety, true);
     assert.equal(t[1].response.safety, true);
-    assert.ok(t[2].response.actions.some(action => action.url.includes('instagram.com')));
+    assert.ok(t[2].response.actions.some(action => action.copyText === '@yinyan_workshop'));
   });
 const probeTexts = [
   'La batería de mi teléfono no aumenta aunque lo dejo conectado',

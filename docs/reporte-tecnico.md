@@ -22,7 +22,7 @@ La aplicación separa clasificación supervisada, gestor de diálogo e interfaz.
 
 La base inicial y sus quince cortes acumulativos son sintéticos. Cada jornada de entrenamiento registra su fecha, responsable, versión de datos y resultados. La entrega final está prevista para el 4 de diciembre de 2026.
 
-La herramienta local utiliza Node.js o Python en 127.0.0.1 para revisar ejemplos, entrenar y conservar consultas. La exportación pública de dist/ ejecuta el clasificador y el diálogo dentro del navegador, sin API ni acceso al historial del equipo. scripts/build.mjs prepara esta web para alojamiento estático. Las conversaciones públicas permanecen en memoria durante la sesión.
+La herramienta usa Node.js o Python en 127.0.0.1 para revisar ejemplos, entrenar y conservar consultas. El navegador ejecuta el clasificador y el gestor de diálogo en la misma computadora.
 
 ## 2. Dataset, intenciones y procedencia
 
@@ -106,11 +106,11 @@ La interfaz se organiza en Chat, Consultas, Ejemplos y entrenar, Jornadas y Prog
 
 data/team/ guarda consultas, ejemplos y revisiones con identificador, responsable y fecha UTC. La página muestra la hora de Ciudad de México. data/training/ conserva instantáneas, modelos y resultados. El selector atribuye los registros a un responsable.
 
-El arranque normal y la evaluación de entrega usan TF-IDF y Random Forest en local. La preparación con OpenAI se habilita únicamente con la opción explícita de arranque y queda fuera de estas métricas.
+La entrega funciona en local. El chat usa normalización, TF-IDF y Random Forest, y permite copiar el resumen o el contacto del taller al portapapeles.
 
 ## 6. Pruebas funcionales y errores observados
 
-Las pruebas de tests/ comprueban contexto, reinicio, aclaraciones, paridad, persistencia y servidores. El registro reports/current-dialogue-results.json contiene 8/8 casos funcionales aprobados con el modelo actual, transcripciones de varios turnos y seis consultas de sondeo nuevas respecto al entrenamiento. Este archivo se distingue de la evidencia del experimento anterior. La suite registró 124/124 pruebas aprobadas, 0 fallidas y 0 omitidas, con ejecución terminada el 2026-12-03T22:44:23.045Z. El flujo de navegador registra 12 comprobaciones aprobadas y 0 fallidas; su alcance y fecha están en reports/workflow-browser-results.json.
+Las pruebas de tests/ comprueban contexto, reinicio, aclaraciones, paridad, persistencia y servidores. El registro reports/current-dialogue-results.json contiene 8/8 casos funcionales aprobados con el modelo actual, transcripciones de varios turnos y seis consultas de sondeo nuevas respecto al entrenamiento. Este archivo se distingue de la evidencia del experimento anterior. La suite registró 121/121 pruebas aprobadas, 0 fallidas y 0 omitidas, con ejecución terminada el 2026-12-03T23:02:25.976Z. El flujo de navegador registra 12 comprobaciones aprobadas y 0 fallidas; su alcance y fecha están en reports/workflow-browser-results.json.
 
 Las comprobaciones distinguen pruebas aisladas del gestor con clasificación inyectada de pruebas con un modelo real. Se cubren paráfrasis, mensajes nuevos, tres turnos, ambigüedad, consultas fuera del dominio, recuperación de consultas y reinicio del contexto.
 

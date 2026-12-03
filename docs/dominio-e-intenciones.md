@@ -8,7 +8,7 @@ Orientar al cliente de YinYan Workshop mediante un diagnóstico inicial conversa
 
 La temática elegida es la **opción B** del proyecto: soporte técnico informático. Aunque el negocio también repara otros aparatos electrónicos, el chatbot no intenta cubrir televisores, electrodomésticos, instalaciones eléctricas o cualquier falla de electrónica. Las respuestas se limitan a dispositivos informáticos y periféricos relacionados.
 
-No se solicitan contraseñas, documentos personales, números de tarjeta ni acceso remoto. La conversación se procesa en el navegador. Una acción de copiar o abrir Instagram no equivale a enviar el texto al taller.
+La conversación se procesa en el navegador y se guarda en la computadora. Se puede copiar el resumen o el contacto del taller al portapapeles.
 
 ## Intenciones
 
@@ -31,7 +31,7 @@ Las etiquetas corresponden a necesidades comunicativas diferentes. El tipo de eq
 | `controles` | Fallas de mandos, botones y periféricos de entrada | Preguntar conexión y comportamiento; orientar emparejamiento o prueba externa |
 | `liquidos` | Contacto con agua u otro líquido | Interrumpir uso y carga; derivar a revisión sin recomendar arroz o desmontaje |
 | `presupuesto` | Cotización, costo o duración de reparación | Explicar que requiere valoración y dirigir al perfil del taller |
-| `contacto` | Ubicación, horario o canal para atención humana | Abrir el perfil proporcionado; reconocer que no hay dirección/horario verificados |
+| `contacto` | Ubicación, horario o canal para atención humana | Mostrar y permitir copiar el contacto; indicar que el taller confirma dirección y horario |
 | `fuera_contexto` | Tema identificable ajeno al soporte del taller | Indicar qué consultas atiende el bot y conservar cualquier diagnóstico en curso |
 
 Se incluyen al menos tres variantes de respuesta en las intenciones donde la acción admite variación, sin cambiar el contenido técnico de la orientación.

@@ -1,10 +1,9 @@
-/** Review, versioned local training and optional Chat API. */
+/** Review and versioned local training API. */
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {resolve} from 'node:path';
 import {createTeamStore,apiError as fail} from './team-store.mjs';
 import {createWorkflowRegistry} from './workflow-registry.mjs';
-import {chatPreparationEnabled, prepareChatText} from './chat-preparation.mjs';
 const MAX_BYTES=1024*1024;
 export function createStudentApi({project,origin}){
   const dataDir=resolve(process.env.YINYAN_DATA_DIR||resolve(project,'data/local'));
@@ -35,21 +34,6 @@ export function createStudentApi({project,origin}){
   async function trainingState(){await initialize();const snapshot=await store.snapshot(),history=await registry.versions(),latest=history.versions[0];let legacy={};if(!latest)legacy=await registry.read(statusFile,{});const state={status:latest?.status||legacy.status||'idle',message:latest?.message||legacy.message||'Todavía no hay una jornada de entrenamiento.',revision:snapshot.approved_revision||snapshot.revision,active_id:history.active_id,runs:history.versions,run_id:latest?.id||null};if(latest){state.trained_revision=latest.approved_revision;state.trained_at=latest.finished_at;state.journey=latest.journey;state.stale=latest.approved_revision!==state.revision;if(latest.status==='succeeded'){const metrics=latest.models[latest.selected_model];state.result={...metrics,trained_at:latest.finished_at,total_examples:latest.counts.total,additional_examples:latest.counts.additional,selected_model:latest.selected_model,model_url:latest.model_url,run_id:latest.id,journey:latest.journey,dataset_version:latest.dataset_version,approval_status:latest.approval_status};}}else state.stale=false;return state;}
   // Guarda la instantánea aprobada antes de abrir el proceso de entrenamiento.
   async function train(data){await initialize();if(task)throw fail('Ya hay un entrenamiento en curso.',409);const snapshot=await store.snapshot(),input=resolve(dataDir,`training-input-${randomUUID()}.json`);await atomic(input,snapshot);const reserved=await registry.call('reserve',['--input',input,'--author',data.author||'system']);const child=registry.child('train',['--id',reserved.id]);task=child;taskRun=reserved.id;let output='';const collect=chunk=>{output=(output+chunk.toString('utf8')).slice(-10000);};child.stdout.on('data',collect);child.stderr.on('data',collect);let finished=false;const timer=setTimeout(()=>{output+='\nEl entrenamiento superó el tiempo de espera.';child.kill();},300000);timer.unref();async function finish(error,code){if(finished)return;finished=true;clearTimeout(timer);try{if(error||code!==0)await registry.call('fail',['--id',reserved.id,'--message',error?.message||output.trim().slice(-1200)||'Python no completó el entrenamiento.']);await atomic(statusFile,await trainingState());}catch{/* Durable run manifest remains the source. */}task=null;taskRun=null;}child.once('error',error=>void finish(error));child.once('close',code=>void finish(null,code));return trainingState();}
-  async function chatRoute(req, res, path) {
-    try {
-      if (!sameOrigin(req)) throw fail('Esta operación solo está disponible desde la página local.', 403);
-      if (path === '/chat-config.json') {
-        if (!['GET', 'HEAD'].includes(req.method)) throw fail('Método no permitido.', 405);
-        json(req, res, 200, {openai: chatPreparationEnabled()});
-      } else {
-        if (req.method !== 'POST') throw fail('Método no permitido.', 405);
-        json(req, res, 200, await prepareChatText(await body(req)));
-      }
-    } catch (error) {
-      json(req, res, error.status || 500, {error: error.status ? error.message : 'No se pudo preparar el mensaje.'});
-    }
-    return true;
-  }
   async function route(req,res,path){if(path!=='/simulation/custom-model.json'&&!path.startsWith('/api/'))return false;try{if(!sameOrigin(req))throw fail('Esta operación solo está disponible desde la página local.',403);const get=['GET','HEAD'].includes(req.method);
     if(path==='/api/team'&&get){json(req,res,200,await registry.read(resolve(project,'docs/equipo.json')));return true;}
     if(path==='/api/examples'){if(get)json(req,res,200,await store.snapshot());else if(['POST','PUT'].includes(req.method)){const value=await body(req);json(req,res,req.method==='POST'?201:200,await(req.method==='POST'?store.createExample(value):store.importExamples(value)));}else json(req,res,405,{error:'Método no permitido.'},{Allow:'GET, HEAD, POST, PUT'});return true;}
@@ -69,5 +53,5 @@ export function createStudentApi({project,origin}){
     throw fail('Ruta local no encontrada.',404);
   }catch(error){json(req,res,error.status||500,{error:error.status?error.message:`No se pudo completar la operación local: ${error.message}`});}return true;}
   // La cola serializa peticiones para que una escritura no se cruce con otra.
-  return{handle(req,res,path){if(path==='/chat-config.json'||path==='/api/chat/prepare')return chatRoute(req,res,path);if(path!=='/simulation/custom-model.json'&&!path.startsWith('/api/'))return Promise.resolve(false);const next=queue.then(()=>route(req,res,path));queue=next.catch(()=>{});return next;},close(){if(task){task.kill();void registry.call('fail',['--id',taskRun,'--message','El servidor se cerró durante el entrenamiento. Se conservó el modelo activo.']).catch(()=>{});}}};
+  return{handle(req,res,path){if(path!=='/simulation/custom-model.json'&&!path.startsWith('/api/'))return Promise.resolve(false);const next=queue.then(()=>route(req,res,path));queue=next.catch(()=>{});return next;},close(){if(task){task.kill();void registry.call('fail',['--id',taskRun,'--message','El servidor se cerró durante el entrenamiento. Se conservó el modelo activo.']).catch(()=>{});}}};
 }

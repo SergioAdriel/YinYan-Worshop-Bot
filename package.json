@@ -5,10 +5,8 @@
   "type": "module",
   "description": "Chatbot supervisado de soporte técnico con Random Forest y explorador de decisiones",
   "scripts": {
-    "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
     "simulate": "runtime\\python\\python.exe -m src.simulation",
-    "start": "node scripts/serve.mjs",
-    "test:public": "node scripts/build.mjs && node scripts/public-browser-check.mjs"
+    "start": "node scripts/serve.mjs"
   }
 }

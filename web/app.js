@@ -2,10 +2,8 @@ import {pendingQueryStorage} from './pending-queries.js';
 import {renderDecisionMap} from './decision-map.js';
 ﻿import {loadClassifier} from './ml.js';
 import {createConversation} from './dialogue.js';
-import {loadTextPreparer} from './chat-preparation.js';
 
 const $ = id => document.getElementById(id);
-const chatPreparation = loadTextPreparer();
 const state = {
   manifest: null, catalog: null, intenciones: null, day: 15, conversation: null, modelLoading: true, sending: false,
   custom: false, customResult: null, retryModel: null, examples: [], revision: '', storageReady: false,
@@ -100,13 +98,13 @@ function appendMessage(text, role = 'assistant', response = {}) {
   if (response.actions?.length) {
     const actions = node('div', 'message-actions');
     for (const action of response.actions) {
-      try {
-        const url = new URL(action.url);
-        if (url.protocol !== 'https:') continue;
-        const link = node('a', '', `${action.label} ↗`);
-        link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
-        actions.append(link);
-      } catch { /* Invalid links are not offered. */ }
+      const button = node('button', 'text-button', action.label);
+      button.type = 'button';
+      button.addEventListener('click', async () => {
+        try {await navigator.clipboard.writeText(action.copyText); toast('Contacto copiado.');}
+        catch {toast(`Contacto del taller · ${action.copyText}`);}
+      });
+      actions.append(button);
     }
     row.append(actions);
   }
@@ -156,18 +154,18 @@ async function send(raw) {
   const author = state.author;
   try {
     await new Promise(resolve => requestAnimationFrame(resolve));
-    let response, prediction, thresholds, contextual, preparation;
+    let response, prediction, thresholds, contextual;
     const previousStage = conversation.state.stage;
     try {
-      response = await conversation.reply(text, (value, limits, usedContext, prepared) => {
-        prediction = value; thresholds = limits; contextual = usedContext; preparation = prepared;
+      response = conversation.reply(text, (value, limits, usedContext) => {
+        prediction = value; thresholds = limits; contextual = usedContext;
       });
     }
     catch (error) {
       console.error('Consulta local:', error);
       response = {text: 'No pude procesar esa consulta. Intenta describir una sola falla o inicia una consulta nueva.', intent: 'desconocida', accepted: false};
     }
-    latestDecision = [response, prediction, thresholds, previousStage, contextual, preparation];
+    latestDecision = [response, prediction, thresholds, previousStage, contextual];
     $('open-decision-map').disabled = false;
     appendMessage(response.text, 'assistant', response);
     updateContext(response);
@@ -341,9 +339,8 @@ async function changeModel(url, custom, descriptor = null) {
   $('model-error').hidden = true; state.retryModel = {url, custom, day: state.day, descriptor};
   try {
     const identity = loadedModelIdentity(url, descriptor);
-    const [classifier, prepareText] = await Promise.all([loadClassifier(url), chatPreparation]);
-    state.conversation = createConversation(classifier, {concise: true, prepareText});
-    $('llm-notice').hidden = !prepareText;
+    const classifier = await loadClassifier(url);
+    state.conversation = createConversation(classifier, {concise: true});
     state.custom = custom;
     state.customResult = customSnapshot;
     state.modelDescriptor = descriptor || {preview:true, source:'history'};

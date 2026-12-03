@@ -186,7 +186,7 @@ def build_sections(experiment, team, notebook):
             f"El equipo está integrado por Erick Mendoza Mendoza y Daniel Gibran Luciano Tellez, responsables de construir y revisar el dataset; {primary}, desarrollador principal del chatbot, el gestor y la interfaz; y Raynier Jetsahe Torres Flores, responsable de integración, entrenamiento, comparación y verificación. Esta distribución corresponde a la indicada por el equipo; la bitácora conserva las aportaciones y ejecuciones verificables sin asignar cantidades históricas individuales.",
             "La aplicación separa clasificación supervisada, gestor de diálogo e interfaz. El aprendizaje consiste en ajustar TF-IDF y el clasificador a ejemplos etiquetados; las respuestas provienen de plantillas.",
             "La base inicial y sus quince cortes acumulativos son sintéticos. Cada jornada de entrenamiento registra su fecha, responsable, versión de datos y resultados. La entrega final está prevista para el 4 de diciembre de 2026.",
-            "La herramienta local utiliza Node.js o Python en 127.0.0.1 para revisar ejemplos, entrenar y conservar consultas. La exportación pública de dist/ ejecuta el clasificador y el diálogo dentro del navegador, sin API ni acceso al historial del equipo. scripts/build.mjs prepara esta web para alojamiento estático. Las conversaciones públicas permanecen en memoria durante la sesión.",
+            "La herramienta usa Node.js o Python en 127.0.0.1 para revisar ejemplos, entrenar y conservar consultas. El navegador ejecuta el clasificador y el gestor de diálogo en la misma computadora.",
         ]),
         ("2. Dataset, intenciones y procedencia", [
             f"La versión evaluada utiliza {counts['base']} ejemplos sintéticos de base y {counts['additional']} ejemplos adicionales activos: {counts['total']} en total, distribuidos entre {counts['intents']} intenciones. La evaluación contiene {counts['test']} consultas adicionales, separadas del ajuste. La tabla muestra los datos efectivos de esta ejecución.",
@@ -216,7 +216,7 @@ def build_sections(experiment, team, notebook):
             "Las frases desconocidas, ambiguas o con baja confianza provocan aclaraciones o una explicación del alcance. Las opciones elegidas se registran como decisión del usuario; no se cuentan como aciertos del clasificador. Nueva consulta elimina el contexto. Las alertas de líquido o batería dañada priorizan detener el uso y acudir a revisión.",
             "La interfaz se organiza en Chat, Consultas, Ejemplos y entrenar, Jornadas y Progreso. Se revisa el texto y su etiqueta antes de entrenar. La nueva jornada puede probarse antes de activarla.",
             "data/team/ guarda consultas, ejemplos y revisiones con identificador, responsable y fecha UTC. La página muestra la hora de Ciudad de México. data/training/ conserva instantáneas, modelos y resultados. El selector atribuye los registros a un responsable.",
-            "El arranque normal y la evaluación de entrega usan TF-IDF y Random Forest en local. La preparación con OpenAI se habilita únicamente con la opción explícita de arranque y queda fuera de estas métricas.",
+            "La entrega funciona en local. El chat usa normalización, TF-IDF y Random Forest, y permite copiar el resumen o el contacto del taller al portapapeles.",
         ]),
         ("6. Pruebas funcionales y errores observados", [
             functional,

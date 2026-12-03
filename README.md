@@ -29,15 +29,9 @@ En el **benchmark de desarrollo**, Random Forest acertó **51/85 (60.00 %)** y r
 
 En Chat abre **Ver mapa de decisiones**: términos, probabilidades, árboles seleccionables, condiciones TF-IDF, hoja alcanzada, filtros y estado del diálogo. El bosque promedia probabilidades; el gestor utiliza contexto, aclaraciones y reglas explícitas de seguridad.
 
-## Ejecución local y preparación opcional con OpenAI
+## Flujo del chat local
 
-**Texto → preparación local → TF‑IDF → Random Forest → respuesta → siguiente turno.** El bot conserva la falla y el equipo cuando el usuario cambia de frase o envía un mensaje ambiguo. En **Ver mapa de decisiones** puedes revisar el texto que llegó al clasificador.
-
-GPT‑6.1 Terra es una preparación opcional que requiere internet y un arranque explícito con `iniciar.cmd --openai`. La demostración, el entrenamiento y la evaluación de entrega usan el modo local. [Configuración de ejecución](docs/EJECUTAR-EN-LOCAL.md).
-
-## Publicar
-
-Ejecuta `node scripts/build.mjs` o `.\runtime\node.exe scripts/build.mjs`. `dist/` contiene un chat estático con el modelo activo y el explorador. No necesita API ni Python para responder. No publica consultas ni historial del equipo. La conversación pública permanece en memoria hasta reiniciar o recargar. Consulta [publicación](docs/PUBLICACION.md).
+**Texto → normalización → TF‑IDF → Random Forest → respuesta → siguiente turno.** El bot conserva la falla y el equipo cuando el usuario envía un mensaje ambiguo. En **Ver mapa de decisiones** puedes revisar los términos que llegaron al clasificador y su ruta por los árboles.
 
 ## Entregables
 

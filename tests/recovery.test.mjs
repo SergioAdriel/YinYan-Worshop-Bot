@@ -10,7 +10,7 @@ const classifiers = new Map(['08', '15'].map(day => [
   createClassifier(JSON.parse(fs.readFileSync(new URL(`../data/training/runs/${history.references.stages[String(Number(day))]}/model.json`, import.meta.url), 'utf8'))),
 ]));
 const chatFor = day => createConversation(classifiers.get(day), { concise: true });
-const hasContact = response => response.actions.some(action => action.url === 'https://www.instagram.com/yinyan_workshop/');
+const hasContact = response => response.actions.some(action => action.copyText === '@yinyan_workshop');
 const normalized = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 for (const day of ['08', '15']) {

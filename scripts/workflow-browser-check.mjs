@@ -98,7 +98,7 @@ try {
   await writeFile(finalTest, 'text,intent\n');
   server = spawn(process.execPath, [resolve(root, 'scripts/serve.mjs')], {
     cwd: root, windowsHide: true, stdio: 'pipe',
-    env: {...process.env, PORT: String(serverPort), YINYAN_DATA_DIR: dataDirectory, YINYAN_FINAL_TEST_FILE: finalTest, YINYAN_ENABLE_OPENAI: '0'},
+    env: {...process.env, PORT: String(serverPort), YINYAN_DATA_DIR: dataDirectory, YINYAN_FINAL_TEST_FILE: finalTest},
   });
   server.stdout.on('data', data => {serverLog += data;});
   server.stderr.on('data', data => {serverLog += data;});
@@ -322,6 +322,13 @@ try {
   });
   await screenshot('workflow-mobile.png');
   await check('La interfaz termina sin excepciones ni peticiones externas',async()=>{
+    await click('[data-view="chat"]');
+    await sendChat('¿Dónde están ubicados?');
+    await evaluate(`Object.defineProperty(navigator, 'clipboard', {
+      configurable: true, value: {writeText: async text => {window.copiedContact = text;}}
+    })`);
+    await click('#messages .message:last-child .message-actions button');
+    assert.equal(await evaluate('window.copiedContact'), '@yinyan_workshop');
     assert.deepEqual(errors,[]); assert.deepEqual(consoleErrors,[]); assert.deepEqual(blocked,[]);
   });
   console.log(`${results.length} comprobaciones aprobadas, incluidas dos jornadas reales en almacenamiento temporal.`);

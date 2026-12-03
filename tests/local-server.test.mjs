@@ -8,7 +8,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const python=process.env.YINYAN_PYTHON||resolve(root,'runtime/python/python.exe');
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 async function runServer(command,args,port){
-  const child=spawn(command,args,{cwd:root,env:{...process.env,OPENAI_API_KEY:'',PORT:String(port)},windowsHide:true,stdio:'pipe'});
+  const child=spawn(command,args,{cwd:root,env:{...process.env,PORT:String(port)},windowsHide:true,stdio:'pipe'});
   let output='';child.stdout.on('data',data=>output+=data);child.stderr.on('data',data=>output+=data);
   const origin=`http://127.0.0.1:${port}`;
   try{
@@ -17,11 +17,12 @@ async function runServer(command,args,port){
     assert.equal(ready,true,output);
     const health=await (await fetch(`${origin}/health`)).json();assert.equal(health.mode,'local');assert.equal(health.offline,true);
     const home=await fetch(`${origin}/`);assert.equal(home.status,200);assert.match(await home.text(),/YinYan Workshop/);
-    const chatConfig=await fetch(`${origin}/chat-config.json`);
-    assert.deepEqual(await chatConfig.json(),{openai:false});
+    for (const path of ['/chat-config.json', '/public.html', '/public.js']) {
+      assert.equal((await fetch(`${origin}${path}`)).status,404,path);
+    }
     const prepare=await fetch(`${origin}/api/chat/prepare`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'No enciende'})});
-    assert.equal(prepare.status,503);
-    assert.equal((await fetch(`${origin}/chat-config.json`,{headers:{Origin:'https://otro.example'}})).status,403);
+    assert.equal(prepare.status,404);
+    assert.equal((await fetch(`${origin}/api/team`,{headers:{Origin:'https://otro.example'}})).status,403);
     const active=await(await fetch(`${origin}/api/models/active`)).json();
     assert.equal(typeof active.model_url,'string');
     const modelUrl=new URL(active.model_url,origin+'/');
@@ -44,5 +45,5 @@ async function runServer(command,args,port){
     assert.equal((await fetch(`${origin}/health`)).status,200);
   }finally{child.kill();}
 }
-test('Servidor Node: modelo, métricas, PDF y notebook locales sin dist ni instalación',()=>runServer(process.execPath,[resolve(root,'scripts/serve.mjs')],4186));
+test('Servidor Node: modelo, métricas, PDF y notebook en local',()=>runServer(process.execPath,[resolve(root,'scripts/serve.mjs')],4186));
 test('Servidor Python estándar: mismas funciones y segundo inicio sin conflicto',{skip:!existsSync(python)},()=>runServer(python,[resolve(root,'scripts/serve.py')],4187));
