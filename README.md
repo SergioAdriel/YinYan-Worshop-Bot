@@ -45,5 +45,3 @@ El notebook ejecutado, el PDF y la evidencia de entrega corresponden al UUID act
 - [Guía de demostración](docs/guia-demostracion.md).
 
 `reproducir-notebook.cmd` y `generar-reporte.cmd` regeneran documentos; admiten `--version UUID`. `reports/` contiene los resultados vigentes. El historial de experimentos permanece en `data/training/`.
-
-Queda por confirmar la revisión humana de los datos sintéticos, la entrega de la URL al docente y la defensa del equipo.
