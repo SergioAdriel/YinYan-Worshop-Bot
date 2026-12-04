@@ -17,7 +17,7 @@ Abre `iniciar.cmd` y conserva abierta la consola. Usa `http://127.0.0.1:4173`. E
 
 ## Datos conservados
 
-El modelo de entrega utiliza **469 ejemplos y 17 intenciones**, con un mínimo de **20 ejemplos por intención**. Son 240 ejemplos sintéticos de base y 229 adicionales. Los registros adicionales corresponden a 125 de Erick, 102 de Daniel, uno de Sergio y un ejemplo sintético de `contacto` atribuido a `system`. Las consultas y sus fechas se conservan en `data/team/`. [Procedencia y particiones](data/README.md).
+El modelo de entrega utiliza **469 ejemplos y 17 intenciones**, con un mínimo de **20 ejemplos por intención**. Son 240 ejemplos de base y 229 adicionales. Los registros adicionales corresponden a 125 de Erick, 102 de Daniel, uno de Sergio y un ejemplo sintético de `contacto` atribuido a `system`. Las consultas y sus fechas se conservan en `data/team/`. [Procedencia y particiones](data/README.md).
 
 `data/training/` conserva las jornadas, instantáneas, métricas y activaciones. La entrega usa la **jornada 13**, UUID `931b1de9-37c9-4424-85aa-46d22c7ec09a`. Las quince etapas prácticas y sus referencias sintéticas se conservan por separado. [Versión activa](data/training/active.json) · [Etapas simuladas](docs/SIMULACION.md).
 
